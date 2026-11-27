@@ -13,7 +13,8 @@ export const steps: Step[] = [
   },
   {
     title: 'Diagnóstico e proposta',
-    description: 'Você recebe uma proposta com escopo, prazo e investimento definidos.',
+    description:
+      'Avaliamos a sua necessidade e, quando houver alinhamento, apresentamos uma proposta com escopo, prazo e investimento definidos.',
   },
   {
     title: 'Design e desenvolvimento',
@@ -57,15 +58,15 @@ export const workFormats = [
   {
     title: 'Projetos fechados',
     description:
-      'Site, landing page, identidade visual, sistema ou aplicativo, com escopo e preço definidos.',
+      'Site, landing page, identidade visual, sistema ou aplicativo, com escopo, etapas e investimento definidos em proposta.',
   },
   {
     title: 'Consultoria e otimização',
-    description: 'Auditoria de site, SEO técnico, UX e analytics, por diagnóstico ou pacote.',
+    description: 'Auditoria de site, SEO técnico, UX e analytics, com escopo definido em proposta.',
   },
   {
     title: 'Acompanhamento contínuo',
     description:
-      'Plano mensal de melhorias, manutenção, relatórios e conversão, com escopo combinado.',
+      'Manutenção evolutiva, melhorias, relatórios e conversão, de forma opcional, com escopo e periodicidade combinados.',
   },
 ];

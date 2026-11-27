@@ -10,8 +10,16 @@ interface TeamMember {
 }
 
 export const teamSection = {
+  /** Âncora pública da seção em /quem-somos/ (link "Conheça a equipe" da home). */
+  anchor: 'equipe',
   eyebrow: 'Equipe',
   title: 'As pessoas por trás de cada projeto.',
+};
+
+/** Prévia da equipe na seção Sobre da home: nomes e cargos de `team`, sem as descrições. */
+export const teamPreview = {
+  title: 'Quem está por trás da 55 Tech',
+  linkLabel: 'Conheça a equipe →',
 };
 
 export const team: TeamMember[] = [

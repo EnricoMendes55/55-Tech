@@ -7,7 +7,7 @@ import SectionHeading from './ui/SectionHeading.astro';
 import { team, teamSection } from '../data/team';
 ---
 
-<Section class="border-t border-surface/60">
+<Section id={teamSection.anchor} class="border-t border-surface/60">
   <SectionHeading eyebrow={teamSection.eyebrow} title={teamSection.title} />
   <ul class="mt-12 grid gap-5 md:grid-cols-3">
     {team.map((member) => (

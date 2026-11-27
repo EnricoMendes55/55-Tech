@@ -2,6 +2,8 @@
 import Section from '../layout/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { differentiators } from '../../data/about';
+import { team, teamPreview, teamSection } from '../../data/team';
+import { url } from '../../utils/url';
 ---
 
 <Section id="sobre" tone="alt" class="grid gap-12 lg:grid-cols-2">
@@ -14,6 +16,26 @@ import { differentiators } from '../../data/about';
     <p class="mt-4 text-lg leading-relaxed text-muted">
       Fazemos bem um conjunto definido de coisas, com atenção de perto em cada projeto e conversa
       franca sobre o que a tecnologia pode entregar.
+    </p>
+
+    <h3 class="mt-10 font-display text-lg font-bold">{teamPreview.title}</h3>
+    <ul class="mt-4 space-y-3">
+      {team.map((member) => (
+        <li>
+          <span class="font-bold text-ice">{member.name}</span>
+          <span class="mt-0.5 block font-mono text-xs uppercase tracking-widest text-lavender">
+            {member.role}
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6">
+      <a
+        href={url(`/quem-somos/#${teamSection.anchor}`)}
+        class="font-bold text-cyan hover:underline"
+      >
+        {teamPreview.linkLabel}
+      </a>
     </p>
   </div>
 

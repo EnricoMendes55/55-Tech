@@ -27,13 +27,13 @@ src/
   assets/               Logos; o Astro otimiza no build (astro:assets)
   styles/global.css     Tailwind, tokens da marca (@theme), utilitários e estilos base
   data/                 Conteúdo estruturado e tipado
-    site.ts             Nome, slogan, descrição, contatos, dias de atendimento, GA4 e menu
+    site.ts             Nome, slogan, descrição, contatos, atendimento, atuação, GA4 e menu
     contactForm.ts      Textos do formulário de orçamento e da mensagem que ele prepara
     about.ts            Diferenciais (home e /quem-somos/)
     process.ts          Etapas do processo, passos depois do pedido de orçamento e formatos de trabalho
     solutions.ts        Textos da seção Soluções integradas (home e /servicos/)
     guide.ts            Guia "Por onde começar" (#por-onde-comecar): situações e destinos
-    team.ts             Equipe exibida em /quem-somos/
+    team.ts             Equipe de /quem-somos/ (#equipe) e prévia na seção Sobre da home
     hiring.ts           "Como funciona a contratação" (/servicos/#contratacao) e links para ela
     faq.ts              Perguntas frequentes (/contato/#perguntas-frequentes)
   layouts/
@@ -49,7 +49,7 @@ src/
     CallToAction                    Bloco final "Vamos conversar" das páginas internas
     StartGuide                      Guia "Por onde começar" (#por-onde-comecar), na home e em /servicos/
     IntegratedSolutions             Seção Soluções integradas (#solucoes-integradas)
-    TeamSection                     Seção Equipe de /quem-somos/
+    TeamSection                     Seção Equipe de /quem-somos/ (#equipe)
     HiringTerms                     Seção Como funciona a contratação (#contratacao)
     Faq                             Perguntas frequentes com <details>/<summary> (#perguntas-frequentes)
   scripts/              Rodam no navegador
@@ -164,6 +164,7 @@ src/
 - **404** tem `noindex` e não declara canonical.
 - **Páginas internas** têm trilha de navegação (`Breadcrumbs`, com JSON-LD BreadcrumbList).
   As de serviço também declaram JSON-LD `Service` pelo `structuredData` do `BaseLayout`.
+  O `Organization` de todas as páginas declara `areaServed` (país em `site.coverage`).
 - **Cards de serviço** são inteiramente clicáveis: o link fica no título e um pseudo-elemento
   cobre o card, mantendo um único link por card para leitores de tela.
 - **URLs e âncoras públicas em português** (`/privacidade/`, `#servicos`, `#contato`...),

@@ -18,6 +18,8 @@ O site abre em http://localhost:4321/55-Tech/ e recarrega a cada alteração.
   `/contato/`.
 - `email`: vazio = não aparece no site.
 - `availability`: dias de atendimento e área de atuação, exibidos com os canais de contato.
+- `coverage`: área de atuação. `label` aparece no rodapé ("Atuação em todo o Brasil.") e
+  `country` vai para o `areaServed` dos dados estruturados da organização.
 - `ga4Id`: vazio = sem analytics e sem banner de cookies. Preenchido, o banner aparece e o
   Google Analytics só carrega depois que o visitante aceita.
 
@@ -68,8 +70,12 @@ prazos internos e regras de contrato ficam na proposta e no contrato.
 seção `#perguntas-frequentes` de `/contato/` usa `<details>`/`<summary>` nativos: abre e fecha
 sem JavaScript e pelo teclado. Não há dados estruturados de FAQ.
 
-**Equipe (Quem somos)** — `src/data/team.ts`. Só informações fornecidas e autorizadas pela
-empresa. Enquanto não houver fotos, o card mostra as iniciais (campo `initials`).
+**Equipe (Quem somos e home)** — `src/data/team.ts`. Só informações fornecidas e autorizadas
+pela empresa. Enquanto não houver fotos, o card mostra as iniciais (campo `initials`). A mesma
+lista alimenta a seção `#equipe` de `/quem-somos/` (nome, cargo e descrição) e a prévia da seção
+Sobre da home (só nome e cargo, com o link "Conheça a equipe →", em `teamPreview`). Os nomes da
+equipe citados nas etapas de `/contato/` ficam em `src/data/process.ts`: ao mudar um nome ou
+cargo, confira os dois arquivos.
 
 **Itens do menu** — `navigation` em `src/data/site.ts`. Cada item tem `label` e `path`:
 âncora da página inicial (`'/#servicos'`) ou página (`'/servicos/'`). O caminho é URL pública;

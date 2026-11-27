@@ -37,6 +37,7 @@ const jsonLd = {
   slogan: site.tagline,
   url: new URL(url('/'), Astro.site).href,
   logo: new URL(url('/favicon.png'), Astro.site).href,
+  areaServed: { '@type': 'Country', name: site.coverage.country },
   sameAs: [instagramUrl],
 };
 ---

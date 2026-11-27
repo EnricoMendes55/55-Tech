@@ -12,6 +12,8 @@ interface Site {
   instagram: string;
   /** Dias de atendimento e área de atuação, exibidos com os canais de contato. Sem horário. */
   availability: string;
+  /** Área de atuação: frase do rodapé e país do `areaServed` nos dados estruturados. */
+  coverage: { label: string; country: string };
   /** ID de medição do GA4 (G-XXXXXXXXXX). Vazio = sem analytics e sem banner de cookies. */
   ga4Id: string;
 }
@@ -25,6 +27,7 @@ export const site: Site = {
   email: '',
   instagram: '55.tech',
   availability: 'Atendimento de segunda a sexta-feira, para empresas de todo o Brasil.',
+  coverage: { label: 'Atuação em todo o Brasil.', country: 'Brasil' },
   ga4Id: '',
 };
 

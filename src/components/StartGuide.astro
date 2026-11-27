@@ -1,0 +1,65 @@
+---
+// Seção "Por onde começar" (#por-onde-comecar): cada situação é um link para o serviço indicado
+// ou para Soluções integradas. Usada na home e em /servicos/. Os textos ficam em src/data/guide.ts.
+import Section from './layout/Section.astro';
+import Card from './ui/Card.astro';
+import SectionHeading from './ui/SectionHeading.astro';
+import { guide, type GuideTarget } from '../data/guide';
+import { integratedSolutions } from '../data/solutions';
+import { getQuoteHref, quoteRequest } from '../utils/contact';
+import { getAuditOffer, getServices, servicePath } from '../utils/services';
+import { url } from '../utils/url';
+
+interface Props {
+  /** true na home: o orçamento e Soluções integradas levam a seções da própria página. */
+  onHome?: boolean;
+}
+
+const { onHome = false } = Astro.props;
+const entries = [...(await getServices()), await getAuditOffer()];
+
+function resolve(target: GuideTarget): { href: string; label: string } {
+  if ('section' in target) {
+    const page = onHome ? '/' : '/servicos/';
+    return { href: url(`${page}#${target.section}`), label: integratedSolutions.eyebrow };
+  }
+  const entry = entries.find((item) => item.id === target.service);
+  if (!entry) throw new Error(`guide.ts: serviço "${target.service}" não existe.`);
+  return { href: url(servicePath(entry)), label: entry.data.title };
+}
+
+const situations = guide.situations.map((item) => ({ ...item, ...resolve(item.target) }));
+---
+
+<Section id={guide.anchor} class="border-t border-surface/60">
+  <SectionHeading eyebrow={guide.eyebrow} title={guide.title} description={guide.description} />
+
+  <ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+    {situations.map((item) => (
+      <li>
+        <Card
+          as="a"
+          href={item.href}
+          class="flex h-full flex-col p-6 transition hover:border-violet focus-visible:border-violet"
+        >
+          <span class="leading-relaxed text-ice">{item.situation}</span>
+          <span class="mt-auto pt-5 text-sm font-bold text-cyan">
+            {item.label} <span aria-hidden="true">→</span>
+          </span>
+        </Card>
+      </li>
+    ))}
+  </ul>
+
+  <p class="mt-10 text-muted">
+    {guide.closing.lead}{' '}
+    <a
+      href={getQuoteHref(undefined, { onHome })}
+      data-event={quoteRequest.event}
+      class="font-bold text-cyan hover:underline"
+    >
+      {guide.closing.linkLabel}
+    </a>{' '}
+    {guide.closing.trail}
+  </p>
+</Section>

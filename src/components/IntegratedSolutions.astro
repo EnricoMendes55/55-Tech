@@ -5,6 +5,14 @@ import Section from './layout/Section.astro';
 import Card from './ui/Card.astro';
 import SectionHeading from './ui/SectionHeading.astro';
 import { integratedSolutions as content } from '../data/solutions';
+import { getQuoteHref, integratedSolutionSlug, quoteRequest } from '../utils/contact';
+
+interface Props {
+  /** true na home: o orçamento leva ao formulário da própria página (#contato). */
+  onHome?: boolean;
+}
+
+const { onHome = false } = Astro.props;
 ---
 
 <Section id="solucoes-integradas" class="border-t border-surface/60">
@@ -55,4 +63,14 @@ import { integratedSolutions as content } from '../data/solutions';
       </li>
     ))}
   </ul>
+
+  <p class="mt-12">
+    <a
+      href={getQuoteHref(integratedSolutionSlug, { onHome })}
+      data-event={quoteRequest.event}
+      class="font-bold text-cyan hover:underline"
+    >
+      {content.quoteLinkLabel}
+    </a>
+  </p>
 </Section>

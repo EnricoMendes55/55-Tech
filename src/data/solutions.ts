@@ -14,6 +14,8 @@ export const integratedSolutions = {
     nodes: ['Site', 'Sistema', 'Aplicativo'],
     hub: 'Dados e processos compartilhados',
   },
+  /** Link ao final da seção: formulário com "Mais de um serviço (solução integrada)" selecionado. */
+  quoteLinkLabel: 'Solicitar orçamento de uma solução integrada →',
   benefits: [
     {
       title: 'Uma equipe do início ao fim',

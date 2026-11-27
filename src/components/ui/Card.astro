@@ -3,9 +3,13 @@
 // O espaçamento interno fica com quem usa (`class="p-6"`), porque varia entre os cards.
 import type { HTMLAttributes } from 'astro/types';
 
-// `novalidate` para quando o card é um formulário (`as="form"`).
-interface Props extends HTMLAttributes<'div'>, Pick<HTMLAttributes<'form'>, 'novalidate'> {
-  as?: 'div' | 'article' | 'li' | 'form';
+// `novalidate` para quando o card é um formulário (`as="form"`); `href` quando é um link (`as="a"`).
+interface Props
+  extends
+    HTMLAttributes<'div'>,
+    Pick<HTMLAttributes<'form'>, 'novalidate'>,
+    Pick<HTMLAttributes<'a'>, 'href'> {
+  as?: 'div' | 'article' | 'li' | 'form' | 'a';
 }
 
 const { as: Tag = 'div', class: className, ...attrs } = Astro.props;

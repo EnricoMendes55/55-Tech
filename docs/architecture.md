@@ -34,6 +34,8 @@ src/
     process.ts          Etapas do processo, passos depois do pedido de orçamento e formatos de trabalho
     solutions.ts        Textos da seção Soluções integradas (home e /servicos/)
     team.ts             Equipe exibida em /quem-somos/
+    hiring.ts           "Como funciona a contratação" (/servicos/#contratacao) e links para ela
+    faq.ts              Perguntas frequentes (/contato/#perguntas-frequentes)
   layouts/
     BaseLayout.astro    <head> (SEO, Open Graph, JSON-LD), Header, Footer e banner
   components/
@@ -47,6 +49,8 @@ src/
     CallToAction                    Bloco final "Vamos conversar" das páginas internas
     IntegratedSolutions             Seção Soluções integradas (#solucoes-integradas)
     TeamSection                     Seção Equipe de /quem-somos/
+    HiringTerms                     Seção Como funciona a contratação (#contratacao)
+    Faq                             Perguntas frequentes com <details>/<summary> (#perguntas-frequentes)
     ProjectCard
   scripts/              Rodam no navegador
     analytics.ts        Consentimento e GA4

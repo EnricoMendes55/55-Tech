@@ -54,6 +54,14 @@ a etiqueta "Em desenvolvimento" some e aparece "Ver projeto".
 **Soluções integradas (home e Serviços)** — `src/data/solutions.ts`. A seção tem a âncora
 `#solucoes-integradas`, usada pelo link "Como funciona" das páginas de serviço.
 
+**Contratação (Serviços)** — `src/data/hiring.ts`: etiqueta, título, descrição e os cartões da
+seção `#contratacao` de `/servicos/`. Só condições gerais: validade de proposta, percentuais,
+prazos internos e regras de contrato ficam na proposta e no contrato.
+
+**Perguntas frequentes (Contato)** — `src/data/faq.ts`: cada item tem `question` e `answer`. A
+seção `#perguntas-frequentes` de `/contato/` usa `<details>`/`<summary>` nativos: abre e fecha
+sem JavaScript e pelo teclado. Não há dados estruturados de FAQ.
+
 **Equipe (Quem somos)** — `src/data/team.ts`. Só informações fornecidas e autorizadas pela
 empresa. Enquanto não houver fotos, o card mostra as iniciais (campo `initials`).
 

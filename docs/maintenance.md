@@ -18,7 +18,7 @@ O site abre em http://localhost:4321/55-Tech/ e recarrega a cada alteração.
   `/contato/`.
 - `email`: vazio = não aparece no site.
 - `availability`: dias de atendimento e área de atuação, exibidos com os canais de contato.
-- `coverage`: área de atuação. `label` aparece no rodapé ("Atuação em todo o Brasil.") e
+- `coverage` (exportação separada no mesmo arquivo): área de atuação. `label` aparece no rodapé ("Atuação em todo o Brasil.") e
   `country` vai para o `areaServed` dos dados estruturados da organização.
 - `ga4Id`: vazio = sem analytics e sem banner de cookies. Preenchido, o banner aparece e o
   Google Analytics só carrega depois que o visitante aceita.

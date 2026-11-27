@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-horizontal.png';
 import Container from './layout/Container.astro';
-import { navigation, site } from '../data/site';
+import { coverage, navigation, site } from '../data/site';
 import { instagramUrl } from '../utils/contact';
 import { getCurrentState, url } from '../utils/url';
 
@@ -15,7 +15,7 @@ const currentPath = Astro.url.pathname;
     <div>
       <Image src={logo} alt="55 Tech — Soluções digitais" width={400} class="h-14 w-auto" />
       <p class="mt-4 max-w-xs text-sm text-muted">{site.tagline}</p>
-      <p class="mt-2 max-w-xs text-sm text-muted">{site.coverage.label}</p>
+      <p class="mt-2 max-w-xs text-sm text-muted">{coverage.label}</p>
     </div>
 
     <nav aria-label="Rodapé">

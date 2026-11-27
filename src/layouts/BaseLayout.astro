@@ -9,7 +9,7 @@ import monoFont from '@fontsource/space-mono/files/space-mono-latin-400-normal.w
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
-import { site } from '../data/site';
+import { coverage, site } from '../data/site';
 import { instagramUrl } from '../utils/contact';
 import { url } from '../utils/url';
 
@@ -37,7 +37,7 @@ const jsonLd = {
   slogan: site.tagline,
   url: new URL(url('/'), Astro.site).href,
   logo: new URL(url('/favicon.png'), Astro.site).href,
-  areaServed: { '@type': 'Country', name: site.coverage.country },
+  areaServed: { '@type': 'Country', name: coverage.country },
   sameAs: [instagramUrl],
 };
 ---

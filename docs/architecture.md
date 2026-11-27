@@ -164,7 +164,7 @@ src/
 - **404** tem `noindex` e não declara canonical.
 - **Páginas internas** têm trilha de navegação (`Breadcrumbs`, com JSON-LD BreadcrumbList).
   As de serviço também declaram JSON-LD `Service` pelo `structuredData` do `BaseLayout`.
-  O `Organization` de todas as páginas declara `areaServed` (país em `site.coverage`).
+  O `Organization` de todas as páginas declara `areaServed` (país em `coverage`, de `site.ts`).
 - **Cards de serviço** são inteiramente clicáveis: o link fica no título e um pseudo-elemento
   cobre o card, mantendo um único link por card para leitores de tela.
 - **URLs e âncoras públicas em português** (`/privacidade/`, `#servicos`, `#contato`...),

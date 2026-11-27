@@ -8,7 +8,10 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import ContactChannels from '../components/ContactChannels.astro';
 import ContactForm from '../components/ContactForm.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
+import Faq from '../components/Faq.astro';
 import { afterRequestSteps } from '../data/process';
+import { hiring } from '../data/hiring';
+import { url } from '../utils/url';
 ---
 
 <BaseLayout
@@ -40,5 +43,12 @@ import { afterRequestSteps } from '../data/process';
       description="Do primeiro contato ao início do projeto, você sabe quem está cuidando de cada etapa."
     />
     <ProcessSteps items={afterRequestSteps} class="mt-12 max-w-3xl" />
+    <p class="mt-10 text-sm">
+      <a href={url('/servicos/#contratacao')} class="font-bold text-cyan hover:underline">
+        {hiring.linkLabel}
+      </a>
+    </p>
   </Section>
+
+  <Faq />
 </BaseLayout>

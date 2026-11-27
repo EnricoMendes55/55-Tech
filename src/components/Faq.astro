@@ -1,0 +1,29 @@
+---
+// Perguntas frequentes de /contato/ (âncora pública #perguntas-frequentes). Cada pergunta é um
+// <details>/<summary> nativo: abre e fecha por clique, toque ou teclado (Enter/Espaço), sem
+// JavaScript. Sem dados estruturados de FAQ. Textos em src/data/faq.ts.
+import Section from './layout/Section.astro';
+import SectionHeading from './ui/SectionHeading.astro';
+import { faq } from '../data/faq';
+---
+
+<Section id="perguntas-frequentes">
+  <SectionHeading eyebrow={faq.eyebrow} title={faq.title} />
+  <div class="mt-12 max-w-3xl border-t border-surface">
+    {faq.items.map((item) => (
+      <details class="group border-b border-surface">
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-4 py-5 font-display text-lg font-bold [&::-webkit-details-marker]:hidden">
+          <span>{item.question}</span>
+          {/* Indicador decorativo: "+" que gira para "×" com a pergunta aberta. */}
+          <span
+            class="mt-0.5 shrink-0 text-xl leading-none text-cyan transition group-open:rotate-45"
+            aria-hidden="true"
+          >
+            +
+          </span>
+        </summary>
+        <p class="pb-6 pr-8 leading-relaxed text-muted">{item.answer}</p>
+      </details>
+    ))}
+  </div>
+</Section>

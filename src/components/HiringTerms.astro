@@ -1,0 +1,27 @@
+---
+// Seção "Como funciona a contratação" de /servicos/ (âncora pública #contratacao), em cards no
+// mesmo visual de "Formatos de trabalho". Textos em src/data/hiring.ts.
+import Section from './layout/Section.astro';
+import Card from './ui/Card.astro';
+import SectionHeading from './ui/SectionHeading.astro';
+import { hiring } from '../data/hiring';
+import { url } from '../utils/url';
+---
+
+<Section id="contratacao">
+  <SectionHeading eyebrow={hiring.eyebrow} title={hiring.title} description={hiring.description} />
+  <ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    {hiring.terms.map((term) => (
+      <Card as="li" class="p-6">
+        <h3 class="font-display text-lg font-bold">{term.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{term.description}</p>
+      </Card>
+    ))}
+  </ul>
+  <p class="mt-10 text-sm text-muted">
+    {hiring.faqLink.lead}{' '}
+    <a href={url('/contato/#perguntas-frequentes')} class="font-bold text-cyan hover:underline">
+      {hiring.faqLink.label}
+    </a>
+  </p>
+</Section>

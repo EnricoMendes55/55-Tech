@@ -43,16 +43,22 @@ URL, em português e sem acentos: `novo-servico.md` → `/servicos/novo-servico/
 `order` e `number`. A grade mostra três cards por linha no computador: com um número de
 serviços que não seja múltiplo de três, a última linha fica incompleta. Depois de publicada, não renomeie o arquivo: a URL muda e links quebram.
 
-**Adicionar, editar ou remover um projeto** — `src/data/projects.ts`. Copie um objeto da lista
-e altere os campos. Quando o projeto estiver no ar, use `status: 'published'` e preencha `link`:
-a etiqueta "Em desenvolvimento" some e aparece "Ver projeto".
+**Por onde começar (home e Serviços)** — `src/data/guide.ts`: etiqueta, título, descrição, as
+situações e o fecho da seção `#por-onde-comecar`, e o link do hero para ela. Cada situação leva
+a um serviço (`target: { service: 'nome-do-arquivo' }`, o nome do arquivo em
+`src/content/services` sem `.md`) ou à seção Soluções integradas da própria página
+(`target: { section: 'solucoes-integradas' }`). O nome exibido no destino vem do título do
+serviço; um nome de arquivo que não existe interrompe o build com erro. O guia orienta, não
+é um questionário: cada situação é só um link.
 
 **Etapas do processo e formatos de trabalho** — `src/data/process.ts`.
 
 **Diferenciais (home e Quem somos)** — `src/data/about.ts`.
 
 **Soluções integradas (home e Serviços)** — `src/data/solutions.ts`. A seção tem a âncora
-`#solucoes-integradas`, usada pelo link "Como funciona" das páginas de serviço.
+`#solucoes-integradas`, usada pelo link "Como funciona" das páginas de serviço e pelo guia.
+O link "Solicitar orçamento de uma solução integrada →" (`quoteLinkLabel`) abre o formulário com
+"Mais de um serviço (solução integrada)" selecionado (`?servico=solucao-integrada`).
 
 **Contratação (Serviços)** — `src/data/hiring.ts`: etiqueta, título, descrição e os cartões da
 seção `#contratacao` de `/servicos/`. Só condições gerais: validade de proposta, percentuais,

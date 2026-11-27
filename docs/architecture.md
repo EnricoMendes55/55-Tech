@@ -30,9 +30,9 @@ src/
     site.ts             Nome, slogan, descrição, contatos, dias de atendimento, GA4 e menu
     contactForm.ts      Textos do formulário de orçamento e da mensagem que ele prepara
     about.ts            Diferenciais (home e /quem-somos/)
-    projects.ts         Projetos & Experimentos
     process.ts          Etapas do processo, passos depois do pedido de orçamento e formatos de trabalho
     solutions.ts        Textos da seção Soluções integradas (home e /servicos/)
+    guide.ts            Guia "Por onde começar" (#por-onde-comecar): situações e destinos
     team.ts             Equipe exibida em /quem-somos/
     hiring.ts           "Como funciona a contratação" (/servicos/#contratacao) e links para ela
     faq.ts              Perguntas frequentes (/contato/#perguntas-frequentes)
@@ -40,18 +40,18 @@ src/
     BaseLayout.astro    <head> (SEO, Open Graph, JSON-LD), Header, Footer e banner
   components/
     layout/             Estrutura: Container, Section, PageHeader, Breadcrumbs, Prose
-    ui/                 Peças genéricas: Button, Card, Eyebrow, SectionHeading, Tag
+    ui/                 Peças genéricas: Button, Card, Eyebrow, SectionHeading
     sections/           Uma seção da página inicial por arquivo (Hero, Services, ...)
     Header, Footer, ConsentBanner
     ServiceCard, ServiceGrid        Card de serviço; grade dos serviços + Auditoria em destaque
     ProcessSteps, WorkFormats       Etapas do processo; formatos de trabalho
     ContactChannels, ContactForm    Canais de contato; formulário que abre o WhatsApp
     CallToAction                    Bloco final "Vamos conversar" das páginas internas
+    StartGuide                      Guia "Por onde começar" (#por-onde-comecar), na home e em /servicos/
     IntegratedSolutions             Seção Soluções integradas (#solucoes-integradas)
     TeamSection                     Seção Equipe de /quem-somos/
     HiringTerms                     Seção Como funciona a contratação (#contratacao)
     Faq                             Perguntas frequentes com <details>/<summary> (#perguntas-frequentes)
-    ProjectCard
   scripts/              Rodam no navegador
     analytics.ts        Consentimento e GA4
     quoteMessage.ts     buildQuoteMessage(): texto do pedido de orçamento para o WhatsApp
@@ -64,7 +64,7 @@ src/
     services.ts         getServices(), getAuditOffer(), getCombinedServices() e servicePath()
   pages/                Cada arquivo vira uma rota
     index.astro         Página inicial: só monta as seções
-    servicos/index.astro    /servicos/: serviços, soluções integradas e formatos de trabalho
+    servicos/index.astro    /servicos/: serviços, guia, soluções integradas, formatos e contratação
     servicos/[slug].astro   /servicos/<nome>/: uma página por arquivo de content/services
     quem-somos.astro    /quem-somos/
     contato.astro       /contato/
@@ -97,11 +97,10 @@ src/
 | `layout/Container`  | Largura máxima e margens laterais. `width="reading"` para textos longos; `as` troca a tag.                                                                    |
 | `layout/Section`    | Seção de página: Container + espaçamento vertical. `id` é a âncora pública; `tone="alt"` dá a faixa de fundo alternada. `class` vai para o Container interno. |
 | `layout/PageHeader` | Topo das páginas internas: etiqueta, `<h1>` e descrição opcional.                                                                                             |
-| `ui/Card`           | Superfície padrão (fundo midnight, borda stroke, cantos). Padding fica com quem usa.                                                                          |
+| `ui/Card`           | Superfície padrão (fundo midnight, borda stroke, cantos). Padding fica com quem usa. `as="a"` com `href` faz do card inteiro um link.                         |
 | `ui/Eyebrow`        | Etiqueta mono ciano acima de títulos.                                                                                                                         |
 | `ui/SectionHeading` | Etiqueta + `<h2>` + descrição das seções.                                                                                                                     |
 | `ui/Button`         | Link com aparência de botão (`primary`/`secondary`), com `event` para analytics.                                                                              |
-| `ui/Tag`            | Etiqueta pequena com borda (detalhes técnicos, status).                                                                                                       |
 
 ## Estilos
 

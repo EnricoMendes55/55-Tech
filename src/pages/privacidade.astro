@@ -32,12 +32,21 @@ import { instagramUrl } from '../utils/contact';
 
       <section>
         <h2 class="font-display text-xl font-bold text-ice">Estatísticas de uso</h2>
-        <p class="mt-3">
-          Quando ativado, usamos o Google Analytics para entender quais páginas são visitadas e
-          quais botões são clicados. Ele só é carregado depois que você aceita no aviso de cookies.
-          Se recusar, nenhuma informação de navegação é enviada. Sua escolha fica salva apenas no
-          seu navegador e pode ser alterada em "Preferências de cookies", no rodapé.
-        </p>
+        {/* Acompanha o rodapé: o controle "Preferências de cookies" só existe com ga4Id preenchido. */}
+        {site.ga4Id ? (
+          <p class="mt-3">
+            Quando ativado, usamos o Google Analytics para entender quais páginas são visitadas e
+            quais botões são clicados. Ele só é carregado depois que você aceita no aviso de
+            cookies. Se recusar, nenhuma informação de navegação é enviada. Sua escolha fica salva
+            apenas no seu navegador e pode ser alterada em "Preferências de cookies", no rodapé.
+          </p>
+        ) : (
+          <p class="mt-3">
+            Hoje o site não usa ferramentas de estatística de uso: nenhuma informação de navegação é
+            enviada a serviços de análise. Se isso mudar, o Google Analytics só será carregado
+            depois que você aceitar no aviso de cookies, e esta política será atualizada.
+          </p>
+        )}
       </section>
 
       <section>

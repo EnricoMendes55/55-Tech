@@ -37,7 +37,7 @@ Cada projeto reúne as frentes que fazem sentido para o momento da empresa, conf
 
 Medimos antes de mudar. Com os números em mãos, priorizamos o que tende a gerar mais impacto, implementamos e medimos de novo para saber se funcionou.
 
-Pode ser um diagnóstico pontual ou um acompanhamento mensal, com escopo combinado.
+Pode ser um diagnóstico pontual ou um acompanhamento contínuo, com escopo e periodicidade combinados (mensal, por exemplo).
 
 ## O que esperar
 

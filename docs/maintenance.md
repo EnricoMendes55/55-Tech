@@ -145,6 +145,9 @@ npm run check:links
 - `check:links` confere, depois do build, se todo link interno e toda âncora existem, e se todo
   `?servico=` corresponde a uma opção do formulário de destino.
 - Conferir no `npm run dev` em 375 px e 1280 px e navegar por teclado no que mudou.
+- Em mudanças de cabeçalho, grades ou títulos grandes, conferir também com a letra do navegador
+  ampliada (150% e 200%): nada pode ficar cortado ou sobreposto. O padrão está em
+  `architecture.md` (Decisões › Letra ampliada).
 
 ## Git
 

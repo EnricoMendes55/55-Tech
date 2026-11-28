@@ -169,6 +169,25 @@ src/
   cobre o card, mantendo um único link por card para leitores de tela.
 - **URLs e âncoras públicas em português** (`/privacidade/`, `#servicos`, `#contato`...),
   porque são lidas por pessoas e buscadores; nomes técnicos em inglês.
+- **Letra ampliada (A10, Fase 3).** Os pontos de quebra do Tailwind (`sm`, `md`, `lg`) são
+  consultas de mídia em `rem` e só acompanham o tamanho de letra **inicial** do navegador. Quando
+  o texto cresce por outro caminho (por exemplo, ampliação só de texto), eles não reagem. Por
+  isso, os trechos que se sobrepunham usam também consultas de contêiner (`@container` com
+  `@min-[…rem]` e `@max-[…rem]`), que medem a largura disponível em relação à letra real:
+  - **cabeçalho:** a navegação completa exige `md` **e** contêiner ≥ 46rem; o rótulo completo do
+    botão, `sm` **e** ≥ 38rem; o botão some abaixo de 22,5rem de tela ou 21rem de contêiner. Se
+    mesmo assim faltar espaço, o botão do menu desce para uma segunda linha (`flex-wrap`), sem
+    reduzir o logo;
+  - **etapas** (`ProcessSteps`): 2 colunas com `sm` e ≥ 34rem; 5 colunas com `lg` e ≥ 58rem;
+  - **diagrama de Soluções integradas:** os nomes só quebram no meio da palavra abaixo de 15rem;
+  - **título do hero:** hífens condicionais (`&shy;`) desligados (`hyphens-none`) e ativos só
+    abaixo de 16rem (`hyphens-manual`).
+
+  Os limites ficam um pouco abaixo dos pontos de quebra, já descontada uma barra de rolagem de
+  até 17 px, para que nada mude com a letra normal. O `body` tem `overflow-wrap: break-word`: uma
+  palavra que não cabe na largura quebra em vez de ser cortada ou cobrir o texto vizinho. Ao criar
+  grades com várias colunas ou cabeçalhos novos, siga o mesmo padrão e confira com a letra do
+  navegador em 200% (no Chrome: Configurações › Aparência › Tamanho da fonte › Personalizar).
 
 ## Estrutura-alvo (roteiro multipágina)
 

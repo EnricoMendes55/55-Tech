@@ -21,18 +21,33 @@ const directContact = getDirectContact(await getPageName(Astro.url.pathname));
     <div class="grid-floor"></div>
   </div>
 
-  <Container class="relative pb-32 pt-20 sm:pb-44 sm:pt-28">
+  <!--
+    Ampliação de texto: os &shy; (hífen condicional, invisível) marcam onde as palavras longas do
+    título podem quebrar em português, sem depender de dicionário de hifenização do navegador. Eles
+    ficam desligados (hyphens-none) e só valem quando a coluna do título tem menos de 16rem
+    (@container), ou seja, com letra muito ampliada; na letra normal o título quebra como antes.
+    Se ainda faltar espaço, a palavra quebra (overflow-wrap, em global.css) em vez de ser cortada.
+    Os botões quebram a linha (wrap) em vez de passar da borda.
+  -->
+  <Container class="@container relative pb-32 pt-20 sm:pb-44 sm:pt-28">
     <Eyebrow>Soluções digitais</Eyebrow>
-    <h1 class="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-      Tecnologia que faz negócios <span class="text-brand-gradient">evoluírem.</span>
+    <h1 class="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight hyphens-none sm:text-6xl @max-[16rem]:hyphens-manual">
+      Tec&shy;no&shy;lo&shy;gia que faz ne&shy;gó&shy;cios{' '}
+      <span class="text-brand-gradient">evo&shy;luí&shy;rem.</span>
     </h1>
     <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{site.description}</p>
 
     <div class="mt-9 flex flex-wrap gap-4">
-      <Button href={quoteHref} event={quoteRequest.event}>
+      <Button href={quoteHref} event={quoteRequest.event} wrap>
         {quoteRequest.label}
       </Button>
-      <Button href={directContact.href} event={directContact.event} variant="secondary" external>
+      <Button
+        href={directContact.href}
+        event={directContact.event}
+        variant="secondary"
+        external
+        wrap
+      >
         {directContact.label}
       </Button>
     </div>
@@ -43,7 +58,7 @@ const directContact = getDirectContact(await getPageName(Astro.url.pathname));
       </a>
     </p>
 
-    <ul class="mt-14 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+    <ul class="mt-14 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs uppercase tracking-[0.2em] text-muted wrap-anywhere">
       <li>Estratégia</li>
       <li>Design</li>
       <li>Desenvolvimento</li>

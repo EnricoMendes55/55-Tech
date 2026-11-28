@@ -43,6 +43,12 @@ body {
   background: var(--color-deep-black);
   color: var(--color-ice);
   font-family: var(--font-sans);
+  /*
+    Ampliação de texto: uma palavra que não cabe inteira na largura disponível quebra em vez de
+    passar por cima do texto vizinho ou ser cortada. Só age nesse caso; no tamanho normal, nenhuma
+    palavra do site chega a esse limite e o layout não muda.
+  */
+  overflow-wrap: break-word;
 }
 
 :focus-visible {

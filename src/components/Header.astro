@@ -19,8 +19,11 @@ const directContact = getDirectContact(await getPageName(currentPath));
   se sobreporem. Os limites ficam um pouco abaixo dos pontos de quebra (md, sm, 22,5rem), para não
   mudar nada com a letra no tamanho normal. Se ainda faltar espaço, o botão do menu desce para uma
   segunda linha (flex-wrap) em vez de cobrir o logo, que nunca é reduzido.
+  Menu aberto com letra grande: o cabeçalho fixo pode ficar mais alto que a tela. A altura dele é
+  limitada à da tela (max-h-dvh) e o excedente rola dentro dele (overflow-y-auto), para que todos os
+  itens do menu possam ser vistos e recebam foco visível. Com o menu fechado, nada muda.
 -->
-<header class="@container sticky top-0 z-40 border-b border-surface/60 bg-deep-black/85 backdrop-blur">
+<header class="@container sticky top-0 z-40 max-h-dvh overflow-y-auto border-b border-surface/60 bg-deep-black/85 backdrop-blur">
   <Container class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-3 sm:gap-x-6">
     <a href={url('/')} class="flex items-center gap-3" aria-label="55 Tech, página inicial">
       <Image src={logo} alt="" width={124} class="h-9 w-auto" loading="eager" />

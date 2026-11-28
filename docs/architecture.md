@@ -177,7 +177,9 @@ src/
   - **cabeçalho:** a navegação completa exige `md` **e** contêiner ≥ 46rem; o rótulo completo do
     botão, `sm` **e** ≥ 38rem; o botão some abaixo de 22,5rem de tela ou 21rem de contêiner. Se
     mesmo assim faltar espaço, o botão do menu desce para uma segunda linha (`flex-wrap`), sem
-    reduzir o logo;
+    reduzir o logo. Com o menu aberto e a letra grande, o cabeçalho fixo pode passar da altura da
+    tela: ele tem altura máxima de uma tela (`max-h-dvh`) e rolagem interna (`overflow-y-auto`),
+    para que todos os itens possam ser vistos, tocados e recebam foco visível;
   - **etapas** (`ProcessSteps`): 2 colunas com `sm` e ≥ 34rem; 5 colunas com `lg` e ≥ 58rem;
   - **diagrama de Soluções integradas:** os nomes só quebram no meio da palavra abaixo de 15rem;
   - **título do hero:** hífens condicionais (`&shy;`) desligados (`hyphens-none`) e ativos só

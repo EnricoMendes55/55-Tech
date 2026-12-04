@@ -21,7 +21,7 @@ export const site: Site = {
   tagline: 'Tecnologia que faz negócios evoluírem.',
   description:
     'Estratégia, design e desenvolvimento para empresas que querem crescer com soluções digitais melhores.',
-  whatsapp: '5548991777530',
+  whatsapp: '5548996232174',
   email: '',
   instagram: '55.tech',
   availability: 'Atendimento de segunda a sexta-feira, para empresas de todo o Brasil.',

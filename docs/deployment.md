@@ -18,18 +18,24 @@ gratuito. Limites do plano gratuito relevantes: 20.000 arquivos por versão e 25
 
 ## Como publica
 
-Configuração do Workers Builds (painel: Workers & Pages → `55-tech` → Settings → Build):
+Configuração do Workers Builds (painel: Workers & Pages → `55-tech` → Settings → Builds). A seção
+tem duas abas, cada uma com o próprio comando de build; os dois precisam ser iguais:
 
-- Branch de produção: `main`.
-- Comando de build:
-  `npm ci && npm run check && npm run format:check && npm run build && npm run check:links`.
-  Um erro de tipo, de formatação ou link quebrado bloqueia a publicação.
-- Comando de deploy: `npx wrangler deploy` (usa o Wrangler fixado no `package-lock.json`).
-- Builds de outras branches: geram um preview público em
-  `<branch>-55-tech.<subdomínio>.workers.dev`, com `X-Robots-Tag: noindex`.
+- **Production** (branch `main`):
+  - Comando de build:
+    `npm ci && npm run check && npm run format:check && npm run build && npm run check:links`.
+    Um erro de tipo, de formatação ou link quebrado bloqueia a publicação.
+  - Comando de deploy: `npx wrangler deploy` (usa o Wrangler fixado no `package-lock.json`).
+- **Previews Base** (as outras branches, com "Builds for Preview branches" ligado):
+  - Comando de build: o mesmo da produção.
+  - Comando de preview: `npx wrangler preview`.
+  - Cada branch gera um preview público em `<branch>-55-tech.55tech.workers.dev`, com
+    `X-Robots-Tag: noindex`.
 - Os previews dependem de `"preview_urls": true` no `wrangler.jsonc`: com `workers_dev: false`,
   a Cloudflare os desliga se a linha faltar. A mesma opção deixa cada versão acessível em
-  `<prefixo da versão>-55-tech.<subdomínio>.workers.dev`, também com `noindex`.
+  `<prefixo da versão>-55-tech.55tech.workers.dev`, também com `noindex`.
+- Settings → Domains & Routes → Worker URL: "Production" (`55-tech.55tech.workers.dev`)
+  desligado; "Preview" ligado.
 
 O nome do Worker no painel precisa ser igual ao `name` do `wrangler.jsonc` (`55-tech`).
 

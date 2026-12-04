@@ -28,7 +28,8 @@ tem duas abas, cada uma com o próprio comando de build; os dois precisam ser ig
   - Comando de deploy: `npx wrangler deploy` (usa o Wrangler fixado no `package-lock.json`).
 - **Previews Base** (as outras branches, com "Builds for Preview branches" ligado):
   - Comando de build: o mesmo da produção.
-  - Comando de preview: `npx wrangler preview`.
+  - Comando de preview: `npx wrangler preview` (em beta na Cloudflare; exige o bloco
+    `"previews": {}` no `wrangler.jsonc`, mesmo vazio).
   - Cada branch gera um preview público em `<branch>-55-tech.55tech.workers.dev`, com
     `X-Robots-Tag: noindex`.
 - Os previews dependem de `"preview_urls": true` no `wrangler.jsonc`: com `workers_dev: false`,

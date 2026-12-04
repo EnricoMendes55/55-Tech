@@ -19,6 +19,9 @@
   // linha, a Cloudflare os desliga junto com o workers_dev. São públicos, mas não indexáveis
   // (X-Robots-Tag: noindex, da Cloudflare e de public/_headers).
   "preview_urls": true,
+  // Exigido pelo `wrangler preview` (comando dos previews de branch no Workers Builds). Vazio:
+  // os previews usam as mesmas configurações de cima.
+  "previews": {},
   // Não envia estatísticas de uso do Wrangler à Cloudflare a partir deste projeto.
   "send_metrics": false,
 }

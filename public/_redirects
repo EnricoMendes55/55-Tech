@@ -1,0 +1,4 @@
+# Redirecionamentos aplicados pela Cloudflare (Workers com arquivos estáticos).
+# Caminhos do endereço antigo (/55-Tech/...) digitados ou colados no domínio oficial.
+/55-Tech/* /:splat 301
+/55-Tech /  301

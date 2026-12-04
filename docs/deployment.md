@@ -77,7 +77,12 @@ novo commit (de preferência `git revert`), para que o próximo push não publiq
 
 O site foi publicado em https://enricomendes55.github.io/55-Tech/ até a Fase 4. O GitHub Pages
 não permite redirecionamento 301, então o workflow `legacy-redirects.yml` publica lá só páginas de
-encaminhamento, geradas por `tools/build-legacy-redirects.mjs` a partir das páginas do build:
+encaminhamento, geradas por `tools/build-legacy-redirects.mjs` a partir das páginas do build.
+
+O workflow só roda manualmente (GitHub → Actions → "Encaminhamento do endereço antigo" → "Run
+workflow", na `main`): na primeira vez, depois de validar o domínio oficial; depois, só quando uma
+página for criada, removida ou renomeada. Até lá, o endereço antigo continua com a última versão
+publicada.
 
 | Situação            | JavaScript ligado                                                                       | JavaScript desligado                                                         |
 | ------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -90,8 +95,9 @@ encaminhamento, geradas por `tools/build-legacy-redirects.mjs` a partir das pág
 - O Google trata o `meta refresh` imediato como redirecionamento permanente. O Change of Address
   do Search Console não se aplica (exige propriedade de domínio e 301).
 - Manter indefinidamente: custo zero e protege links já compartilhados.
-- Voltar a publicar o site completo no endereço antigo (emergência): rodar manualmente, a partir
-  da tag `v0.3.0`, o workflow daquela versão (`deploy.yml`), em Actions → "Run workflow".
+- Voltar a publicar o site completo no endereço antigo (emergência): rodar o mesmo workflow
+  preenchendo o campo da tag (por exemplo, `v0.3.0`). Ele gera e publica o site daquela versão,
+  com o caminho `/55-Tech/` dela. Para voltar ao encaminhamento, rodar de novo com o campo vazio.
 
 ## robots.txt e sitemap
 

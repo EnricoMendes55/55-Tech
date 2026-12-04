@@ -1,57 +1,91 @@
 # Publicação
 
-## Como funciona
+## Visão geral
 
-O workflow `.github/workflows/deploy.yml` roda a cada push na `main` (e manualmente pela aba
-Actions, em "Run workflow"):
+| Peça                                                       | Papel                                                                                  |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Cloudflare Workers (só arquivos estáticos, plano gratuito) | Serve `dist/` em https://55techsolutions.com/                                          |
+| Workers Builds (integração oficial Cloudflare ↔ GitHub)    | A cada push na `main`, verifica, gera o build e publica                                |
+| `wrangler.jsonc`                                           | Configuração do Worker: pasta servida, 404, barra final, sem `workers.dev` de produção |
+| `public/_headers`                                          | Cabeçalhos HTTP: segurança, cache de `/_astro/`, `noindex` em `*.workers.dev`          |
+| `public/_redirects`                                        | `/55-Tech/...` no domínio novo → mesmo caminho na raiz (301)                           |
+| GitHub Actions (`ci.yml`)                                  | Só verificação, em toda branch e pull request; não publica nada                        |
+| Painel da Cloudflare (DNS e regras)                        | Domínio, `www` → raiz (301), HTTP → HTTPS, HSTS                                        |
 
-1. `npm ci` — instala as dependências exatas do `package-lock.json`.
-2. `npm run check` — erros de TypeScript e Astro bloqueiam a publicação.
-3. `npm run format:check` — arquivos fora do padrão do Prettier bloqueiam a publicação.
-4. `npm run build` — gera `dist/`.
-5. `npm run check:links` — um link interno quebrado bloqueia a publicação.
-6. Envia `dist/` ao GitHub Pages.
+Não há código de servidor: requisições de arquivos estáticos são gratuitas e ilimitadas no plano
+gratuito. Limites do plano gratuito relevantes: 20.000 arquivos por versão e 25 MiB por arquivo
+(o site tem cerca de 40 arquivos), 3.000 minutos de build por mês e um build por vez.
 
-Push em outras branches não publica nada.
+## Como publica
 
-## Acompanhar
+Configuração do Workers Builds (painel: Workers & Pages → `55-tech` → Settings → Build):
 
-- Status: aba **Actions** do repositório. Verde = publicado em
-  https://enricomendes55.github.io/55-Tech/ (pode levar um ou dois minutos para aparecer).
-- Configuração do Pages: Settings → Pages, com "Source" em **GitHub Actions**.
+- Branch de produção: `main`.
+- Comando de build:
+  `npm ci && npm run check && npm run format:check && npm run build && npm run check:links`.
+  Um erro de tipo, de formatação ou link quebrado bloqueia a publicação.
+- Comando de deploy: `npx wrangler deploy` (usa o Wrangler fixado no `package-lock.json`).
+- Builds de outras branches: geram um preview público em
+  `<branch>-55-tech.<subdomínio>.workers.dev`, com `X-Robots-Tag: noindex`.
+
+O nome do Worker no painel precisa ser igual ao `name` do `wrangler.jsonc` (`55-tech`).
+
+## Acompanhar e conferir
+
+- Status de cada build: painel da Cloudflare → Workers & Pages → `55-tech` → Deployments (e o
+  aviso no commit do GitHub).
+- Antes de publicar, para ver o site como a Cloudflare vai servir:
+  `npm run build && npx wrangler dev` → http://localhost:8787/ (cabeçalhos, 404, redirecionamentos).
 
 ## Se falhar
 
-Abra a execução com X vermelho e veja o passo que falhou.
+| Passo          | Causa comum                                                    | O que fazer                                      |
+| -------------- | -------------------------------------------------------------- | ------------------------------------------------ |
+| `npm ci`       | `package-lock.json` desatualizado                              | Rodar `npm install` localmente e commitar o lock |
+| `check`        | Erro de tipo ou import quebrado                                | Rodar `npm run check` localmente e corrigir      |
+| `format:check` | Arquivo não formatado                                          | Rodar `npm run format` e commitar                |
+| `build`        | Erro em componente, página ou campo inválido em `src/content/` | Rodar `npm run build` e ler a mensagem           |
+| `check:links`  | Link ou âncora que não existe                                  | Rodar `npm run build` e `npm run check:links`    |
+| deploy         | Nome do Worker diferente do `wrangler.jsonc`                   | Conferir os dois nomes                           |
 
-| Passo          | Causa comum                                                       | O que fazer                                              |
-| -------------- | ----------------------------------------------------------------- | -------------------------------------------------------- |
-| `npm ci`       | `package-lock.json` desatualizado                                 | Rodar `npm install` localmente e commitar o lock         |
-| `check`        | Erro de tipo ou import quebrado                                   | Rodar `npm run check` localmente e corrigir              |
-| `format:check` | Arquivo não formatado                                             | Rodar `npm run format` e commitar                        |
-| `build`        | Erro em componente ou página, ou campo inválido em `src/content/` | Rodar `npm run build` localmente e ler a mensagem        |
-| `check:links`  | Link ou âncora que não existe                                     | Rodar `npm run build` e `npm run check:links` localmente |
-| deploy         | Pages desativado ou permissão                                     | Conferir Settings → Pages                                |
+Enquanto um build falha, o site continua com a última versão publicada.
 
-Enquanto o novo deploy não passa, o site continua com a última versão publicada.
+## Voltar a uma versão anterior (rollback)
 
-## Base path
+Painel → Workers & Pages → `55-tech` → Deployments → na versão desejada, menu ⋯ → Rollback.
+É imediato e vale para as 100 versões mais recentes. Depois, corrija o problema na `main` com um
+novo commit (de preferência `git revert`), para que o próximo push não publique o erro de novo.
 
-O site vive em `https://enricomendes55.github.io/55-Tech/`, definido em `astro.config.mjs`
-(`site` + `base`). Por isso todo link interno usa `url()` de `src/utils/url.ts`.
+## Domínio, HTTPS e redirecionamentos (painel da Cloudflare)
 
-## Domínio próprio
+- `55techsolutions.com`: Custom Domain do Worker (a Cloudflare cria o registro DNS e o
+  certificado).
+- `www.55techsolutions.com`: registro com proxy e uma Redirect Rule 301 para
+  `https://55techsolutions.com`, preservando caminho e parâmetros.
+- Always Use HTTPS: HTTP → HTTPS com 301.
+- HSTS: ligado só depois de validar o HTTPS, sem `includeSubDomains` e sem preload, para não
+  limitar subdomínios futuros (por exemplo, o do CRM). Para desligar o HTTPS algum dia, primeiro
+  reduzir o `max-age` a 0 e esperar o prazo anterior.
+- Caminhos de página sem barra final (`/contato`) recebem 307 para `/contato/`, comportamento
+  padrão da Cloudflare para pastas com `index.html`.
+- Não criar registros curinga (`*`). Subdomínios e e-mail ficam livres para uso futuro.
 
-1. Em `astro.config.mjs`, troque `site` pelo domínio e remova a linha `base`.
-2. Crie `public/CNAME` contendo apenas o domínio (ex.: `55tech.com.br`).
-3. Configure o DNS no registrador conforme a documentação do GitHub Pages e informe o domínio
-   em Settings → Pages; ative "Enforce HTTPS".
+## Endereço antigo (GitHub Pages)
 
-Os links feitos com `url()` se ajustam sozinhos.
+O site foi publicado em https://enricomendes55.github.io/55-Tech/ até a Fase 4. O GitHub Pages
+não permite redirecionamento 301; a estratégia de encaminhamento para o domínio novo está
+descrita na seção "Encaminhamento do endereço antigo" (quando ativada). Até lá, o GitHub Pages
+mantém a última publicação, sem novos deploys.
 
-## robots.txt
+## robots.txt e sitemap
 
-Gerado no build por `src/pages/robots.txt.ts`, apontando para o sitemap. Enquanto o site estiver
-em `github.io/55-Tech`, os buscadores não o leem (só procuram na raiz do domínio); com domínio
-próprio, passa a valer. Até lá, o sitemap
-pode ser enviado manualmente no Google Search Console.
+Gerados no build (`src/pages/robots.txt.ts` e `@astrojs/sitemap`), com o domínio de `site` em
+`astro.config.mjs`. Na raiz do domínio próprio, o robots.txt passa a ser lido pelos buscadores.
+O sitemap é enviado no Google Search Console (propriedade de domínio `55techsolutions.com`,
+verificada por um registro TXT que deve ficar no DNS).
+
+## Robôs de IA
+
+Os bloqueios gerais de robôs de IA da Cloudflare ficam desligados (padrão para domínios novos:
+"Allow"), e o robots.txt gerenciado não é usado: o robots.txt publicado é o do build. As
+proteções contra tráfego malicioso da Cloudflare continuam ativas.

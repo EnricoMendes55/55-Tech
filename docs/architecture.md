@@ -10,7 +10,9 @@
 | `@astrojs/sitemap`                              | Gera `sitemap-index.xml` no build.                                                      |
 | Fontsource (Space Grotesk, Manrope, Space Mono) | Fontes servidas pelo próprio site, sem depender do Google Fonts.                        |
 | Prettier + plugins Astro e Tailwind             | Formatação automática; o plugin do Tailwind ordena as classes.                          |
-| GitHub Actions + GitHub Pages                   | Build e publicação a cada push na `main` (ver `deployment.md`).                         |
+| Cloudflare Workers (só arquivos estáticos)      | Hospedagem em https://55techsolutions.com/, publicada a cada push na `main`.            |
+| Wrangler (`wrangler.jsonc`)                     | Configuração da hospedagem e servidor local idêntico ao da Cloudflare.                  |
+| GitHub Actions                                  | Verificação (check, formatação, build, links) em toda branch (ver `deployment.md`).     |
 
 Sem React: a interatividade (menu do celular, formulário, consentimento) cabe em poucos
 `<script>` em TypeScript, que o Astro empacota e otimiza.
@@ -18,8 +20,10 @@ Sem React: a interatividade (menu do celular, formulário, consentimento) cabe e
 ## Pastas
 
 ```
-astro.config.mjs        Endereço do site (site + base), integrações e Tailwind
-public/                 Copiado como está: favicon.png e og.png (imagem de compartilhamento)
+astro.config.mjs        Endereço do site (site), integrações e Tailwind
+wrangler.jsonc          Hospedagem na Cloudflare: pasta servida, 404, barra final, sem workers.dev
+public/                 Copiado como está: favicon.png, og.png (imagem de compartilhamento),
+                        _headers (cabeçalhos HTTP) e _redirects (caminhos antigos /55-Tech)
 tools/check-links.mjs   Confere os links internos de dist/ (roda no CI depois do build)
 src/
   content.config.ts     Schemas das coleções de conteúdo (Content Collections)
@@ -27,7 +31,7 @@ src/
   assets/               Logos; o Astro otimiza no build (astro:assets)
   styles/global.css     Tailwind, tokens da marca (@theme), utilitários e estilos base
   data/                 Conteúdo estruturado e tipado
-    site.ts             Nome, slogan, descrição, contatos, atendimento, atuação, GA4 e menu
+    site.ts             Nome, slogan, descrição, contatos, atendimento, atuação, analytics e menu
     contactForm.ts      Textos do formulário de orçamento e da mensagem que ele prepara
     about.ts            Diferenciais (home e /quem-somos/)
     process.ts          Etapas do processo, passos depois do pedido de orçamento e formatos de trabalho
@@ -146,7 +150,12 @@ src/
 
 ## Decisões
 
-- **Base path.** O site vive em `/55-Tech`; todo link interno passa por `url()`.
+- **Domínio e caminhos.** O site fica na raiz de https://55techsolutions.com/ (`site` em
+  `astro.config.mjs`, sem `base`). Canonical, Open Graph, sitemap, robots.txt e JSON-LD derivam
+  de `site`; todo link interno passa por `url()`. O endereço antigo (`github.io/55-Tech`) só
+  encaminha para o novo (ver `deployment.md`).
+- **Estatísticas sem cookies.** O Cloudflare Web Analytics só é carregado com
+  `cloudflareAnalyticsToken` preenchido em `site.ts`; a política de privacidade muda junto.
 - **Consentimento.** O GA4 só carrega com `ga4Id` preenchido em `site.ts` **e** aceite do visitante.
   A escolha fica no `localStorage` na chave `consentimento-analytics` (valores `aceito`/`recusado`).
   Essa chave é dado persistido no navegador dos visitantes e não deve ser renomeada.
@@ -197,3 +206,16 @@ Planejada para as próximas fases, sujeita a aprovação a cada etapa:
 
 - `src/content/` + `src/content.config.ts` (Content Collections) para blog, cases e páginas de serviço.
 - Páginas: `/planos/`, `/cases/` e `/blog/`, quando houver conteúdo real (preços, clientes, artigos).
+
+## Outros idiomas (planejamento, nada implementado)
+
+O domínio `.com` prevê a expansão internacional. Quando houver versões em inglês e espanhol:
+
+- O português continua na raiz (`/`); as traduções ficam em subpastas: `/en/` e `/es/`, no mesmo
+  domínio. O Astro tem roteamento por idioma nativo (`i18n`, com `prefixDefaultLocale: false`).
+- Cada versão tem `lang` próprio e `og:locale`; `hreflang` (com reciprocidade e `x-default`) só
+  entra quando a página traduzida existir. Nada de páginas vazias.
+- Sem redirecionamento automático por IP ou idioma do navegador: no máximo um seletor visível.
+- Textos já ficam fora dos componentes (`src/data`, `src/content`), o que facilita traduzir.
+  Os caminhos em português (`/servicos/`) não mudam; as traduções podem ter caminhos próprios
+  (`/en/services/`).

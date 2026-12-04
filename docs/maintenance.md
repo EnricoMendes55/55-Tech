@@ -7,13 +7,13 @@ npm install
 npm run dev
 ```
 
-O site abre em http://localhost:4321/55-Tech/ e recarrega a cada alteração.
+O site abre em http://localhost:4321/ e recarrega a cada alteração.
 
 ## Tarefas comuns
 
-**Contatos e GA4** — `src/data/site.ts`.
+**Contatos e analytics** — `src/data/site.ts`.
 
-- `whatsapp`: só dígitos, com DDI e DDD (ex.: `5548999999999`). Vazio: os botões de contato
+- `whatsapp`: só dígitos, com DDI e DDD (oficial: `5548996232174`). Vazio: os botões de contato
   direto levam ao Instagram, o formulário não aparece e "Solicitar orçamento" leva à página
   `/contato/`.
 - `email`: vazio = não aparece no site.
@@ -22,6 +22,9 @@ O site abre em http://localhost:4321/55-Tech/ e recarrega a cada alteração.
   `country` vai para o `areaServed` dos dados estruturados da organização.
 - `ga4Id`: vazio = sem analytics e sem banner de cookies. Preenchido, o banner aparece e o
   Google Analytics só carrega depois que o visitante aceita.
+- `cloudflareAnalyticsToken`: vazio = sem Cloudflare Web Analytics. Preenchido (token do painel
+  da Cloudflare, instalação por JS snippet), o script entra em todas as páginas, sem cookies e sem
+  banner, e a política de privacidade passa a descrevê-lo. Ligar só com aprovação.
 
 **Formulário de orçamento** — rótulos, opções de prazo, orientações, nota, mensagens de erro e o
 formato da mensagem do WhatsApp em `src/data/contactForm.ts`. O limite do campo de necessidade
@@ -84,7 +87,7 @@ mudar quebra links já compartilhados. Header e rodapé leem a mesma lista.
 **Ordem das seções da página inicial** — `src/pages/index.astro`.
 
 **Criar uma página** — `src/pages/nome.astro` usando o `BaseLayout` com `title` e
-`description` (modelo: `privacidade.astro`). Fica em `/55-Tech/nome/`.
+`description` (modelo: `privacidade.astro`). Fica em `/nome/`.
 Links para ela: `url('/nome/')`. Estrutura sugerida:
 
 ```astro

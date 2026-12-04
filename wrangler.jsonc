@@ -1,0 +1,20 @@
+// Hospedagem na Cloudflare: Worker só com arquivos estáticos (sem código de servidor), que serve
+// a pasta dist/ gerada pelo `npm run build`. Detalhes em docs/deployment.md.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Precisa ser igual ao nome do Worker no painel da Cloudflare, ou o build falha.
+  "name": "55-tech",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./dist",
+    // Caminho inexistente: serve a 404.html com status 404.
+    "not_found_handling": "404-page",
+    // /contato → /contato/ (as páginas são pastas com index.html).
+    "html_handling": "auto-trailing-slash",
+  },
+  // Sem endereço *.workers.dev de produção: o site só responde no domínio oficial, sem cópia
+  // duplicada para os buscadores. Os previews de branch continuam funcionando.
+  "workers_dev": false,
+  // Não envia estatísticas de uso do Wrangler à Cloudflare a partir deste projeto.
+  "send_metrics": false,
+}

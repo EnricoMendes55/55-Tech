@@ -10,7 +10,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import { coverage, site } from '../data/site';
-import { instagramUrl } from '../utils/contact';
+import { getWhatsAppUrl, instagramUrl } from '../utils/contact';
 import { url } from '../utils/url';
 
 interface Props {
@@ -39,6 +39,16 @@ const jsonLd = {
   logo: new URL(url('/favicon.png'), Astro.site).href,
   areaServed: { '@type': 'Country', name: coverage.country },
   sameAs: [instagramUrl],
+  // Canal oficial de atendimento comercial (WhatsApp Business), no formato internacional.
+  ...(site.whatsapp && {
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: `+${site.whatsapp}`,
+      url: getWhatsAppUrl(),
+      availableLanguage: 'pt-BR',
+    },
+  }),
 };
 ---
 

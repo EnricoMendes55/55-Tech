@@ -1,0 +1,18 @@
+# Cabeçalhos HTTP aplicados pela Cloudflare (Workers com arquivos estáticos).
+# Formato: caminho ou URL e, abaixo, os cabeçalhos com recuo. Detalhes em docs/deployment.md.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Arquivos do build com hash no nome: o conteúdo nunca muda, então podem ficar em cache por 1 ano.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Qualquer endereço *.workers.dev (previews de branch, versões) fica fora dos buscadores.
+# O site oficial é só https://55techsolutions.com/.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

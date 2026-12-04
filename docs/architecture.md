@@ -21,7 +21,7 @@ Sem React: a interatividade (menu do celular, formulário, consentimento) cabe e
 
 ```
 astro.config.mjs        Endereço do site (site), integrações e Tailwind
-wrangler.jsonc          Hospedagem na Cloudflare: pasta servida, 404, barra final, previews em workers.dev
+wrangler.jsonc          Hospedagem na Cloudflare: pasta servida, 404, barra final, sem workers.dev nem previews
 public/                 Copiado como está: favicon.png, og.png (imagem de compartilhamento),
                         _headers (cabeçalhos HTTP) e _redirects (caminhos antigos /55-Tech)
 tools/check-links.mjs   Confere os links internos de dist/ (roda no CI depois do build)

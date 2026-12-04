@@ -2,15 +2,15 @@
 
 ## Visão geral
 
-| Peça                                                       | Papel                                                                                  |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Cloudflare Workers (só arquivos estáticos, plano gratuito) | Serve `dist/` em https://55techsolutions.com/                                          |
-| Workers Builds (integração oficial Cloudflare ↔ GitHub)    | A cada push na `main`, verifica, gera o build e publica                                |
-| `wrangler.jsonc`                                           | Configuração do Worker: pasta servida, 404, barra final, sem `workers.dev` de produção |
-| `public/_headers`                                          | Cabeçalhos HTTP: segurança, cache de `/_astro/`, `noindex` em `*.workers.dev`          |
-| `public/_redirects`                                        | `/55-Tech/...` no domínio novo → mesmo caminho na raiz (301)                           |
-| GitHub Actions (`ci.yml`)                                  | Só verificação, em toda branch e pull request; não publica nada                        |
-| Painel da Cloudflare (DNS e regras)                        | Domínio, `www` → raiz (301), HTTP → HTTPS, HSTS                                        |
+| Peça                                                       | Papel                                                                                   |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Cloudflare Workers (só arquivos estáticos, plano gratuito) | Serve `dist/` em https://55techsolutions.com/                                           |
+| Workers Builds (integração oficial Cloudflare ↔ GitHub)    | A cada push na `main`, verifica, gera o build e publica                                 |
+| `wrangler.jsonc`                                           | Configuração do Worker: pasta servida, 404, barra final, sem `workers.dev` nem previews |
+| `public/_headers`                                          | Cabeçalhos HTTP: segurança, cache de `/_astro/`, `noindex` em `*.workers.dev`           |
+| `public/_redirects`                                        | `/55-Tech/...` no domínio novo → mesmo caminho na raiz (301)                            |
+| GitHub Actions (`ci.yml`)                                  | Só verificação, em toda branch e pull request; não publica nada                         |
+| Painel da Cloudflare (DNS e regras)                        | Domínio, `www` → raiz (301), HTTP → HTTPS, HSTS                                         |
 
 Não há código de servidor: requisições de arquivos estáticos são gratuitas e ilimitadas no plano
 gratuito. Limites do plano gratuito relevantes: 20.000 arquivos por versão e 25 MiB por arquivo
@@ -18,25 +18,28 @@ gratuito. Limites do plano gratuito relevantes: 20.000 arquivos por versão e 25
 
 ## Como publica
 
-Configuração do Workers Builds (painel: Workers & Pages → `55-tech` → Settings → Builds). A seção
-tem duas abas, cada uma com o próprio comando de build; os dois precisam ser iguais:
+Configuração do Workers Builds (painel: Workers & Pages → `55-tech` → Settings → Builds), aba
+**Production** (branch `main`):
 
-- **Production** (branch `main`):
-  - Comando de build:
-    `npm ci && npm run check && npm run format:check && npm run build && npm run check:links`.
-    Um erro de tipo, de formatação ou link quebrado bloqueia a publicação.
-  - Comando de deploy: `npx wrangler deploy` (usa o Wrangler fixado no `package-lock.json`).
-- **Previews Base** (as outras branches, com "Builds for Preview branches" ligado):
-  - Comando de build: o mesmo da produção.
-  - Comando de preview: `npx wrangler preview` (em beta na Cloudflare; exige o bloco
-    `"previews": {}` no `wrangler.jsonc`, mesmo vazio).
-  - Cada branch gera um preview público em `<branch>-55-tech.55tech.workers.dev`, com
-    `X-Robots-Tag: noindex`.
-- Os previews dependem de `"preview_urls": true` no `wrangler.jsonc`: com `workers_dev: false`,
-  a Cloudflare os desliga se a linha faltar. A mesma opção deixa cada versão acessível em
-  `<prefixo da versão>-55-tech.55tech.workers.dev`, também com `noindex`.
-- Settings → Domains & Routes → Worker URL: "Production" (`55-tech.55tech.workers.dev`)
-  desligado; "Preview" ligado.
+- Comando de build:
+  `npm ci && npm run check && npm run format:check && npm run build && npm run check:links`.
+  Um erro de tipo, de formatação ou link quebrado bloqueia a publicação.
+- Comando de deploy: `npx wrangler deploy` (usa o Wrangler fixado no `package-lock.json`).
+- Aba **Previews Base**: "Builds for Preview branches" desligado. As outras branches são
+  verificadas só pelo GitHub Actions (`ci.yml`); para ver uma mudança antes do merge, usar
+  `npx wrangler dev` (abaixo).
+- Settings → Domains & Routes → Worker URL: "Production" e "Preview" desligados. O site só
+  responde em `55techsolutions.com`.
+
+### Previews (desligados)
+
+Os previews de branch foram usados na preparação da Fase 4 e desligados depois da publicação, para
+não haver cópias públicas fora do domínio oficial (cada versão publicada também ficava acessível em
+`<prefixo>-55-tech.55tech.workers.dev`). Para religar, num pull request: `"preview_urls": true` e
+`"previews": {}` no `wrangler.jsonc` (o `wrangler preview`, em beta, exige o bloco mesmo vazio);
+no painel, "Builds for Preview branches" ligado, com o mesmo comando de build da produção e o
+comando de preview `npx wrangler preview`. O `public/_headers` já manda `X-Robots-Tag: noindex`
+em qualquer `*.workers.dev`.
 
 O nome do Worker no painel precisa ser igual ao `name` do `wrangler.jsonc` (`55-tech`).
 

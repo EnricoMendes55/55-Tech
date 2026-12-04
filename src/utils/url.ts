@@ -1,12 +1,12 @@
-// O site é publicado dentro de uma subpasta (/55-Tech). Este helper coloca o prefixo
-// certo em qualquer link interno, então a troca por domínio próprio não exige mexer nos componentes.
+// Todo link interno passa por aqui. Hoje o site fica na raiz do domínio (sem `base`); se um dia
+// for publicado numa subpasta, basta definir `base` no astro.config.mjs, sem mexer nos componentes.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export function url(path = '/'): string {
   return `${base}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
-/** Caminho da página aberta sem o base path (ex.: '/55-Tech/contato/' → '/contato/'). */
+/** Caminho da página aberta sem o base path (ex.: com base '/docs', '/docs/contato/' → '/contato/'). */
 export function withoutBase(pathname: string): string {
   return (pathname.startsWith(base) ? pathname.slice(base.length) : pathname) || '/';
 }

@@ -3,7 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/layout/Container.astro';
 import PageHeader from '../components/layout/PageHeader.astro';
 import { site } from '../data/site';
-import { instagramUrl } from '../utils/contact';
+import { getDirectContact, instagramUrl } from '../utils/contact';
+
+const whatsApp = site.whatsapp ? getDirectContact('Privacidade') : undefined;
 ---
 
 <BaseLayout
@@ -17,8 +19,9 @@ import { instagramUrl } from '../utils/contact';
       <section>
         <h2 class="font-display text-xl font-bold text-ice">O que este site coleta</h2>
         <p class="mt-3">
-          Por padrão, nada. Este site não tem cadastro, não usa cookies de publicidade e não
-          armazena as mensagens que você escreve.
+          Este site não tem cadastro, não usa cookies de publicidade e não armazena as mensagens que
+          você escreve. Os dados técnicos tratados na hospedagem e nas estatísticas de uso estão
+          descritos abaixo.
         </p>
       </section>
 
@@ -32,6 +35,17 @@ import { instagramUrl } from '../utils/contact';
 
       <section>
         <h2 class="font-display text-xl font-bold text-ice">Estatísticas de uso</h2>
+        {/* Acompanha src/data/site.ts: cada ferramenta só é descrita quando está ligada. */}
+        {site.cloudflareAnalyticsToken && (
+          <p class="mt-3">
+            Usamos o Cloudflare Web Analytics para medir, de forma agregada, quais páginas são
+            visitadas e quanto tempo elas levam para carregar. Ele não usa cookies nem guarda
+            informações no seu navegador. A cada visita, um script da Cloudflare envia dados
+            técnicos, como a página acessada, a página de origem, o tipo de navegador e de
+            dispositivo e os tempos de carregamento. A Cloudflare também recebe o endereço IP, como
+            em qualquer acesso pela internet.
+          </p>
+        )}
         {/* Acompanha o rodapé: o controle "Preferências de cookies" só existe com ga4Id preenchido. */}
         {site.ga4Id ? (
           <p class="mt-3">
@@ -41,19 +55,24 @@ import { instagramUrl } from '../utils/contact';
             apenas no seu navegador e pode ser alterada em "Preferências de cookies", no rodapé.
           </p>
         ) : (
-          <p class="mt-3">
-            Hoje o site não usa ferramentas de estatística de uso: nenhuma informação de navegação é
-            enviada a serviços de análise. Se isso mudar, o Google Analytics só será carregado
-            depois que você aceitar no aviso de cookies, e esta política será atualizada.
-          </p>
+          !site.cloudflareAnalyticsToken && (
+            <p class="mt-3">
+              Hoje o site não usa ferramentas de estatística de uso: nenhuma informação de navegação
+              é enviada a serviços de análise. Se isso mudar, esta política será atualizada.
+            </p>
+          )
         )}
       </section>
 
       <section>
         <h2 class="font-display text-xl font-bold text-ice">Hospedagem</h2>
         <p class="mt-3">
-          O site é hospedado no GitHub Pages. Como qualquer servidor web, o GitHub pode registrar
-          dados técnicos de acesso, como o endereço IP, por motivos de segurança.
+          O site é hospedado na Cloudflare, que fornece infraestrutura de hospedagem, distribuição
+          de conteúdo e segurança. Durante o acesso, dados técnicos, como endereço IP e informações
+          da requisição, podem ser tratados para garantir o funcionamento, a disponibilidade e a
+          segurança do site. O endereço antigo (enricomendes55.github.io/55-Tech) continua no GitHub
+          Pages apenas para encaminhar visitantes a este endereço, e o GitHub também pode tratar
+          esses dados técnicos nesses acessos.
         </p>
       </section>
 
@@ -67,6 +86,21 @@ import { instagramUrl } from '../utils/contact';
               pelo e-mail{' '}
               <a href={`mailto:${site.email}`} class="text-ice underline underline-offset-4">
                 {site.email}
+              </a>
+              {whatsApp ? ', ' : ' ou '}
+            </>
+          )}
+          {whatsApp && (
+            <>
+              pelo{' '}
+              <a
+                href={whatsApp.href}
+                class="text-ice underline underline-offset-4"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-event={whatsApp.event}
+              >
+                WhatsApp
               </a>{' '}
               ou{' '}
             </>

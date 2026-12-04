@@ -14,6 +14,12 @@ interface Site {
   availability: string;
   /** ID de medição do GA4 (G-XXXXXXXXXX). Vazio = sem analytics e sem banner de cookies. */
   ga4Id: string;
+  /**
+   * Token do Cloudflare Web Analytics (painel da Cloudflare → Web Analytics → site → "Manage
+   * site", instalação por JS snippet). Vazio = o script não é carregado. Não usa cookies, então
+   * não depende do banner; a política de privacidade muda sozinha conforme este campo.
+   */
+  cloudflareAnalyticsToken: string;
 }
 
 export const site: Site = {
@@ -21,11 +27,12 @@ export const site: Site = {
   tagline: 'Tecnologia que faz negócios evoluírem.',
   description:
     'Estratégia, design e desenvolvimento para empresas que querem crescer com soluções digitais melhores.',
-  whatsapp: '5548991777530',
+  whatsapp: '5548996232174',
   email: '',
   instagram: '55.tech',
   availability: 'Atendimento de segunda a sexta-feira, para empresas de todo o Brasil.',
   ga4Id: '',
+  cloudflareAnalyticsToken: '',
 };
 
 /**

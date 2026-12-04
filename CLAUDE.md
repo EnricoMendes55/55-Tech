@@ -1,7 +1,8 @@
 # 55 Tech — padrões do projeto
 
 Site institucional da 55 Tech: Astro + TypeScript + Tailwind CSS, gerado como site estático
-e publicado no GitHub Pages pelo GitHub Actions (todo push na `main` publica).
+e publicado na Cloudflare (Workers com arquivos estáticos) em https://55techsolutions.com/
+(todo push na `main` publica).
 Documentação detalhada em `docs/`: architecture.md, maintenance.md, deployment.md.
 
 ## Idioma
@@ -13,11 +14,12 @@ Documentação detalhada em `docs/`: architecture.md, maintenance.md, deployment
 
 ## Comandos
 
-- `npm run dev` — desenvolvimento em http://localhost:4321/55-Tech/
+- `npm run dev` — desenvolvimento em http://localhost:4321/
 - `npm run check` — erros de TypeScript e Astro
 - `npm run format` / `npm run format:check` — Prettier
 - `npm run build` / `npm run preview` — build de produção e conferência local
 - `npm run check:links` — links internos e âncoras do build (depois do `build`)
+- `npx wrangler dev` — serve o `dist/` como a Cloudflare (cabeçalhos, 404, redirecionamentos)
 
 ## Onde cada coisa vive
 
@@ -48,7 +50,7 @@ Documentação detalhada em `docs/`: architecture.md, maintenance.md, deployment
 
 ## Links e caminhos
 
-- Links internos sempre com `url()` de `src/utils/url.ts` (o site vive em `/55-Tech`).
+- Links internos sempre com `url()` de `src/utils/url.ts` (o site fica na raiz do domínio).
 - Links externos com `target="_blank"` levam `rel="noopener noreferrer"`.
 
 ## SEO, acessibilidade e performance (em toda página nova)
@@ -62,6 +64,8 @@ Documentação detalhada em `docs/`: architecture.md, maintenance.md, deployment
 ## Analytics e privacidade
 
 - Nada de rastreamento sem consentimento: GA4 só carrega com `ga4Id` preenchido + aceite.
+- Cloudflare Web Analytics (sem cookies) só com `cloudflareAnalyticsToken` preenchido, com
+  aprovação; a política de privacidade acompanha os dois campos.
 - Eventos de clique pelo atributo `data-event="event_name"` (snake_case, em inglês).
 
 ## Conteúdo

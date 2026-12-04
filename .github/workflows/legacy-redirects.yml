@@ -1,0 +1,53 @@
+# Endereço antigo (https://enricomendes55.github.io/55-Tech/): publica no GitHub Pages só as
+# páginas que encaminham para https://55techsolutions.com/. Detalhes em docs/deployment.md.
+name: Encaminhamento do endereço antigo
+
+# Só roda manualmente (Actions → "Run workflow", na main): o endereço antigo passa a encaminhar
+# depois que o domínio oficial estiver validado, e as páginas de encaminhamento só mudam quando
+# uma página é criada, removida ou renomeada.
+on:
+  workflow_dispatch:
+    inputs:
+      full_site_ref:
+        description: 'Emergência: tag do site completo a republicar (ex.: v0.3.0). Vazio = encaminhamento.'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Vazio = a branch em que o workflow foi disparado (main).
+          ref: ${{ inputs.full_site_ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - if: inputs.full_site_ref == ''
+        run: node tools/build-legacy-redirects.mjs dist dist-legacy
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ inputs.full_site_ref == '' && 'dist-legacy' || 'dist' }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

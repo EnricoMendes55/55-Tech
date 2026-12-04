@@ -73,9 +73,22 @@ novo commit (de preferência `git revert`), para que o próximo push não publiq
 ## Endereço antigo (GitHub Pages)
 
 O site foi publicado em https://enricomendes55.github.io/55-Tech/ até a Fase 4. O GitHub Pages
-não permite redirecionamento 301; a estratégia de encaminhamento para o domínio novo está
-descrita na seção "Encaminhamento do endereço antigo" (quando ativada). Até lá, o GitHub Pages
-mantém a última publicação, sem novos deploys.
+não permite redirecionamento 301, então o workflow `legacy-redirects.yml` publica lá só páginas de
+encaminhamento, geradas por `tools/build-legacy-redirects.mjs` a partir das páginas do build:
+
+| Situação            | JavaScript ligado                                                                       | JavaScript desligado                                                         |
+| ------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Página existente    | Mesmo caminho no domínio oficial, com parâmetros (`?servico=`) e âncora (`#formulario`) | `meta refresh` imediato para o mesmo caminho, sem parâmetros e âncora        |
+| Caminho inexistente | Mesmo caminho no domínio oficial, que responde com a 404 de lá                          | Fica na 404 do endereço antigo (status 404), com link para o domínio oficial |
+
+- Cada página tem `canonical` para a URL nova e um link visível "Continuar para…".
+- O destino é sempre montado sobre `https://55techsolutions.com`: nenhum endereço visitado leva a
+  outro domínio.
+- O Google trata o `meta refresh` imediato como redirecionamento permanente. O Change of Address
+  do Search Console não se aplica (exige propriedade de domínio e 301).
+- Manter indefinidamente: custo zero e protege links já compartilhados.
+- Voltar a publicar o site completo no endereço antigo (emergência): rodar manualmente, a partir
+  da tag `v0.3.0`, o workflow daquela versão (`deploy.yml`), em Actions → "Run workflow".
 
 ## robots.txt e sitemap
 

@@ -2,11 +2,10 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// `site` + `base` formam o endereço público: https://enricomendes55.github.io/55-Tech
-// Ao usar domínio próprio, troque `site` pelo domínio e remova a linha `base`.
+// `site` é o endereço oficial: canonical, Open Graph, sitemap, robots.txt e dados estruturados
+// saem dele. O site fica na raiz do domínio, sem `base`.
 export default defineConfig({
-  site: 'https://enricomendes55.github.io',
-  base: '/55-Tech',
+  site: 'https://55techsolutions.com',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

@@ -17,7 +17,7 @@ function htmlFiles(dir) {
   });
 }
 
-/** Converte um caminho público (/55-Tech/servicos/) no arquivo correspondente em dist/. */
+/** Converte um caminho público (/servicos/, ou /base/servicos/ se houver `base`) no arquivo de dist/. */
 function resolveFile(pathname) {
   const local = decodeURIComponent(pathname.slice(base.length)) || '/';
   const candidates = local.endsWith('/')

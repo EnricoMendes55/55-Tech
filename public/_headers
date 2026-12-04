@@ -12,7 +12,7 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Qualquer endereço *.workers.dev (previews de branch, versões) fica fora dos buscadores.
+# Qualquer endereço *.workers.dev (previews e versões, hoje desligados) fica fora dos buscadores.
 # O site oficial é só https://55techsolutions.com/.
 https://:version.:subdomain.workers.dev/*
   X-Robots-Tag: noindex

@@ -73,6 +73,13 @@ novo commit (de preferência `git revert`), para que o próximo push não publiq
 - `www.55techsolutions.com`: registro com proxy e uma Redirect Rule 301 para
   `https://55techsolutions.com`, preservando caminho e parâmetros.
 - Always Use HTTPS: HTTP → HTTPS com 301.
+- Speed → Real user monitoring: **Disable**. No plano gratuito, a Cloudflare liga sozinha o RUM
+  em domínios novos com proxy e injeta nas páginas o script do Web Analytics
+  (`static.cloudflareinsights.com`), sem passar pelo código. Isso aconteceu na ativação do domínio
+  e foi desligado. Manter desligado: o analytics, quando aprovado, entra só pelo
+  `cloudflareAnalyticsToken` (Web Analytics → instalação por JS snippet), junto com a política.
+  Para conferir: o HTML servido a um navegador não pode conter `cloudflareinsights` com o token
+  vazio.
 - HSTS: ligado só depois de validar o HTTPS, sem `includeSubDomains` e sem preload, para não
   limitar subdomínios futuros (por exemplo, o do CRM). Para desligar o HTTPS algum dia, primeiro
   reduzir o `max-age` a 0 e esperar o prazo anterior.

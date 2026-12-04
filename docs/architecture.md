@@ -155,7 +155,8 @@ src/
   de `site`; todo link interno passa por `url()`. O endereço antigo (`github.io/55-Tech`) só
   encaminha para o novo (ver `deployment.md`).
 - **Estatísticas sem cookies.** O Cloudflare Web Analytics só é carregado com
-  `cloudflareAnalyticsToken` preenchido em `site.ts`; a política de privacidade muda junto.
+  `cloudflareAnalyticsToken` preenchido em `site.ts`; a política de privacidade muda junto. A
+  injeção automática da Cloudflare (Speed → Real user monitoring) fica desligada no painel.
 - **Consentimento.** O GA4 só carrega com `ga4Id` preenchido em `site.ts` **e** aceite do visitante.
   A escolha fica no `localStorage` na chave `consentimento-analytics` (valores `aceito`/`recusado`).
   Essa chave é dado persistido no navegador dos visitantes e não deve ser renomeada.

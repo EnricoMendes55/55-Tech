@@ -13,8 +13,12 @@
     "html_handling": "auto-trailing-slash",
   },
   // Sem endereço *.workers.dev de produção: o site só responde no domínio oficial, sem cópia
-  // duplicada para os buscadores. Os previews de branch continuam funcionando.
+  // duplicada para os buscadores.
   "workers_dev": false,
+  // Previews de branch e URLs de versão em *.workers.dev. Precisa ficar explícito: sem esta
+  // linha, a Cloudflare os desliga junto com o workers_dev. São públicos, mas não indexáveis
+  // (X-Robots-Tag: noindex, da Cloudflare e de public/_headers).
+  "preview_urls": true,
   // Não envia estatísticas de uso do Wrangler à Cloudflare a partir deste projeto.
   "send_metrics": false,
 }

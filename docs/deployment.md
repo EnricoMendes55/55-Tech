@@ -27,6 +27,9 @@ Configuração do Workers Builds (painel: Workers & Pages → `55-tech` → Sett
 - Comando de deploy: `npx wrangler deploy` (usa o Wrangler fixado no `package-lock.json`).
 - Builds de outras branches: geram um preview público em
   `<branch>-55-tech.<subdomínio>.workers.dev`, com `X-Robots-Tag: noindex`.
+- Os previews dependem de `"preview_urls": true` no `wrangler.jsonc`: com `workers_dev: false`,
+  a Cloudflare os desliga se a linha faltar. A mesma opção deixa cada versão acessível em
+  `<prefixo da versão>-55-tech.<subdomínio>.workers.dev`, também com `noindex`.
 
 O nome do Worker no painel precisa ser igual ao `name` do `wrangler.jsonc` (`55-tech`).
 

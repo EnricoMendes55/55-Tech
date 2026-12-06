@@ -32,7 +32,7 @@ const quoteHref = getQuoteHref(undefined, { onHome: true });
     e não disputam espaço com o título nem com os botões.
   -->
   <Container class="@container relative pt-10 pb-12 sm:pt-16 sm:pb-14 lg:pt-12 lg:pb-16">
-    <div class="grid grid-cols-1 items-center gap-10 lg:@min-[56rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:@min-[56rem]:gap-6 xl:@min-[56rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+    <div class="grid grid-cols-1 items-center gap-10 lg:@min-[56rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:@min-[56rem]:gap-6 xl:@min-[56rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.42fr)]">
       <div>
         <Eyebrow>{hero.eyebrow}</Eyebrow>
         <h1 class="mt-5 max-w-[18ch] font-display text-[2.5rem] leading-[1.05] font-bold tracking-tight text-balance @max-[17rem]:text-[2rem] sm:text-[3.4rem] lg:text-[2.9rem] xl:text-[3.6rem]">
@@ -59,14 +59,14 @@ const quoteHref = getQuoteHref(undefined, { onHome: true });
         </div>
       </div>
 
-      <figure class="-mx-3 max-w-xl sm:mx-auto sm:w-full lg:@min-[56rem]:-mr-4 lg:@min-[56rem]:max-w-none xl:@min-[56rem]:-mr-12">
+      <figure class="-mx-3 max-w-xl sm:mx-auto sm:w-full lg:@min-[56rem]:-mr-4 lg:@min-[56rem]:max-w-none xl:@min-[56rem]:-mr-10">
         <Picture
           src={heroDevices}
           alt={hero.mockup.alt}
           formats={['avif']}
           fallbackFormat="webp"
           widths={[480, 720, 960, 1280, 1700]}
-          sizes="(min-width: 1280px) 760px, (min-width: 1024px) 60vw, (min-width: 640px) 576px, 100vw"
+          sizes="(min-width: 1280px) 800px, (min-width: 1024px) 60vw, (min-width: 640px) 576px, 100vw"
           loading="eager"
           fetchpriority="high"
           class="h-auto w-full"

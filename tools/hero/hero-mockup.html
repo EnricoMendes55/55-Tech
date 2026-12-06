@@ -63,8 +63,8 @@
         bottom: 6px;
         height: 120px;
         background:
-          radial-gradient(closest-side, rgb(120 86 255 / 0.55), transparent 75%),
-          radial-gradient(closest-side at 30% 50%, rgb(33 212 253 / 0.25), transparent 80%);
+          radial-gradient(closest-side, rgb(120 86 255 / 0.36), transparent 75%),
+          radial-gradient(closest-side at 30% 50%, rgb(33 212 253 / 0.16), transparent 80%);
         filter: blur(18px);
       }
       .floor-line {
@@ -76,9 +76,9 @@
         background: linear-gradient(
           90deg,
           transparent,
-          rgb(33 212 253 / 0.7),
-          rgb(120 86 255 / 0.9),
-          rgb(247 71 185 / 0.7),
+          rgb(33 212 253 / 0.4),
+          rgb(120 86 255 / 0.55),
+          rgb(247 71 185 / 0.4),
           transparent
         );
         filter: blur(1.5px);
@@ -103,8 +103,8 @@
         box-shadow:
           inset 0 0 0 1px rgb(255 255 255 / 0.14),
           inset 0 1px 0 rgb(255 255 255 / 0.25),
-          -14px 0 40px -18px rgb(33 212 253 / 0.65),
-          18px 0 46px -20px rgb(247 71 185 / 0.55),
+          -14px 0 40px -20px rgb(33 212 253 / 0.38),
+          18px 0 46px -22px rgb(247 71 185 / 0.3),
           0 40px 70px -20px rgb(0 0 0 / 0.85);
       }
       .lid::before {
@@ -132,19 +132,47 @@
         border-radius: 2px;
         background: rgb(255 255 255 / 0.05);
       }
+      /* Tampo da base, visto um pouco de cima: trapézio que se abre em direção à borda frontal. */
+      .deck {
+        position: relative;
+        left: -32px;
+        width: 594px;
+        height: 12px;
+        margin-top: -2px;
+        clip-path: polygon(4.2% 0, 95.8% 0, 100% 100%, 0 100%);
+        background:
+          linear-gradient(
+            90deg,
+            rgb(0 0 0 / 0.35),
+            transparent 14%,
+            transparent 86%,
+            rgb(0 0 0 / 0.35)
+          ),
+          linear-gradient(180deg, #2a2a40 0%, #4b4b68 45%, #7d7d9e 100%);
+      }
+      .deck::before {
+        /* dobradiça: faixa escura logo abaixo da tampa */
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 9%;
+        right: 9%;
+        height: 3px;
+        border-radius: 0 0 3px 3px;
+        background: #07070e;
+      }
       .base {
         position: relative;
         left: -32px;
         width: 594px;
-        height: 19px;
-        margin-top: -1px;
-        border-radius: 4px 4px 16px 16px / 4px 4px 12px 12px;
-        background: linear-gradient(180deg, #9a9abb 0%, #5b5b7c 14%, #2e2e46 48%, #15151f 100%);
+        height: 14px;
+        border-radius: 1px 1px 14px 14px / 1px 1px 10px 10px;
+        background: linear-gradient(180deg, #c4c4dc 0%, #8a8aab 12%, #4a4a68 45%, #1b1b2a 100%);
         box-shadow:
           inset 0 1px 0 rgb(255 255 255 / 0.55),
           inset 0 -2px 3px rgb(0 0 0 / 0.5),
           0 18px 30px -8px rgb(0 0 0 / 0.9),
-          0 2px 18px -4px rgb(120 86 255 / 0.5);
+          0 2px 18px -6px rgb(120 86 255 / 0.3);
       }
       .base::after {
         /* sombra de contato com a superfície */
@@ -165,7 +193,7 @@
         top: 0;
         left: 50%;
         width: 96px;
-        height: 7px;
+        height: 5px;
         margin-left: -48px;
         border-radius: 0 0 9px 9px;
         background: linear-gradient(180deg, #1a1a2e, #3a3a58);
@@ -398,8 +426,8 @@
         box-shadow:
           inset 0 0 0 1px rgb(255 255 255 / 0.16),
           inset 0 1px 0 rgb(255 255 255 / 0.3),
-          18px 0 44px -16px rgb(247 71 185 / 0.6),
-          -10px 0 30px -14px rgb(33 212 253 / 0.45),
+          18px 0 44px -18px rgb(247 71 185 / 0.34),
+          -10px 0 30px -16px rgb(33 212 253 / 0.26),
           0 34px 60px -14px rgb(0 0 0 / 0.9);
       }
       .dash {
@@ -627,8 +655,8 @@
         box-shadow:
           inset 0 0 0 1px rgb(255 255 255 / 0.2),
           inset 0 1px 0 rgb(255 255 255 / 0.35),
-          -12px 0 34px -12px rgb(33 212 253 / 0.6),
-          14px 0 36px -12px rgb(247 71 185 / 0.55),
+          -12px 0 34px -14px rgb(33 212 253 / 0.34),
+          14px 0 36px -14px rgb(247 71 185 / 0.3),
           0 34px 50px -10px rgb(0 0 0 / 0.95);
       }
       .phone::before {
@@ -861,6 +889,7 @@
             </div>
           </div>
         </div>
+        <div class="deck"></div>
         <div class="base"></div>
       </div>
 

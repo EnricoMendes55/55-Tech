@@ -1,0 +1,71 @@
+---
+// Menu compacto do cabeçalho (celular e tablet): os links, "Para imobiliárias" em destaque e o
+// bloco de orçamento. Abre e fecha pelo botão #menu-button do Header (script no Header).
+import Button from './ui/Button.astro';
+import Icon from './ui/Icon.astro';
+import Container from './layout/Container.astro';
+import { navigation } from '../data/site';
+import { getDirectContact, getQuoteHref, quoteRequest } from '../utils/contact';
+import { getPageName } from '../utils/pages';
+import { getCurrentState, url } from '../utils/url';
+
+interface Props {
+  /** Classes do botão de destaque, compartilhadas com o cabeçalho. */
+  featuredClass: string;
+}
+
+const { featuredClass } = Astro.props;
+const currentPath = Astro.url.pathname;
+const quoteHref = getQuoteHref();
+const directContact = getDirectContact(await getPageName(currentPath));
+const links = navigation.filter((item) => !item.featured);
+const featured = navigation.find((item) => item.featured);
+---
+
+<nav
+  id="mobile-menu"
+  aria-label="Principal (celular)"
+  class="hidden border-t border-surface/60 lg:@min-[62rem]:hidden"
+>
+  <Container as="ul" class="py-3">
+    {links.map((item) => (
+      <li>
+        <a
+          href={url(item.path)}
+          data-event={item.event}
+          aria-current={getCurrentState(item.path, currentPath)}
+          class="block py-3 text-lg font-medium text-ice aria-[current]:text-cyan"
+        >
+          {item.label}
+        </a>
+      </li>
+    ))}
+    {featured && (
+      <li class="py-2">
+        <a
+          href={url(featured.path)}
+          data-event={featured.event}
+          aria-current={getCurrentState(featured.path, currentPath)}
+          class:list={[featuredClass, 'flex w-full py-3 text-center']}
+        >
+          <Icon name="house" class="size-4" />
+          {featured.label}
+        </a>
+      </li>
+    )}
+    <li class="mt-2 flex flex-col items-start gap-1 border-t border-surface/60 pt-4">
+      <Button href={quoteHref} event={quoteRequest.event} icon="message-circle" wrap>
+        {quoteRequest.label}
+      </Button>
+      <a
+        href={directContact.href}
+        data-event={directContact.event}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block py-3 font-medium text-ice"
+      >
+        {directContact.label}
+      </a>
+    </li>
+  </Container>
+</nav>

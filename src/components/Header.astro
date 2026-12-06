@@ -2,26 +2,26 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-55.png';
 import Button from './ui/Button.astro';
+import Icon from './ui/Icon.astro';
 import Container from './layout/Container.astro';
+import MobileMenu from './MobileMenu.astro';
 import { navigation } from '../data/site';
-import { getDirectContact, getQuoteHref, quoteRequest } from '../utils/contact';
-import { getPageName } from '../utils/pages';
+import { getQuoteHref, quoteRequest } from '../utils/contact';
 import { getCurrentState, url } from '../utils/url';
 
 const currentPath = Astro.url.pathname;
 const quoteHref = getQuoteHref();
-const directContact = getDirectContact(await getPageName(currentPath));
 // Os links comuns e o item em destaque ("Para imobiliárias"), mostrado como botão de contorno.
 const links = navigation.filter((item) => !item.featured);
 const featured = navigation.find((item) => item.featured);
 const featuredClass =
-  'border-brand-gradient items-center justify-center rounded-full px-4 font-bold text-ice transition hover:text-cyan';
+  'border-brand-gradient items-center justify-center gap-2 rounded-full px-4 font-bold text-ice transition hover:text-cyan';
 ---
 
 <!--
   Ampliação de texto: o cabeçalho é um contêiner (@container) e as consultas @min/@max em rem
   usam o tamanho real da letra. Com letra grande, ele passa à navegação compacta antes de os itens
-  se sobreporem. Os limites ficam um pouco abaixo dos pontos de quebra (md, sm, 22,5rem), para não
+  se sobreporem. Os limites ficam um pouco abaixo dos pontos de quebra (lg, sm, 22,5rem), para não
   mudar nada com a letra no tamanho normal. Se ainda faltar espaço, o botão do menu desce para uma
   segunda linha (flex-wrap) em vez de cobrir o logo, que nunca é reduzido.
   Menu aberto com letra grande: o cabeçalho fixo pode ficar mais alto que a tela. A altura dele é
@@ -30,23 +30,37 @@ const featuredClass =
   Navegação completa (links + "Para imobiliárias" + orçamento) a partir de 1024 px (lg) e contêiner
   de 62rem: abaixo disso ela não cabe numa linha. Entre 640 px (sm, contêiner de 39rem) e esse
   ponto, "Para imobiliárias" fica na barra, ao lado do orçamento; abaixo, só no menu, em destaque.
+  Rolagem: depois dos primeiros pixels, o fundo fica mais opaco e ganha sombra (data-scrolled).
+  Só cor e sombra mudam, nunca a altura, para a página não pular.
 -->
-<header class="@container sticky top-0 z-40 max-h-dvh overflow-y-auto border-b border-surface/60 bg-deep-black/85 backdrop-blur">
-  <Container class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-3 sm:gap-x-6">
+<header
+  data-site-header
+  class="@container sticky top-0 z-40 max-h-dvh overflow-y-auto border-b border-surface/60 bg-deep-black/80 backdrop-blur-md transition-[background-color,box-shadow] duration-300 data-[scrolled]:bg-deep-black/95 data-[scrolled]:shadow-lg data-[scrolled]:shadow-black/40"
+>
+  <Container class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 py-3 sm:gap-x-6 lg:py-3.5">
     <a href={url('/')} class="flex items-center gap-3" aria-label="55 Tech, página inicial">
-      <Image src={logo} alt="" width={124} class="h-9 w-auto" loading="eager" />
-      <span class="font-display text-sm font-medium tracking-[0.35em] text-ice">TECH</span>
+      {/* O PNG tem um halo transparente: a altura visível do "55" é cerca de 2/3 da imagem. */}
+      <Image
+        src={logo}
+        alt=""
+        width={168}
+        class="h-10 w-auto sm:h-11 lg:@min-[62rem]:h-[3.25rem]"
+        loading="eager"
+      />
+      <span class="font-display text-sm font-medium tracking-[0.35em] text-ice sm:text-base">
+        TECH
+      </span>
     </a>
 
     <nav aria-label="Principal" class="ml-auto hidden lg:@min-[62rem]:block">
-      <ul class="flex items-center gap-7 text-sm font-medium text-muted">
+      <ul class="flex items-center gap-7 text-[0.9375rem] font-medium text-ice/75 xl:gap-8">
         {links.map((item) => (
           <li>
             <a
               href={url(item.path)}
               data-event={item.event}
               aria-current={getCurrentState(item.path, currentPath)}
-              class="transition hover:text-ice aria-[current]:text-ice"
+              class="relative inline-block py-2 transition after:absolute after:inset-x-0 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-gradient after:opacity-0 after:transition hover:text-ice hover:after:opacity-50 aria-[current]:text-ice aria-[current]:after:opacity-100"
             >
               {item.label}
             </a>
@@ -58,8 +72,9 @@ const featuredClass =
               href={url(featured.path)}
               data-event={featured.event}
               aria-current={getCurrentState(featured.path, currentPath)}
-              class:list={[featuredClass, 'inline-flex py-2 text-sm whitespace-nowrap']}
+              class:list={[featuredClass, 'inline-flex py-2.5 text-sm whitespace-nowrap']}
             >
+              <Icon name="house" class="size-4" />
               {featured.label}
             </a>
           </li>
@@ -67,7 +82,7 @@ const featuredClass =
       </ul>
     </nav>
 
-    <div class="ml-auto flex items-center gap-3">
+    <div class="ml-auto flex items-center gap-2 sm:gap-3">
       {/* Entre sm e lg: o destaque fica na barra, já que a navegação completa está no menu. */}
       {featured && (
         <a
@@ -79,13 +94,15 @@ const featuredClass =
             'hidden py-2.5 text-sm whitespace-nowrap sm:@min-[39rem]:inline-flex lg:@min-[62rem]:hidden',
           ]}
         >
+          <Icon name="house" class="size-4" />
           {featured.label}
         </a>
       )}
       {/*
-          Orçamento no cabeçalho: rótulo completo a partir de 640 px; "Orçamento" entre 360 e
-          639 px; abaixo de 360 px (22,5rem, que acompanha o tamanho de letra do navegador) não
-          cabe ao lado do logo e fica só no menu. O nome acessível é sempre o completo.
+          Orçamento no cabeçalho: rótulo completo a partir de 768 px (md, contêiner de 46rem);
+          "Orçamento" entre 360 e 767 px, com o ícone só a partir de 640 px (sm); abaixo de 360 px
+          (22,5rem, que acompanha o tamanho de letra do navegador) não cabe ao lado do logo e fica
+          só no menu. O nome acessível é sempre o completo.
         */}
       <Button
         href={quoteHref}
@@ -93,8 +110,9 @@ const featuredClass =
         ariaLabel={quoteRequest.label}
         class="py-2.5 max-[22.5rem]:hidden @max-[21rem]:hidden max-sm:px-4 sm:px-5"
       >
-        <span class="sm:@min-[38rem]:hidden">{quoteRequest.shortLabel}</span>
-        <span class="hidden sm:@min-[38rem]:inline">{quoteRequest.label}</span>
+        <Icon name="message-circle" class="hidden size-4 sm:block" />
+        <span class="md:@min-[46rem]:hidden">{quoteRequest.shortLabel}</span>
+        <span class="hidden md:@min-[46rem]:inline">{quoteRequest.label}</span>
       </Button>
 
       <button
@@ -105,68 +123,12 @@ const featuredClass =
         aria-controls="mobile-menu"
         aria-label="Abrir menu"
       >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 20 20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <path d="M3 6h14M3 10h14M3 14h14"></path>
-        </svg>
+        <Icon name="menu" class="size-5" />
       </button>
     </div>
   </Container>
 
-  <nav
-    id="mobile-menu"
-    aria-label="Principal (celular)"
-    class="hidden border-t border-surface/60 lg:@min-[62rem]:hidden"
-  >
-    <Container as="ul" class="py-3">
-      {links.map((item) => (
-        <li>
-          <a
-            href={url(item.path)}
-            data-event={item.event}
-            aria-current={getCurrentState(item.path, currentPath)}
-            class="block py-3 font-medium text-ice"
-          >
-            {item.label}
-          </a>
-        </li>
-      ))}
-      {featured && (
-        <li class="py-2">
-          <a
-            href={url(featured.path)}
-            data-event={featured.event}
-            aria-current={getCurrentState(featured.path, currentPath)}
-            class:list={[featuredClass, 'flex w-full py-3 text-center']}
-          >
-            {featured.label}
-          </a>
-        </li>
-      )}
-      <li class="mt-2 flex flex-col items-start gap-1 border-t border-surface/60 pt-4">
-        <Button href={quoteHref} event={quoteRequest.event} wrap>
-          {quoteRequest.label}
-        </Button>
-        <a
-          href={directContact.href}
-          data-event={directContact.event}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="block py-3 font-medium text-ice"
-        >
-          {directContact.label}
-        </a>
-      </li>
-    </Container>
-  </nav>
+  <MobileMenu featuredClass={featuredClass} />
 </header>
 
 <script>
@@ -194,4 +156,10 @@ const featuredClass =
       button?.focus();
     }
   });
+
+  // Fundo mais opaco depois de rolar (só cor e sombra; a altura não muda).
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const updateScrolled = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+  updateScrolled();
+  window.addEventListener('scroll', updateScrolled, { passive: true });
 </script>

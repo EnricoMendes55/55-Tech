@@ -25,6 +25,7 @@ const currentPath = Astro.url.pathname;
           <li>
             <a
               href={url(item.path)}
+              data-event={item.event}
               aria-current={getCurrentState(item.path, currentPath)}
               class="inline-block py-1 transition hover:text-ice"
             >

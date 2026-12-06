@@ -48,6 +48,13 @@ interface NavigationItem {
    * Faz parte da URL pública, por isso continua em português.
    */
   path: string;
+  /**
+   * Destaque no cabeçalho (botão de contorno em gradiente, depois dos links e antes de
+   * "Solicitar orçamento"). Use em no máximo um item. No rodapé, aparece como link comum.
+   */
+  featured?: boolean;
+  /** Nome do evento de analytics do clique (`data-event`), quando houver. */
+  event?: string;
 }
 
 export const navigation: NavigationItem[] = [
@@ -55,4 +62,10 @@ export const navigation: NavigationItem[] = [
   { label: 'Processo', path: '/#processo' },
   { label: 'Sobre', path: '/quem-somos/' },
   { label: 'Contato', path: '/contato/' },
+  {
+    label: 'Para imobiliárias',
+    path: '/imobiliarias/',
+    featured: true,
+    event: 'real_estate_nav_click',
+  },
 ];

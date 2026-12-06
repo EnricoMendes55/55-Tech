@@ -17,6 +17,8 @@
   --color-muted: #b7b4d4;
   /* Borda de cards e controles: contraste mínimo de 3:1 sobre deep-black e midnight. */
   --color-stroke: #645f9e;
+  /* Violeta profundo: fundo das faixas de campanha (ex.: seção de imobiliárias da Home). */
+  --color-deep-violet: #1b1142;
 
   /*
     Só para a demonstração conceitual de /imobiliarias/ (src/components/real-estate/demo/): uma
@@ -59,8 +61,11 @@ body {
     Ampliação de texto: uma palavra que não cabe inteira na largura disponível quebra em vez de
     passar por cima do texto vizinho ou ser cortada. Só age nesse caso; no tamanho normal, nenhuma
     palavra do site chega a esse limite e o layout não muda.
+    `anywhere` (e não `break-word`): a palavra longa também deixa de impor a largura mínima de
+    cards, colunas de grade e itens com ícone ao lado, que assim cabem na tela em vez de criar
+    rolagem lateral.
   */
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 :focus-visible {
@@ -85,12 +90,40 @@ body {
   color: transparent;
 }
 
-/* Borda fina em gradiente, usada nos cards em destaque */
+/*
+  Borda fina em gradiente, usada nos cards em destaque. O preenchimento é midnight; para outro,
+  defina --fill no elemento (ex.: [--fill:var(--color-deep-black)]).
+*/
 @utility border-brand-gradient {
   border: 1px solid transparent;
   background:
-    linear-gradient(var(--color-midnight), var(--color-midnight)) padding-box,
+    linear-gradient(var(--fill, var(--color-midnight)), var(--fill, var(--color-midnight)))
+      padding-box,
     var(--gradient-brand) border-box;
+}
+
+/*
+  Superfície dos cards (Fase 5.2): midnight com um leve clarão no alto, para dar volume sem
+  efeitos pesados. Só tokens da marca.
+*/
+@utility surface-card {
+  background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-surface) 55%, transparent),
+      transparent 55%
+    )
+    var(--color-midnight);
+}
+
+/* Fundo de faixa com foco de luz violeta no alto (seções de destaque e área de conversão). */
+@utility bg-spotlight {
+  background:
+    radial-gradient(
+      60rem 30rem at 50% 10rem,
+      color-mix(in oklab, var(--color-violet) 17%, transparent),
+      transparent 70%
+    ),
+    var(--color-deep-black);
 }
 
 @media (prefers-reduced-motion: reduce) {

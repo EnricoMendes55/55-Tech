@@ -1,21 +1,36 @@
 ---
-// Seção de página: largura do Container e espaçamento vertical padrão.
-// `tone="alt"` aplica a faixa de fundo alternada, com bordas em cima e embaixo.
+// Seção de página: largura do Container e espaçamento vertical.
+// `tone`: default (sem fundo), alt (faixa alternada com bordas), spotlight (foco de luz violeta
+// no alto) ou band (faixa midnight, mais marcada). `spacing`: compact, default ou loose, para dar
+// ritmo à rolagem (seções densas mais compactas, destaques com mais respiro).
 // `class` vai para o Container interno (ex.: grid de duas colunas).
 import Container from './Container.astro';
 
 interface Props {
   /** Âncora pública da seção (ex.: 'servicos'). Mudar quebra links já compartilhados. */
   id?: string;
-  tone?: 'default' | 'alt';
+  tone?: 'default' | 'alt' | 'spotlight' | 'band';
+  spacing?: 'compact' | 'default' | 'loose';
   class?: string;
 }
 
-const { id, tone = 'default', class: className } = Astro.props;
+const { id, tone = 'default', spacing = 'default', class: className } = Astro.props;
+
+const tones = {
+  default: '',
+  alt: 'border-y border-surface/60 bg-midnight/40',
+  spotlight: 'bg-spotlight',
+  band: 'border-y border-surface/70 bg-midnight/70',
+};
+const spacings = {
+  compact: 'py-16 sm:py-20',
+  default: 'py-20 sm:py-24',
+  loose: 'py-24 sm:py-32',
+};
 ---
 
-<section id={id} class:list={[tone === 'alt' && 'border-y border-surface/60 bg-midnight/40']}>
-  <Container class:list={['py-20 sm:py-28', className]}>
+<section id={id} class={tones[tone] || undefined}>
+  <Container class:list={[spacings[spacing], className]}>
     <slot />
   </Container>
 </section>

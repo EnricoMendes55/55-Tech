@@ -3,6 +3,7 @@ kind: service
 order: 2
 number: '02'
 title: 'Landing Pages'
+icon: 'layout-template'
 summary: 'Páginas estratégicas para campanhas, apresentação de ofertas e captação de contatos.'
 goal: 'Transformar visitas em contatos com uma página focada em um único objetivo.'
 seoDescription: 'Landing pages e páginas de vendas para campanhas, apresentação de ofertas e captação de contatos, com foco em um único objetivo.'

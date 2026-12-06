@@ -3,6 +3,7 @@ kind: service
 order: 4
 number: '04'
 title: 'Sistemas Personalizados'
+icon: 'layout-dashboard'
 summary: 'Sistemas de gestão, automações, painéis e integrações sob medida para a sua operação.'
 goal: 'Reduzir tarefas manuais, organizar informações e ganhar eficiência.'
 seoDescription: 'Sistemas de gestão sob medida, automações, painéis administrativos e integrações para reduzir tarefas manuais e organizar as informações da empresa.'

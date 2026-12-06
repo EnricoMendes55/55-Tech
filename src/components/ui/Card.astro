@@ -1,6 +1,7 @@
 ---
-// Superfície padrão: fundo midnight, borda e cantos arredondados.
+// Superfície padrão: fundo midnight com leve clarão no alto (surface-card), borda e cantos.
 // O espaçamento interno fica com quem usa (`class="p-6"`), porque varia entre os cards.
+// `interactive`: para cards clicáveis; sobe 2 px e acende a borda ao passar o mouse ou com foco.
 import type { HTMLAttributes } from 'astro/types';
 
 // `novalidate` para quando o card é um formulário (`as="form"`); `href` quando é um link (`as="a"`).
@@ -10,11 +11,20 @@ interface Props
     Pick<HTMLAttributes<'form'>, 'novalidate'>,
     Pick<HTMLAttributes<'a'>, 'href'> {
   as?: 'div' | 'article' | 'li' | 'form' | 'a';
+  interactive?: boolean;
 }
 
-const { as: Tag = 'div', class: className, ...attrs } = Astro.props;
+const { as: Tag = 'div', interactive = false, class: className, ...attrs } = Astro.props;
 ---
 
-<Tag class:list={['rounded-2xl border border-stroke bg-midnight', className]} {...attrs}>
+<Tag
+  class:list={[
+    'surface-card rounded-2xl border border-stroke/80',
+    interactive &&
+      'transition duration-200 focus-within:border-lavender hover:-translate-y-0.5 hover:border-lavender hover:shadow-[0_18px_40px_-24px_var(--color-violet)] focus-visible:border-lavender motion-reduce:hover:translate-y-0',
+    className,
+  ]}
+  {...attrs}
+>
   <slot />
 </Tag>

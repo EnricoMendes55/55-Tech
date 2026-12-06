@@ -3,6 +3,7 @@ kind: service
 order: 1
 number: '01'
 title: 'Identidade Visual'
+icon: 'pen-tool'
 summary: 'Criação e modernização de logotipos e identidade visual.'
 goal: 'Apresentar a marca com consistência e profissionalismo em todos os canais.'
 seoDescription: 'Criação e modernização de logotipos e identidade visual para apresentar a sua marca com consistência e profissionalismo em todos os canais.'

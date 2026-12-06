@@ -2,6 +2,7 @@
 kind: audit
 order: 7
 title: 'Auditoria Digital 55'
+icon: 'scan-search'
 summary: 'Uma análise do seu site atual: experiência no celular, SEO técnico básico, desempenho e oportunidades de conversão.'
 goal: 'Saber o que melhorar primeiro no seu site, com prioridades claras.'
 seoDescription: 'Diagnóstico do seu site atual, com escopo e condições definidos em proposta: experiência no celular, SEO técnico, desempenho e oportunidades de conversão.'

@@ -1,0 +1,85 @@
+---
+// Fundo das áreas de campanha para imobiliárias (seção da Home e topo de /imobiliarias/):
+// violeta profundo, a foto da casa ao entardecer à direita (dissolvida no violeta) e linhas de luz
+// em cima e embaixo. Decorativo (alt vazio, aria-hidden). O pai precisa de `relative`, `isolate`
+// e `overflow-hidden`, com fundo `bg-deep-violet`.
+// `priority`: carregamento prioritário (quando a foto aparece no topo da página).
+import { Picture } from 'astro:assets';
+import dusk from '../../assets/real-estate/exterior-dusk.jpg';
+
+interface Props {
+  priority?: boolean;
+}
+
+const { priority = false } = Astro.props;
+---
+
+<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+  <Picture
+    src={dusk}
+    alt=""
+    formats={['avif']}
+    fallbackFormat="webp"
+    widths={[640, 960, 1280, 1600]}
+    sizes="(min-width: 1024px) 66vw, 100vw"
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    class="photo absolute inset-y-0 right-0 h-full w-full object-cover lg:w-[66%]"
+  />
+  <div class="veil absolute inset-0"></div>
+  <div class="rim absolute inset-x-0 top-0 h-px"></div>
+  <div class="rim absolute inset-x-0 bottom-0 h-px"></div>
+</div>
+
+<style>
+  /* A foto se dissolve no violeta: máscara para baixo (celular) e para a esquerda (computador). */
+  .photo {
+    mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.25) 60%, transparent);
+  }
+  .veil {
+    background:
+      radial-gradient(
+        40rem 30rem at 85% 70%,
+        color-mix(in oklab, var(--color-pink) 16%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        36rem 26rem at 10% 10%,
+        color-mix(in oklab, var(--color-violet) 30%, transparent),
+        transparent 70%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--color-deep-violet) 35%, transparent),
+        color-mix(in oklab, var(--color-deep-violet) 70%, transparent)
+      );
+  }
+  .rim {
+    background: var(--gradient-brand);
+    opacity: 0.55;
+  }
+  @media (min-width: 64rem) {
+    .photo {
+      mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.85) 38%, black 70%);
+    }
+    .veil {
+      background:
+        radial-gradient(
+          36rem 30rem at 72% 55%,
+          color-mix(in oklab, var(--color-violet) 22%, transparent),
+          transparent 70%
+        ),
+        radial-gradient(
+          30rem 24rem at 100% 100%,
+          color-mix(in oklab, var(--color-pink) 18%, transparent),
+          transparent 70%
+        ),
+        linear-gradient(
+          90deg,
+          var(--color-deep-violet) 38%,
+          color-mix(in oklab, var(--color-deep-violet) 45%, transparent) 64%,
+          color-mix(in oklab, var(--color-deep-violet) 25%, transparent)
+        );
+    }
+  }
+</style>

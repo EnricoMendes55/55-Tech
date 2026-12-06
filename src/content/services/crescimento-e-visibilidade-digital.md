@@ -3,6 +3,7 @@ kind: service
 order: 6
 number: '06'
 title: 'Crescimento e Visibilidade Digital'
+icon: 'trending-up'
 summary: 'SEO, presença no Google, visibilidade em buscas com IA, estratégia de marketing digital, analytics, conversões, otimização e consultoria.'
 goal: 'Entender o que funciona, encontrar problemas e melhorar os resultados digitais.'
 seoDescription: 'SEO, Perfil da Empresa no Google, buscas com IA, analytics e conversões para entender o que funciona e melhorar os resultados digitais com dados.'

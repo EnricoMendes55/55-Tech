@@ -2,6 +2,9 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { icons, type IconName } from './components/ui/icons';
+
+const iconNames = Object.keys(icons) as [IconName, ...IconName[]];
 
 // Um arquivo Markdown por serviço em src/content/services/. O nome do arquivo vira a URL:
 // sites-profissionais.md → /servicos/sites-profissionais/ (URL pública: não renomear sem redirecionamento).
@@ -19,6 +22,8 @@ const services = defineCollection({
         .regex(/^\d{2}$/)
         .optional(),
       title: z.string(),
+      /** Ícone do serviço (nome de src/components/ui/icons.ts), usado nos cards e no topo da página. */
+      icon: z.enum(iconNames),
       /** Resumo curto, usado no card e no topo da página do serviço. */
       summary: z.string(),
       /** Objetivo do cliente com o serviço. */

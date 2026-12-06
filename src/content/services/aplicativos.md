@@ -3,6 +3,7 @@ kind: service
 order: 5
 number: '05'
 title: 'Aplicativos'
+icon: 'smartphone'
 summary: 'Aplicativos para Android e iOS e aplicações web instaláveis, para uso da sua equipe ou dos seus clientes.'
 goal: 'Levar serviços e processos da empresa para o celular de quem usa.'
 seoDescription: 'Aplicativos para Android e iOS e aplicações web instaláveis (PWA), para a sua equipe ou seus clientes, integrados a sites e sistemas quando aplicável.'

@@ -3,6 +3,7 @@ kind: service
 order: 3
 number: '03'
 title: 'Sites Profissionais'
+icon: 'globe'
 summary: 'Sites institucionais e comerciais para apresentar a empresa, seus produtos e serviços.'
 goal: 'Apresentar melhor a empresa, transmitir confiança e gerar oportunidades.'
 seoDescription: 'Sites institucionais e comerciais para apresentar a sua empresa, seus produtos e serviços, transmitir confiança e gerar oportunidades.'

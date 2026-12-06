@@ -1,17 +1,58 @@
 ---
 import Eyebrow from './Eyebrow.astro';
 
-// Cabeçalho padrão das seções: etiqueta mono (eyebrow), título e descrição opcional.
+// Cabeçalho das seções: etiqueta mono (eyebrow), título e descrição opcional.
+// `layout="split"`: no computador, título à esquerda e descrição à direita (seções largas).
+// `size="lg"`: título maior, para as seções de destaque.
 interface Props {
   eyebrow: string;
   title: string;
   description?: string;
+  layout?: 'stack' | 'split';
+  size?: 'md' | 'lg';
+  /** Nível do título (h2 por padrão; h3 dentro de outra seção). */
+  headingTag?: 'h2' | 'h3';
+  class?: string;
 }
-const { eyebrow, title, description } = Astro.props;
+
+const {
+  eyebrow,
+  title,
+  description,
+  layout = 'stack',
+  size = 'md',
+  headingTag: Heading = 'h2',
+  class: className,
+} = Astro.props;
+
+const titleSize =
+  size === 'lg'
+    ? 'text-[2rem] leading-[1.1] sm:text-[2.6rem] lg:text-5xl'
+    : 'text-3xl leading-tight sm:text-4xl lg:text-[2.6rem]';
 ---
 
-<div class="max-w-2xl">
-  <Eyebrow>{eyebrow}</Eyebrow>
-  <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-  {description && <p class="mt-4 text-lg leading-relaxed text-muted">{description}</p>}
+<div class:list={['@container', layout === 'split' ? 'w-full' : 'max-w-3xl', className]}>
+  <div
+    class:list={[
+      layout === 'split' &&
+        'lg:@min-[56rem]:grid lg:@min-[56rem]:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:@min-[56rem]:items-end lg:@min-[56rem]:gap-16',
+    ]}
+  >
+    <div>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <Heading class:list={['mt-4 font-display font-bold tracking-tight text-balance', titleSize]}>
+        {title}
+      </Heading>
+    </div>
+    {description && (
+      <p
+        class:list={[
+          'mt-5 max-w-2xl text-lg leading-relaxed text-muted',
+          layout === 'split' && 'lg:@min-[56rem]:mt-0 lg:@min-[56rem]:pb-1',
+        ]}
+      >
+        {description}
+      </p>
+    )}
+  </div>
 </div>

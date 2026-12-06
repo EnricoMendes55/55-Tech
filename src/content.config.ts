@@ -32,6 +32,13 @@ const services = defineCollection({
        * Use o nome do arquivo sem .md; o build falha se o serviço não existir.
        */
       combinesWith: z.array(reference('services')).default([]),
+      /**
+       * Link contextual opcional no fim do texto (ex.: Sites Profissionais → /imobiliarias/).
+       * `path` é um caminho interno, sem o base path; o check:links confere se ele existe.
+       */
+      relatedLink: z
+        .object({ lead: z.string(), label: z.string(), path: z.string().startsWith('/') })
+        .optional(),
     })
     .refine((data) => data.kind === 'audit' || data.number, {
       message: 'Serviços precisam de `number`.',

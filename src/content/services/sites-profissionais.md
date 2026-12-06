@@ -10,6 +10,10 @@ combinesWith:
   - identidade-visual
   - sistemas-personalizados
   - crescimento-e-visibilidade-digital
+relatedLink:
+  lead: 'Tem uma imobiliária?'
+  label: 'Conheça as soluções da 55 Tech para imobiliárias →'
+  path: '/imobiliarias/'
 ---
 
 ## Para quem é

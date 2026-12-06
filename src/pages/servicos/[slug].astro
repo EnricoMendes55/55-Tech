@@ -32,7 +32,8 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { kind, number, title, summary, goal, seoDescription, deliverables } = entry.data;
+const { kind, number, title, summary, goal, seoDescription, deliverables, relatedLink } =
+  entry.data;
 const { Content } = await render(entry);
 
 const isAudit = kind === 'audit';
@@ -77,6 +78,11 @@ const serviceJsonLd = {
     <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
       <Prose class="max-w-reading">
         <Content />
+        {relatedLink && (
+          <p>
+            {relatedLink.lead} <a href={url(relatedLink.path)}>{relatedLink.label}</a>
+          </p>
+        )}
       </Prose>
 
       <aside class="lg:sticky lg:top-28 lg:self-start">

@@ -89,9 +89,12 @@ a letra ampliada (ver `architecture.md`, Letra ampliada).
 
 **Oferta para imobiliárias (`/imobiliarias/` e seção `#imobiliarias` da home)** — todos os textos
 em `src/data/realEstate.ts`: SEO, hero, modernização, demonstração, situações, soluções, processo,
-perguntas frequentes, contato e a mensagem pronta do WhatsApp (`realEstateWhatsAppMessage`). Regras:
-nada de resultado garantido, preço, prazo ou funcionalidade (integrações com portais e sistemas,
-por exemplo) como incluída sem análise; as quatro condições para começar o desenvolvimento
+perguntas frequentes, contato e a mensagem pronta do WhatsApp (`realEstateWhatsAppMessage`).
+Escopo: sites e landing pages. Os imóveis vêm sempre do sistema que a imobiliária já usa (site
+atual integrado, criador de sites do próprio sistema ou site novo conectado a ele); o site não tem
+cadastro próprio de imóveis e a oferta não inclui sistema de gestão. Regras: nada de resultado
+garantido, preço, prazo ou funcionalidade (a conexão com o sistema, por exemplo) como incluída sem
+análise; as quatro condições para começar o desenvolvimento
 (proposta aceita, contrato, entrada e materiais) não mudam; a demonstração é conceitual e o aviso
 `demoDisclaimer` tem de continuar visível. Os textos fictícios da demonstração ficam em
 `demoContent`.

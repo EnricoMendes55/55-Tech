@@ -2,6 +2,8 @@
 // (#imobiliarias). É uma oferta a mais da 55 Tech, não uma mudança de posicionamento.
 // Regras dos textos: nada de resultado garantido, preço, prazo ou funcionalidade incluída sem
 // análise; a demonstração é conceitual e precisa continuar identificada como tal.
+// Escopo: sites e landing pages. Os imóveis vêm sempre do sistema que a imobiliária já usa; o site
+// não tem cadastro próprio de imóveis e a 55 Tech não oferece sistema de gestão nesta oferta.
 
 export interface RealEstateItem {
   title: string;
@@ -242,9 +244,14 @@ export const realEstateSolutions = {
       service: 'crescimento-e-visibilidade-digital',
     },
     {
+      title: 'Landing pages para lançamentos',
+      description: 'Páginas focadas em um empreendimento ou campanha, com contato direto.',
+      service: 'landing-pages',
+    },
+    {
       title: 'Soluções personalizadas',
       description:
-        'Escopo definido com você: do ajuste de um site existente a um projeto completo.',
+        'Escopo definido com você: do ajuste de um site existente a um site novo conectado ao sistema da imobiliária.',
     },
   ] satisfies RealEstateSolution[],
   serviceLinkLabel: 'Conheça o serviço',
@@ -313,9 +320,14 @@ export const realEstateFaq = {
         'Sim. Podemos manter a marca atual, ajustar o que for necessário para o digital ou, se fizer sentido, criar uma nova identidade visual. A decisão é sua.',
     },
     {
-      question: 'É possível integrar sistemas imobiliários existentes?',
+      question: 'Vocês desenvolvem sistemas imobiliários?',
       answer:
-        'Depende do sistema. Integrações com portais, sistemas de gestão ou cadastro de imóveis exigem uma análise técnica. Verificamos o que o sistema permite e, se for viável, a integração entra no escopo da proposta. Não é um recurso incluído por padrão.',
+        'Não. Os imóveis continuam sendo cadastrados no sistema que a imobiliária já usa, e o site exibe o que está lá. Podemos modernizar o site atual, trabalhar com o criador de sites do próprio sistema ou criar um site novo conectado a ele. A conexão depende do que o sistema oferece e é avaliada antes da proposta.',
+    },
+    {
+      question: 'Como os imóveis são atualizados no site?',
+      answer:
+        'Pelo sistema da imobiliária, como já é feito hoje. O site não tem um cadastro próprio de imóveis: ele mostra as informações que vêm do sistema, sem trabalho em dobro.',
     },
     {
       question: 'Quanto custa o desenvolvimento?',

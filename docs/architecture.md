@@ -23,12 +23,15 @@ Sem React: a interatividade (menu do celular, formulário, consentimento) cabe e
 astro.config.mjs        Endereço do site (site), integrações e Tailwind
 wrangler.jsonc          Hospedagem na Cloudflare: pasta servida, 404, barra final, sem workers.dev nem previews
 public/                 Copiado como está: favicon.png, og.png (imagem de compartilhamento),
-                        _headers (cabeçalhos HTTP) e _redirects (caminhos antigos /55-Tech)
+                        og-imobiliarias.jpg (a de /imobiliarias/), _headers (cabeçalhos HTTP) e
+                        _redirects (caminhos antigos /55-Tech)
 tools/check-links.mjs   Confere os links internos de dist/ (roda no CI depois do build)
+tools/og/               Modelo HTML das imagens de compartilhamento (ver maintenance.md)
 src/
   content.config.ts     Schemas das coleções de conteúdo (Content Collections)
   content/services/     Um Markdown por serviço; o nome do arquivo é a URL (/servicos/<nome>/)
   assets/               Logos; o Astro otimiza no build (astro:assets)
+    real-estate/        Fotos da demonstração de /imobiliarias/ (Unsplash; créditos em maintenance.md)
   styles/global.css     Tailwind, tokens da marca (@theme), utilitários e estilos base
   data/                 Conteúdo estruturado e tipado
     site.ts             Nome, slogan, descrição, contatos, atendimento, atuação, analytics e menu
@@ -40,12 +43,17 @@ src/
     team.ts             Equipe de /quem-somos/ (#equipe) e prévia na seção Sobre da home
     hiring.ts           "Como funciona a contratação" (/servicos/#contratacao) e links para ela
     faq.ts              Perguntas frequentes (/contato/#perguntas-frequentes)
+    realEstate.ts       Oferta para imobiliárias: textos de /imobiliarias/, da seção da home
+                        (#imobiliarias), da demonstração conceitual e a mensagem do WhatsApp
   layouts/
     BaseLayout.astro    <head> (SEO, Open Graph, JSON-LD), Header, Footer e banner
   components/
     layout/             Estrutura: Container, Section, PageHeader, Breadcrumbs, Prose
-    ui/                 Peças genéricas: Button, Card, Eyebrow, SectionHeading
-    sections/           Uma seção da página inicial por arquivo (Hero, Services, ...)
+    ui/                 Peças genéricas: Button, Card, Eyebrow, SectionHeading, HeroBackdrop
+    sections/           Uma seção da página inicial por arquivo (Hero, Services, RealEstate, ...)
+    real-estate/        Seções de /imobiliarias/ (Hero, Modernization, Showcase, Issues,
+                        Solutions, Contact)
+      demo/             DemoDesktop e DemoPhone: a demonstração conceitual (site fictício)
     Header, Footer, ConsentBanner
     ServiceCard, ServiceGrid        Card de serviço; grade dos serviços + Auditoria em destaque
     ProcessSteps, WorkFormats       Etapas do processo; formatos de trabalho
@@ -55,7 +63,8 @@ src/
     IntegratedSolutions             Seção Soluções integradas (#solucoes-integradas)
     TeamSection                     Seção Equipe de /quem-somos/ (#equipe)
     HiringTerms                     Seção Como funciona a contratação (#contratacao)
-    Faq                             Perguntas frequentes com <details>/<summary> (#perguntas-frequentes)
+    Faq                             Perguntas frequentes com <details>/<summary> (#perguntas-frequentes);
+                                    aceita outras perguntas por props (usado em /imobiliarias/)
   scripts/              Rodam no navegador
     analytics.ts        Consentimento e GA4
     quoteMessage.ts     buildQuoteMessage(): texto do pedido de orçamento para o WhatsApp
@@ -63,7 +72,7 @@ src/
   utils/
     url.ts              url() prefixa links internos; getCurrentState() calcula o aria-current
     contact.ts          Pedido de orçamento (quoteRequest, getQuoteHref) e contato direto
-                        (getDirectContact, getContactAbout) por WhatsApp/Instagram
+                        (getDirectContact, getContactAbout, getContactWithMessage) por WhatsApp/Instagram
     pages.ts            getPageName(): nome da página citado na mensagem do WhatsApp
     services.ts         getServices(), getAuditOffer(), getCombinedServices() e servicePath()
   pages/                Cada arquivo vira uma rota
@@ -72,6 +81,7 @@ src/
     servicos/[slug].astro   /servicos/<nome>/: uma página por arquivo de content/services
     quem-somos.astro    /quem-somos/
     contato.astro       /contato/
+    imobiliarias.astro  /imobiliarias/: oferta especializada para imobiliárias (landing page)
     privacidade.astro   Política de privacidade
     404.astro           Página não encontrada (noindex)
     robots.txt.ts       Gera o robots.txt apontando para o sitemap
@@ -105,6 +115,7 @@ src/
 | `ui/Eyebrow`        | Etiqueta mono ciano acima de títulos.                                                                                                                         |
 | `ui/SectionHeading` | Etiqueta + `<h2>` + descrição das seções.                                                                                                                     |
 | `ui/Button`         | Link com aparência de botão (`primary`/`secondary`), com `event` para analytics.                                                                              |
+| `ui/HeroBackdrop`   | Fundo decorativo dos heróis (brilhos e grade). O pai precisa de `relative` e `overflow-hidden`; `grid={false}` tira a grade.                                  |
 
 ## Estilos
 
@@ -129,7 +140,13 @@ src/
 - O Tailwind só procura classes em `src/` (`source('..')` no `@import`), então texto da
   documentação não gera CSS.
 - **`<style>` local** só para efeitos decorativos que o Tailwind não expressa bem
-  (os brilhos e a grade do Hero: `.glow`, `.glow-cyan`, `.glow-pink`, `.grid-floor`).
+  (os brilhos e a grade dos heróis, em `ui/HeroBackdrop`: `.glow`, `.glow-cyan`, `.glow-pink`,
+  `.grid-floor`).
+- **Tokens `--color-demo-*`** (`demo-paper`, `demo-card`, `demo-ink`, `demo-muted`,
+  `demo-accent`): só para a demonstração conceitual de `/imobiliarias/`, que tem de propósito uma
+  identidade fictícia diferente da 55 Tech (e títulos em `font-serif`, a serifa do sistema). Não
+  usar no restante do site. A demonstração é medida em `cqw` (porcentagem da largura do próprio
+  quadro), para mudar só de escala, como uma imagem.
 
 ## Scripts do navegador
 
@@ -162,15 +179,33 @@ src/
   Essa chave é dado persistido no navegador dos visitantes e não deve ser renomeada.
 - **Eventos.** Cliques são medidos por `data-event="event_name"` (delegação em `ConsentBanner.astro`).
   Eventos atuais: `quote_request_click` (botões que levam ao formulário de orçamento),
-  `whatsapp_click`, `instagram_click`, `email_click`, `contact_form_submit`.
+  `whatsapp_click`, `instagram_click`, `email_click`, `contact_form_submit`,
+  `real_estate_nav_click` ("Para imobiliárias" no cabeçalho e no rodapé) e
+  `real_estate_home_click` (botão da seção da home).
 - **Contato.** A ação principal é "Solicitar orçamento", que leva ao formulário: `#contato` na
   home e `/contato/#formulario` nas demais páginas, com `?servico=` nas páginas de serviço e no
   bloco da Auditoria. "Falar no WhatsApp" é a alternativa direta, com a página de origem na
-  mensagem pronta. No cabeçalho, o botão mostra o rótulo completo a partir de 640 px,
+  mensagem pronta. Na página `/imobiliarias/`, os botões de WhatsApp usam uma mensagem própria
+  (ver "Oferta para imobiliárias"). No cabeçalho, o botão mostra o rótulo completo a partir de 640 px,
   "Orçamento" entre 360 px e 639 px (limite em `22.5rem`, para acompanhar o tamanho de letra do
   navegador) e fica só no menu abaixo disso.
 - **Navegação.** Itens de `navigation` (`site.ts`) têm `label` e `path`: âncora (`'/#servicos'`)
-  ou página (`'/servicos/'`). O item da página aberta recebe `aria-current="page"`.
+  ou página (`'/servicos/'`). O item da página aberta recebe `aria-current="page"`. Um item pode
+  ter `featured: true` (hoje, "Para imobiliárias"): no cabeçalho vira botão de contorno em
+  gradiente, depois dos links e antes de "Solicitar orçamento", que continua o único botão
+  preenchido; no menu do celular aparece em destaque, com a largura toda; no rodapé é um link
+  comum. `event` define o `data-event` do clique.
+- **Oferta para imobiliárias (Fase 5.1).** `/imobiliarias/` é uma oferta especializada, não uma
+  mudança de posicionamento. A demonstração conceitual sempre mostra o aviso de
+  `demoDisclaimer` (`realEstate.ts`), não tem links, botões nem formulários funcionais e é uma
+  imagem só para leitores de tela (`role="img"` com descrição). Os botões de WhatsApp da página
+  usam a mensagem `realEstateWhatsAppMessage`; o formulário é o de sempre e cita
+  "página: Imobiliárias". A página declara JSON-LD `Service` (público: imobiliárias) e usa a
+  imagem de compartilhamento própria (`ogImage` do `BaseLayout`; as demais páginas seguem com
+  `og.png`).
+- **Link contextual em serviços.** O campo opcional `relatedLink` (`lead`, `label`, `path`) de
+  `src/content/services/*.md` acrescenta uma frase com link no fim do texto da página do serviço.
+  Hoje só Sites Profissionais o usa, apontando para `/imobiliarias/`.
 - **404** tem `noindex` e não declara canonical.
 - **Páginas internas** têm trilha de navegação (`Breadcrumbs`, com JSON-LD BreadcrumbList).
   As de serviço também declaram JSON-LD `Service` pelo `structuredData` do `BaseLayout`.
@@ -184,8 +219,11 @@ src/
   o texto cresce por outro caminho (por exemplo, ampliação só de texto), eles não reagem. Por
   isso, os trechos que se sobrepunham usam também consultas de contêiner (`@container` com
   `@min-[…rem]` e `@max-[…rem]`), que medem a largura disponível em relação à letra real:
-  - **cabeçalho:** a navegação completa exige `md` **e** contêiner ≥ 46rem; o rótulo completo do
-    botão, `sm` **e** ≥ 38rem; o botão some abaixo de 22,5rem de tela ou 21rem de contêiner. Se
+  - **cabeçalho:** a navegação completa (links, "Para imobiliárias" e orçamento) exige `lg`
+    **e** contêiner ≥ 62rem (desde a Fase 5.1; antes, `md` e 46rem); entre `sm` com contêiner
+    ≥ 39rem e esse ponto, "Para imobiliárias" fica na barra, ao lado do orçamento; abaixo, só no
+    menu. O rótulo completo do botão de orçamento exige `sm` **e** ≥ 38rem; o botão some abaixo
+    de 22,5rem de tela ou 21rem de contêiner. Se
     mesmo assim faltar espaço, o botão do menu desce para uma segunda linha (`flex-wrap`), sem
     reduzir o logo. Com o menu aberto e a letra grande, o cabeçalho fixo pode passar da altura da
     tela: ele tem altura máxima de uma tela (`max-h-dvh`) e rolagem interna (`overflow-y-auto`),

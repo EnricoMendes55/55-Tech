@@ -82,7 +82,49 @@ cargo, confira os dois arquivos.
 
 **Itens do menu** — `navigation` em `src/data/site.ts`. Cada item tem `label` e `path`:
 âncora da página inicial (`'/#servicos'`) ou página (`'/servicos/'`). O caminho é URL pública;
-mudar quebra links já compartilhados. Header e rodapé leem a mesma lista.
+mudar quebra links já compartilhados. Header e rodapé leem a mesma lista. `featured: true` (no
+máximo um item; hoje "Para imobiliárias") mostra o item como botão de destaque no cabeçalho.
+Um item novo ocupa espaço: confira o cabeçalho em 1024 px, 768 px, 640 px, 375 px e 320 px e com
+a letra ampliada (ver `architecture.md`, Letra ampliada).
+
+**Oferta para imobiliárias (`/imobiliarias/` e seção `#imobiliarias` da home)** — todos os textos
+em `src/data/realEstate.ts`: SEO, hero, modernização, demonstração, situações, soluções, processo,
+perguntas frequentes, contato e a mensagem pronta do WhatsApp (`realEstateWhatsAppMessage`). Regras:
+nada de resultado garantido, preço, prazo ou funcionalidade (integrações com portais e sistemas,
+por exemplo) como incluída sem análise; as quatro condições para começar o desenvolvimento
+(proposta aceita, contrato, entrada e materiais) não mudam; a demonstração é conceitual e o aviso
+`demoDisclaimer` tem de continuar visível. Os textos fictícios da demonstração ficam em
+`demoContent`.
+
+**Fotos da demonstração** — `src/assets/real-estate/`, otimizadas pelo `astro:assets` (WebP em
+várias larguras). Todas do Unsplash, "Uso gratuito sob a Licença da Unsplash"
+(https://unsplash.com/license), baixadas em 06/12/2026:
+
+| Arquivo                | Foto                                           | Autor                 | Página                                  |
+| ---------------------- | ---------------------------------------------- | --------------------- | --------------------------------------- |
+| `exterior-dusk.jpg`    | Casa moderna com grandes janelas ao entardecer | Michael Brown         | https://unsplash.com/photos/cUoXTLVFQ9M |
+| `exterior-pool.jpg`    | Casa branca com piscina                        | Ярослав Алексеенко    | https://unsplash.com/photos/_TPTXZd9mOo |
+| `exterior-terrace.jpg` | Casa térrea com piscina e vegetação            | Frames For Your Heart | https://unsplash.com/photos/2d4lAQAlbDA |
+| `interior-view.jpg`    | Sala com janelas amplas                        | Caroline Badran       | https://unsplash.com/photos/aDtv0uDomA0 |
+| `interior-living.jpg`  | Sala de estar clara                            | Minh Pham             | https://unsplash.com/photos/OtXADkUh3-I |
+
+A licença dispensa crédito, mas o registro fica aqui. Para trocar uma foto, substitua o arquivo
+mantendo o nome (largura de 1.000 px basta; 1.600 px para `exterior-dusk.jpg`), use só imagens
+com licença comprovada ou próprias, nunca fotos de imóveis reais de terceiros sem autorização, e
+atualize esta tabela.
+
+**Imagem de compartilhamento** — `public/og.png` (todas as páginas) e
+`public/og-imobiliarias.jpg` (`/imobiliarias/`, 1200 × 630 px, menos de 300 KB para a prévia do
+WhatsApp). Outra página pode ter a sua com `ogImage="/arquivo.jpg"` no `BaseLayout`. A de
+imobiliárias é gerada pelo modelo `tools/og/og-imobiliarias.html` com o Chrome instalado, sem
+dependência (no Git Bash, na pasta do projeto):
+
+```bash
+"/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --screenshot="$(pwd -W)/og.png" "file:///$(pwd -W)/tools/og/og-imobiliarias.html"
+```
+
+Depois, converta para JPEG (qualidade ~84) e salve como `public/og-imobiliarias.jpg`. As redes
+sociais guardam a prévia em cache: uma troca pode levar dias para aparecer.
 
 **Ordem das seções da página inicial** — `src/pages/index.astro`.
 
@@ -104,6 +146,10 @@ Links para ela: `url('/nome/')`. Estrutura sugerida:
 
 Use `Section`, `Container`, `Card` e `Eyebrow` em vez de repetir as classes de largura,
 espaçamento e borda.
+
+**Link contextual numa página de serviço** — campo opcional `relatedLink` no cabeçalho do
+Markdown (`lead`, `label` e `path`, caminho interno começando por `/`), exibido no fim do texto.
+Exemplo em `sites-profissionais.md`.
 
 **Medir um clique** — adicione `data-event="event_name"` (snake_case, inglês) ao link ou botão.
 O evento só é enviado se o GA4 estiver ativo e o visitante tiver aceitado.

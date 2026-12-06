@@ -1,0 +1,47 @@
+---
+// Fundo decorativo dos heróis (Home e /imobiliarias/): brilhos neon e uma grade em perspectiva,
+// o toque synthwave da marca. Fica atrás do conteúdo; quem usa precisa de `relative` e
+// `overflow-hidden` no elemento pai. `grid={false}` tira a grade (blocos menores).
+interface Props {
+  grid?: boolean;
+}
+
+const { grid = true } = Astro.props;
+---
+
+<div class="pointer-events-none absolute inset-0" aria-hidden="true">
+  <div class="glow glow-cyan"></div>
+  <div class="glow glow-pink"></div>
+  {grid && <div class="grid-floor" />}
+</div>
+
+<style>
+  /* Gradientes radiais em vez de filter: blur — mesmo efeito, bem mais leve para renderizar. */
+  .glow {
+    position: absolute;
+    width: 56rem;
+    height: 56rem;
+  }
+  .glow-cyan {
+    background: radial-gradient(closest-side, rgb(33 212 253 / 0.2), transparent);
+    top: -28rem;
+    left: -20rem;
+  }
+  .glow-pink {
+    background: radial-gradient(closest-side, rgb(247 71 185 / 0.15), transparent);
+    top: -18rem;
+    right: -24rem;
+  }
+  .grid-floor {
+    position: absolute;
+    inset: auto -50% 0;
+    height: 16rem;
+    background-image:
+      linear-gradient(to right, rgb(120 86 255 / 0.5) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(120 86 255 / 0.5) 1px, transparent 1px);
+    background-size: 3.5rem 3.5rem;
+    transform: perspective(28rem) rotateX(62deg);
+    transform-origin: bottom;
+    mask-image: linear-gradient(to top, black, transparent 85%);
+  }
+</style>

@@ -27,6 +27,7 @@ public/                 Copiado como está: favicon.png, og.png (imagem de compa
                         _redirects (caminhos antigos /55-Tech)
 tools/check-links.mjs   Confere os links internos de dist/ (roda no CI depois do build)
 tools/og/               Modelo HTML das imagens de compartilhamento (ver maintenance.md)
+tools/hero/             Modelo HTML e script da composição de dispositivos do hero (ver maintenance.md)
 src/
   content.config.ts     Schemas das coleções de conteúdo (Content Collections)
   content/services/     Um Markdown por serviço; o nome do arquivo é a URL (/servicos/<nome>/)
@@ -54,7 +55,7 @@ src/
     real-estate/        Seções de /imobiliarias/ (Hero, Modernization, Showcase, Issues,
                         Solutions, Contact)
       demo/             DemoDesktop e DemoPhone: a demonstração conceitual (site fictício)
-    Header, Footer, ConsentBanner
+    Header, MobileMenu, Footer, ConsentBanner
     ServiceCard, ServiceGrid        Card de serviço; grade dos serviços + Auditoria em destaque
     ProcessSteps, WorkFormats       Etapas do processo; formatos de trabalho
     ContactChannels, ContactForm    Canais de contato; formulário que abre o WhatsApp
@@ -114,8 +115,9 @@ src/
 | `ui/Card`           | Superfície padrão (fundo midnight, borda stroke, cantos). Padding fica com quem usa. `as="a"` com `href` faz do card inteiro um link.                         |
 | `ui/Eyebrow`        | Etiqueta mono ciano acima de títulos.                                                                                                                         |
 | `ui/SectionHeading` | Etiqueta + `<h2>` + descrição das seções.                                                                                                                     |
-| `ui/Button`         | Link com aparência de botão (`primary`/`secondary`), com `event` para analytics.                                                                              |
-| `ui/HeroBackdrop`   | Fundo decorativo dos heróis (brilhos e grade). O pai precisa de `relative` e `overflow-hidden`; `grid={false}` tira a grade.                                  |
+| `ui/Button`         | Link com aparência de botão (`primary`/`secondary`), com `event` para analytics; `size` (`md`/`lg`) e `icon` (+ `iconPosition`) opcionais.                    |
+| `ui/Icon`           | Ícone SVG decorativo (`aria-hidden`) pelo nome (`name`); os desenhos ficam em `ui/icons.ts` (Lucide, licença ISC no arquivo).                                 |
+| `ui/HeroBackdrop`   | Fundo decorativo dos heróis (brilhos). O pai precisa de `relative` e `overflow-hidden`. `variant`: `home`, `page` (padrão) ou `subtle`.                       |
 
 ## Estilos
 
@@ -129,7 +131,7 @@ src/
   isso, a troca da fonte do sistema pela da marca muda a quebra de linha de títulos e da trilha
   de navegação e desloca a página (CLS). Ao trocar ou acrescentar uma fonte, atualize os imports
   `?url` no `BaseLayout`.
-- **Larguras** `--container-content` (72rem) e `--container-reading` (48rem), usadas como
+- **Larguras** `--container-content` (80rem desde a Fase 5.2; antes 72rem) e `--container-reading` (48rem), usadas como
   `max-w-content` e `max-w-reading` pelo `Container`.
 - **Gradiente da marca** em `--gradient-brand`, usado pelos utilitários
   `bg-brand-gradient`, `text-brand-gradient` e `border-brand-gradient` (decorativo).
@@ -140,8 +142,8 @@ src/
 - O Tailwind só procura classes em `src/` (`source('..')` no `@import`), então texto da
   documentação não gera CSS.
 - **`<style>` local** só para efeitos decorativos que o Tailwind não expressa bem
-  (os brilhos e a grade dos heróis, em `ui/HeroBackdrop`: `.glow`, `.glow-cyan`, `.glow-pink`,
-  `.grid-floor`).
+  (os brilhos dos heróis, em `ui/HeroBackdrop`: `.glow`, `.glow-cyan`, `.glow-pink`,
+  `.glow-violet`). A grade em perspectiva saiu na Fase 5.2.
 - **Tokens `--color-demo-*`** (`demo-paper`, `demo-card`, `demo-ink`, `demo-muted`,
   `demo-accent`): só para a demonstração conceitual de `/imobiliarias/`, que tem de propósito uma
   identidade fictícia diferente da 55 Tech (e títulos em `font-serif`, a serifa do sistema). Não
@@ -150,8 +152,9 @@ src/
 
 ## Scripts do navegador
 
-- `Header.astro`: abre e fecha o menu do celular (`#menu-button`, `#mobile-menu`); Esc fecha
-  e devolve o foco ao botão.
+- `Header.astro`: abre e fecha o menu do celular (`#menu-button`, `#mobile-menu`, em
+  `MobileMenu.astro`); Esc fecha e devolve o foco ao botão. Depois dos primeiros pixels de
+  rolagem, marca o cabeçalho com `data-scrolled` (fundo mais opaco e sombra; a altura não muda).
 - `ContactForm.astro`: valida o formulário (`#contact-form`, com `novalidate`: a validação é do
   script, para que campos só com espaços contem como vazios e as mensagens sejam as de
   `contactForm.ts`) e abre o WhatsApp com a mensagem pronta (`buildQuoteMessage`). Campos
@@ -186,8 +189,8 @@ src/
   home e `/contato/#formulario` nas demais páginas, com `?servico=` nas páginas de serviço e no
   bloco da Auditoria. "Falar no WhatsApp" é a alternativa direta, com a página de origem na
   mensagem pronta. Na página `/imobiliarias/`, os botões de WhatsApp usam uma mensagem própria
-  (ver "Oferta para imobiliárias"). No cabeçalho, o botão mostra o rótulo completo a partir de 640 px,
-  "Orçamento" entre 360 px e 639 px (limite em `22.5rem`, para acompanhar o tamanho de letra do
+  (ver "Oferta para imobiliárias"). No cabeçalho, o botão mostra o rótulo completo a partir de 768 px,
+  "Orçamento" entre 360 px e 767 px (com o ícone a partir de 640 px) (limite em `22.5rem`, para acompanhar o tamanho de letra do
   navegador) e fica só no menu abaixo disso.
 - **Navegação.** Itens de `navigation` (`site.ts`) têm `label` e `path`: âncora (`'/#servicos'`)
   ou página (`'/servicos/'`). O item da página aberta recebe `aria-current="page"`. Um item pode
@@ -222,7 +225,7 @@ src/
   - **cabeçalho:** a navegação completa (links, "Para imobiliárias" e orçamento) exige `lg`
     **e** contêiner ≥ 62rem (desde a Fase 5.1; antes, `md` e 46rem); entre `sm` com contêiner
     ≥ 39rem e esse ponto, "Para imobiliárias" fica na barra, ao lado do orçamento; abaixo, só no
-    menu. O rótulo completo do botão de orçamento exige `sm` **e** ≥ 38rem; o botão some abaixo
+    menu. O rótulo completo do botão de orçamento exige `md` **e** ≥ 46rem (desde a Fase 5.2); o botão some abaixo
     de 22,5rem de tela ou 21rem de contêiner. Se
     mesmo assim faltar espaço, o botão do menu desce para uma segunda linha (`flex-wrap`), sem
     reduzir o logo. Com o menu aberto e a letra grande, o cabeçalho fixo pode passar da altura da
@@ -230,8 +233,9 @@ src/
     para que todos os itens possam ser vistos, tocados e recebam foco visível;
   - **etapas** (`ProcessSteps`): 2 colunas com `sm` e ≥ 34rem; 5 colunas com `lg` e ≥ 58rem;
   - **diagrama de Soluções integradas:** os nomes só quebram no meio da palavra abaixo de 15rem;
-  - **título do hero:** hífens condicionais (`&shy;`) desligados (`hyphens-none`) e ativos só
-    abaixo de 16rem (`hyphens-manual`).
+  - **hero da home:** duas colunas com `lg` **e** contêiner ≥ 56rem; o H1 diminui para 2rem
+    abaixo de 17rem de contêiner (letra muito ampliada no celular); os diferenciais ficam em 3
+    colunas com `md` **e** ≥ 46rem.
 
   Os limites ficam um pouco abaixo dos pontos de quebra, já descontada uma barra de rolagem de
   até 17 px, para que nada mude com a letra normal. O `body` tem `overflow-wrap: break-word`: uma

@@ -129,6 +129,26 @@ dependência (no Git Bash, na pasta do projeto):
 Depois, converta para JPEG (qualidade ~84) e salve como `public/og-imobiliarias.jpg`. As redes
 sociais guardam a prévia em cache: uma troca pode levar dias para aparecer.
 
+**Composição de dispositivos do hero** — `src/assets/hero/hero-devices.png` (notebook, tablet e
+celular com telas fictícias, legenda "Demonstração conceitual…" em `src/data/home.ts`) é gerada
+pelo modelo `tools/hero/hero-mockup.html`, sem dependência, com o Chrome instalado (no Git Bash,
+na pasta do projeto, depois do `npm install`, porque o modelo usa as fontes de `node_modules`):
+
+```bash
+node tools/hero/render.mjs
+```
+
+O script abre o modelo no Chrome sem janela, espera as fontes, recorta o palco (`#stage`) com
+fundo transparente em 2× e grava o PNG (1700 × 1224 px). Para outro Chrome, use a variável
+`CHROME_PATH`. O `astro:assets` converte o PNG em AVIF (com WebP de reserva) em cinco larguras;
+o navegador baixa só uma, de 13 KB a 62 KB. Ao mudar textos das telas, mantenha empresas e
+números fictícios e atualize o `alt` em `home.ts`.
+
+**Ícones** — `src/components/ui/icons.ts` guarda o desenho (o conteúdo interno do `<svg>`) de
+cada ícone, copiado de https://lucide.dev (licença ISC, aviso no topo do arquivo). Para
+acrescentar um, copie os elementos internos do SVG da Lucide para uma nova chave e use
+`<Icon name="nome" />`. Ícones são decorativos: o texto ao lado dá o significado.
+
 **Ordem das seções da página inicial** — `src/pages/index.astro`.
 
 **Criar uma página** — `src/pages/nome.astro` usando o `BaseLayout` com `title` e

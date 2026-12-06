@@ -8,6 +8,7 @@ const staticPages: Record<string, string> = {
   '/servicos/': 'Serviços',
   '/quem-somos/': 'Quem somos',
   '/contato/': 'Contato',
+  '/imobiliarias/': 'Imobiliárias',
   '/privacidade/': 'Privacidade',
 };
 

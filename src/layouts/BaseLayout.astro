@@ -20,13 +20,21 @@ interface Props {
   noIndex?: boolean;
   /** Dados estruturados extras da página (ex.: Service), além do Organization padrão. */
   structuredData?: Record<string, unknown>[];
+  /** Imagem de compartilhamento (caminho em public/, 1200 × 630 px). Padrão: '/og.png'. */
+  ogImage?: string;
 }
 
-const { title, description = site.description, noIndex = false, structuredData = [] } = Astro.props;
+const {
+  title,
+  description = site.description,
+  noIndex = false,
+  structuredData = [],
+  ogImage: ogImagePath = '/og.png',
+} = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(url('/og.png'), Astro.site);
+const ogImage = new URL(url(ogImagePath), Astro.site);
 
 // Dados estruturados: ajudam buscadores a entender quem é a empresa.
 const jsonLd = {

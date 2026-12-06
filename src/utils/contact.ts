@@ -8,7 +8,7 @@ export function getWhatsAppUrl(message?: string): string {
   return `https://wa.me/${site.whatsapp}${text}`;
 }
 
-interface DirectContact {
+export interface DirectContact {
   label: string;
   /** Nome do canal, para frases como "ou fale direto pelo WhatsApp". */
   channel: 'WhatsApp' | 'Instagram';
@@ -49,6 +49,12 @@ export const directContactLead = 'Prefere conversar direto?';
 export function getContactAbout(subject: string): DirectContact {
   if (!site.whatsapp) return instagramContact;
   return whatsAppContact(`Olá! Vim pelo site da 55 Tech e quero conversar sobre ${subject}.`);
+}
+
+/** Contato direto com uma mensagem pronta própria (ex.: a da página para imobiliárias). */
+export function getContactWithMessage(message: string): DirectContact {
+  if (!site.whatsapp) return instagramContact;
+  return whatsAppContact(message);
 }
 
 /** Ação principal do site: pedir um orçamento pelo formulário de contato. */

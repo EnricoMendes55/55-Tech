@@ -2,6 +2,9 @@
 // Formulário de orçamento: monta a mensagem e abre o WhatsApp. Nada é enviado a servidor nem
 // guardado. Só existe quando há número em site.ts. Use no máximo um por página (o script busca
 // #contact-form). Textos em src/data/contactForm.ts.
+// `compact`: versão do rodapé (FooterCta), só com Nome, Serviço de interesse e "O que você
+// precisa?". Mesma lógica, mesma validação e a mesma mensagem (campos ausentes não entram nela).
+// Qual página tem qual formulário é decidido no BaseLayout (prop `footerForm`), nunca aqui.
 import Card from './ui/Card.astro';
 import { contactForm as text, quoteMessage } from '../data/contactForm';
 import { site } from '../data/site';
@@ -10,6 +13,11 @@ import { getPageName } from '../utils/pages';
 import { getAuditOffer, getServices } from '../utils/services';
 import { counterText } from '../scripts/needCounter';
 
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
 const services = await getServices();
 const audit = await getAuditOffer();
 const { openings } = quoteMessage;
@@ -37,7 +45,7 @@ const fieldClass =
   <Card
     as="form"
     id="contact-form"
-    class="p-6 sm:p-8"
+    class="p-6 shadow-[0_30px_80px_-40px_var(--color-violet)] sm:p-8"
     novalidate
     data-page={pageName}
     data-error-required={text.errors.required}
@@ -48,30 +56,32 @@ const fieldClass =
         {text.labels.name}
         <input type="text" name="name" required autocomplete="name" class={fieldClass} />
       </label>
-      <label class={labelClass}>
-        {text.labels.company} <span class="font-normal text-muted">{text.optional}</span>
-        <input type="text" name="company" autocomplete="organization" class={fieldClass} />
+      {!compact && (
+        <label class={labelClass}>
+          {text.labels.company} <span class="font-normal text-muted">{text.optional}</span>
+          <input type="text" name="company" autocomplete="organization" class={fieldClass} />
+        </label>
+      )}
+      <label class:list={[labelClass, !compact && 'sm:col-span-2']}>
+        {text.labels.service}
+        <select name="interest" required class={fieldClass}>
+          <option value="" disabled selected>
+            {text.servicePlaceholder}
+          </option>
+          {interests.map((interest) => (
+            <option data-slug={interest.slug} data-opening={interest.opening}>
+              {interest.label}
+            </option>
+          ))}
+        </select>
       </label>
     </div>
     <label class:list={[labelClass, 'mt-5']}>
-      {text.labels.service}
-      <select name="interest" required class={fieldClass}>
-        <option value="" disabled selected>
-          {text.servicePlaceholder}
-        </option>
-        {interests.map((interest) => (
-          <option data-slug={interest.slug} data-opening={interest.opening}>
-            {interest.label}
-          </option>
-        ))}
-      </select>
-    </label>
-    <label class:list={[labelClass, 'mt-5']}>
-      {text.labels.need}
+      {compact ? text.labels.needCompact : text.labels.need}
       <textarea
         name="need"
         required
-        rows="4"
+        rows={compact ? 3 : 4}
         placeholder={text.needPlaceholder}
         aria-describedby="need-counter"
         class={fieldClass}
@@ -85,31 +95,35 @@ const fieldClass =
       {counterText('')}
     </p>
     <p id="need-counter-live" class="sr-only" aria-live="polite"></p>
-    <label class:list={[labelClass, 'mt-5']}>
-      {text.labels.deadline} <span class="font-normal text-muted">{text.optional}</span>
-      <select name="deadline" class={fieldClass}>
-        <option value="" selected>
-          {text.deadlinePlaceholder}
-        </option>
-        {text.deadlines.map((deadline) => (
-          <option>{deadline}</option>
-        ))}
-      </select>
-    </label>
-    <label class:list={[labelClass, 'mt-5']}>
-      {text.labels.website} <span class="font-normal text-muted">{text.optional}</span>
-      <input
-        type="text"
-        name="website"
-        autocomplete="url"
-        placeholder={text.websitePlaceholder}
-        aria-describedby="website-hint"
-        class={fieldClass}
-      />
-    </label>
-    <p id="website-hint" class="mt-2 text-sm text-muted">
-      {text.websiteHint}
-    </p>
+    {!compact && (
+      <>
+        <label class:list={[labelClass, 'mt-5']}>
+          {text.labels.deadline} <span class="font-normal text-muted">{text.optional}</span>
+          <select name="deadline" class={fieldClass}>
+            <option value="" selected>
+              {text.deadlinePlaceholder}
+            </option>
+            {text.deadlines.map((deadline) => (
+              <option>{deadline}</option>
+            ))}
+          </select>
+        </label>
+        <label class:list={[labelClass, 'mt-5']}>
+          {text.labels.website} <span class="font-normal text-muted">{text.optional}</span>
+          <input
+            type="text"
+            name="website"
+            autocomplete="url"
+            placeholder={text.websitePlaceholder}
+            aria-describedby="website-hint"
+            class={fieldClass}
+          />
+        </label>
+        <p id="website-hint" class="mt-2 text-sm text-muted">
+          {text.websiteHint}
+        </p>
+      </>
+    )}
     <button
       type="submit"
       class="bg-action-gradient mt-6 w-full rounded-full px-6 py-3 text-sm font-bold text-deep-black transition hover:brightness-110"

@@ -1,0 +1,40 @@
+---
+// Área de conversão no topo do rodapé, só nas páginas sem formulário próprio (BaseLayout com
+// `footerForm`): convite, itens de confiança, contato direto e o formulário compacto.
+// Textos em src/data/conversion.ts.
+import Container from './Container.astro';
+import ContactForm from '../ContactForm.astro';
+import TrustList from '../TrustList.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import { conversion } from '../../data/conversion';
+import { directContactLead, getDirectContact } from '../../utils/contact';
+import { getPageName } from '../../utils/pages';
+
+const directContact = getDirectContact(await getPageName(Astro.url.pathname));
+---
+
+<div class="bg-spotlight border-t border-surface/60">
+  <Container class="grid gap-12 py-20 sm:py-24 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
+    <div>
+      <Eyebrow>{conversion.eyebrow}</Eyebrow>
+      <h2 class="mt-4 font-display text-[2rem] leading-[1.1] font-bold tracking-tight text-balance sm:text-[2.6rem]">
+        {conversion.title}
+      </h2>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">{conversion.description}</p>
+      <TrustList class="mt-8" />
+      <p class="mt-8 text-muted">
+        {directContactLead}{' '}
+        <a
+          href={directContact.href}
+          data-event={directContact.event}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-cyan hover:underline"
+        >
+          {directContact.label} →
+        </a>
+      </p>
+    </div>
+    <ContactForm compact />
+  </Container>
+</div>

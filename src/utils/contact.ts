@@ -3,6 +3,13 @@ import { url } from './url';
 
 export const instagramUrl = `https://www.instagram.com/${site.instagram}/`;
 
+/** Número do WhatsApp para exibir: '5548996232174' → '(48) 99623-2174'. */
+export function formatWhatsApp(digits: string = site.whatsapp): string {
+  const local = digits.replace(/^55/, '');
+  const match = local.match(/^(\d{2})(\d{4,5})(\d{4})$/);
+  return match ? `(${match[1]}) ${match[2]}-${match[3]}` : digits;
+}
+
 export function getWhatsAppUrl(message?: string): string {
   const text = message ? `?text=${encodeURIComponent(message)}` : '';
   return `https://wa.me/${site.whatsapp}${text}`;

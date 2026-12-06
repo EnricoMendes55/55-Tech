@@ -22,6 +22,15 @@ interface Props {
   structuredData?: Record<string, unknown>[];
   /** Imagem de compartilhamento (caminho em public/, 1200 × 630 px). Padrão: '/og.png'. */
   ogImage?: string;
+  /**
+   * Área de conversão com o formulário compacto no topo do rodapé. Regra explícita por página:
+   * true só nas páginas comerciais sem formulário próprio (/servicos/, páginas de serviço e da
+   * Auditoria, /quem-somos/). Nunca na Home, em /contato/ e em /imobiliarias/ (já têm o formulário
+   * completo), nem em Privacidade e na 404. No máximo um formulário por página.
+   */
+  footerForm?: boolean;
+  /** true quando a página termina numa seção que continua no rodapé (Contato da Home). */
+  joinFooter?: boolean;
 }
 
 const {
@@ -30,6 +39,8 @@ const {
   noIndex = false,
   structuredData = [],
   ogImage: ogImagePath = '/og.png',
+  footerForm = false,
+  joinFooter = false,
 } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
@@ -101,7 +112,7 @@ const jsonLd = {
     <main id="main-content">
       <slot />
     </main>
-    <Footer />
+    <Footer showForm={footerForm} joined={joinFooter} />
     <ConsentBanner />
     {/* Estatísticas agregadas, sem cookies: só com o token preenchido em src/data/site.ts. */}
     {site.cloudflareAnalyticsToken && (

@@ -1,0 +1,21 @@
+---
+// Itens de confiança ao lado dos formulários (Contato da Home e área de conversão do rodapé).
+// Textos em src/data/conversion.ts.
+import IconBadge from './ui/IconBadge.astro';
+import { trustItems } from '../data/conversion';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<ul class:list={['grid gap-3', className]}>
+  {trustItems.map((item) => (
+    <li class="flex items-center gap-3.5 text-ice">
+      <IconBadge icon={item.icon} size="sm" />
+      <span class="font-medium">{item.label}</span>
+    </li>
+  ))}
+</ul>

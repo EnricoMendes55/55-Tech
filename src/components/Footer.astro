@@ -1,72 +1,77 @@
 ---
+// Rodapé de todas as páginas: área de conversão (só com `showForm`), marca, colunas de links e a
+// barra final. `joined`: sem a borda de cima, para continuar a seção anterior (Contato da Home).
+// Qual página mostra o formulário compacto é decidido no BaseLayout (prop `footerForm`).
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-horizontal.png';
 import Container from './layout/Container.astro';
-import { coverage, navigation, site } from '../data/site';
+import FooterColumns from './layout/FooterColumns.astro';
+import FooterCta from './layout/FooterCta.astro';
+import Icon from './ui/Icon.astro';
+import { coverage, site } from '../data/site';
 import { instagramUrl } from '../utils/contact';
-import { getCurrentState, url } from '../utils/url';
+import { url } from '../utils/url';
 
+interface Props {
+  showForm?: boolean;
+  joined?: boolean;
+}
+
+const { showForm = false, joined = false } = Astro.props;
 const year = new Date().getFullYear();
-const currentPath = Astro.url.pathname;
 ---
 
-<footer class="border-t border-surface/60 bg-deep-black">
-  <Container class="flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
-    <div>
-      <Image src={logo} alt="55 Tech — Soluções digitais" width={400} class="h-14 w-auto" />
-      <p class="mt-4 max-w-xs text-sm text-muted">{site.tagline}</p>
-      <p class="mt-2 max-w-xs text-sm text-muted">{coverage.label}</p>
-    </div>
+<footer
+  class:list={['relative bg-deep-black', !joined && !showForm && 'border-t border-surface/60']}
+>
+  {showForm && <FooterCta />}
 
-    <nav aria-label="Rodapé">
-      <!-- py-1 nos links + gap-y-1 e -my-1: área de toque de 28 px sem mudar a posição do texto. -->
-      <ul class="-my-1 grid grid-cols-2 gap-x-10 gap-y-1 text-sm text-muted">
-        {navigation.map((item) => (
-          <li>
-            <a
-              href={url(item.path)}
-              data-event={item.event}
-              aria-current={getCurrentState(item.path, currentPath)}
-              class="inline-block py-1 transition hover:text-ice"
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-        <li>
-          <a
-            href={instagramUrl}
-            data-event="instagram_click"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-block py-1 transition hover:text-ice"
-          >
-            Instagram
-          </a>
-        </li>
-      </ul>
-    </nav>
-  </Container>
-
-  <div class="border-t border-surface/60">
-    <Container class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 font-mono text-xs text-muted">
-      <p>
-        © {year} {site.name}
-      </p>
-      <div class="-my-1 flex gap-6">
-        <a
-          href={url('/privacidade/')}
-          aria-current={getCurrentState('/privacidade/', currentPath)}
-          class="inline-block py-1 transition hover:text-ice"
-        >
-          Privacidade
+  <div class="relative">
+    {/* Linha de luz no alto do rodapé: decorativa. */}
+    <div
+      class="bg-brand-gradient pointer-events-none absolute inset-x-0 top-0 mx-auto h-px max-w-content opacity-50"
+      aria-hidden="true"
+    ></div>
+    <Container class="grid gap-x-10 gap-y-12 py-16 sm:grid-cols-2 sm:py-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)]">
+      <div class="sm:col-span-2 lg:col-span-1">
+        <a href={url('/')} class="inline-block" aria-label="55 Tech, página inicial">
+          {/* O PNG tem um halo transparente: a parte visível é menor que a altura da imagem. */}
+          <Image src={logo} alt="" width={400} class="-ml-2 h-[4.5rem] w-auto sm:h-20" />
         </a>
-        {site.ga4Id && (
-          <button type="button" data-open-consent class="py-1 transition hover:text-ice">
-            Preferências de cookies
-          </button>
-        )}
+        <p class="text-brand-gradient mt-5 font-display text-xl font-bold sm:text-2xl">
+          {site.tagline}
+        </p>
+        <p class="mt-4 max-w-sm leading-relaxed text-muted">{site.description}</p>
+        <p class="mt-5 flex items-center gap-2 text-sm text-ice">
+          <Icon name="map-pin" class="size-4 text-cyan" />
+          {coverage.label}
+        </p>
+        <a
+          href={instagramUrl}
+          data-event="instagram_click"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Instagram da ${site.name} (@${site.instagram})`}
+          class="mt-6 inline-flex size-11 items-center justify-center rounded-full border border-stroke text-ice transition hover:border-lavender hover:text-cyan"
+        >
+          <Icon name="instagram" class="size-5" />
+        </a>
       </div>
+
+      <FooterColumns />
+    </Container>
+  </div>
+
+  <div class="border-t border-surface/70">
+    <Container class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 text-sm text-muted">
+      <p>
+        © {year} {site.name}. Todos os direitos reservados.
+      </p>
+      {site.ga4Id && (
+        <button type="button" data-open-consent class="py-1 transition hover:text-ice">
+          Preferências de cookies
+        </button>
+      )}
     </Container>
   </div>
 </footer>

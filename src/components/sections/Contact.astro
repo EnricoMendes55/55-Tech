@@ -1,18 +1,29 @@
 ---
+// Seção Contato da Home (#contato): o formulário completo num painel com brilho, os itens de
+// confiança e os canais. Fica colada ao rodapé (BaseLayout com `joinFooter`), formando um só bloco
+// de fechamento: o rodapé da Home não tem a área de conversão, para não repetir o formulário.
 import Section from '../layout/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import ContactChannels from '../ContactChannels.astro';
 import ContactForm from '../ContactForm.astro';
+import TrustList from '../TrustList.astro';
 ---
 
-<Section id="contato" class="grid gap-12 lg:grid-cols-2">
+<Section
+  id="contato"
+  tone="spotlight"
+  spacing="loose"
+  class="grid gap-12 pb-16 sm:pb-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16"
+>
   <div>
     <SectionHeading
       eyebrow="Contato"
       title="Vamos conversar sobre o seu projeto?"
       description="Conte o que você precisa e qual é o seu objetivo. A primeira conversa é sem compromisso."
+      size="lg"
     />
-    <ContactChannels class="mt-8" />
+    <TrustList class="mt-8" />
+    <ContactChannels class="mt-10 border-t border-surface pt-8" />
   </div>
   <ContactForm />
 </Section>

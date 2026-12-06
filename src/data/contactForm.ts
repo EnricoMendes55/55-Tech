@@ -1,5 +1,6 @@
 // Textos do formulário de orçamento e da mensagem que ele prepara para o WhatsApp.
-// Mudar um texto aqui muda o formulário da home e o de /contato/.
+// Mudar um texto aqui muda todos os formulários: o completo (Home, /contato/, /imobiliarias/) e o
+// compacto do rodapé.
 
 export const contactForm = {
   labels: {
@@ -7,6 +8,8 @@ export const contactForm = {
     company: 'Empresa',
     service: 'Serviço de interesse',
     need: 'O que você precisa e qual é o objetivo?',
+    /** Rótulo do mesmo campo no formulário compacto (rodapé das páginas sem formulário). */
+    needCompact: 'O que você precisa?',
     deadline: 'Prazo desejado',
     website: 'Site ou rede social atual',
   },

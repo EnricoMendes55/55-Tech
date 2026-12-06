@@ -1,0 +1,108 @@
+---
+// Colunas de links do rodapé: Soluções (os seis serviços e a Auditoria), Institucional e
+// Atendimento (WhatsApp oficial com o número formatado, Instagram e dias de atendimento).
+// Só canais e dados reais (src/data/site.ts): nada de e-mail, endereço ou telefone inventados.
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+import { formatWhatsApp, getDirectContact, instagramUrl } from '../../utils/contact';
+import { getPageName } from '../../utils/pages';
+import { getAuditOffer, getServices, servicePath } from '../../utils/services';
+import { getCurrentState, url } from '../../utils/url';
+
+const currentPath = Astro.url.pathname;
+const services = [...(await getServices()), await getAuditOffer()];
+const directContact = getDirectContact(await getPageName(currentPath));
+
+const institutional = [
+  { label: 'Quem somos', path: '/quem-somos/' },
+  { label: 'Nosso processo', path: '/#processo' },
+  { label: 'Para imobiliárias', path: '/imobiliarias/', event: 'real_estate_nav_click' },
+  { label: 'Contato', path: '/contato/' },
+  { label: 'Política de privacidade', path: '/privacidade/' },
+];
+
+const titleClass = 'font-mono text-xs tracking-[0.2em] text-lavender uppercase';
+const linkClass =
+  'inline-block py-1 text-ice/80 transition hover:text-ice aria-[current]:text-cyan';
+---
+
+<nav aria-label="Rodapé" class="contents">
+  <div>
+    <h2 class={titleClass}>Soluções</h2>
+    <ul class="mt-4 space-y-1.5">
+      {services.map((service) => (
+        <li>
+          <a
+            href={url(servicePath(service))}
+            aria-current={getCurrentState(servicePath(service), currentPath)}
+            class={linkClass}
+          >
+            {service.data.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div>
+    <h2 class={titleClass}>Institucional</h2>
+    <ul class="mt-4 space-y-1.5">
+      {institutional.map((item) => (
+        <li>
+          <a
+            href={url(item.path)}
+            data-event={item.event}
+            aria-current={getCurrentState(item.path, currentPath)}
+            class={linkClass}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<div>
+  <h2 class={titleClass}>Atendimento</h2>
+  <ul class="mt-4 space-y-4">
+    {site.whatsapp && (
+      <li>
+        <a
+          href={directContact.href}
+          data-event={directContact.event}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex items-start gap-3"
+        >
+          <Icon name="message-circle" class="mt-0.5 size-5 text-cyan" />
+          <span>
+            <span class="block text-sm text-muted">WhatsApp</span>
+            <span class="font-display text-lg font-bold text-ice group-hover:text-cyan">
+              {formatWhatsApp()}
+            </span>
+          </span>
+        </a>
+      </li>
+    )}
+    <li>
+      <a
+        href={instagramUrl}
+        data-event="instagram_click"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex items-start gap-3"
+      >
+        <Icon name="instagram" class="mt-0.5 size-5 text-cyan" />
+        <span>
+          <span class="block text-sm text-muted">Instagram</span>
+          <span class="font-bold text-ice group-hover:text-cyan">@{site.instagram}</span>
+        </span>
+      </a>
+    </li>
+    <li class="flex items-start gap-3 text-sm leading-relaxed text-muted">
+      <Icon name="calendar-days" class="mt-0.5 size-5 text-cyan" />
+      {site.availability}
+    </li>
+  </ul>
+</div>

@@ -1,47 +1,63 @@
 ---
-// Fundo decorativo dos heróis (Home e /imobiliarias/): brilhos neon e uma grade em perspectiva,
-// o toque synthwave da marca. Fica atrás do conteúdo; quem usa precisa de `relative` e
-// `overflow-hidden` no elemento pai. `grid={false}` tira a grade (blocos menores).
+// Fundo decorativo dos topos e faixas de destaque: brilhos da marca em gradientes radiais (bem
+// mais leves de renderizar que filter: blur). Fica atrás do conteúdo; quem usa precisa de
+// `relative` e `overflow-hidden` no elemento pai.
+// - home: hero da Home, com um foco violeta atrás da composição de dispositivos (à direita);
+// - page: topo das páginas internas, mais discreto;
+// - subtle: blocos menores dentro de seções.
+// A grade em perspectiva das versões anteriores saiu na Fase 5.2 (aparência "gamer").
 interface Props {
-  grid?: boolean;
+  variant?: 'home' | 'page' | 'subtle';
 }
 
-const { grid = true } = Astro.props;
+const { variant = 'page' } = Astro.props;
 ---
 
-<div class="pointer-events-none absolute inset-0" aria-hidden="true">
+<div class:list={['backdrop pointer-events-none absolute inset-0', variant]} aria-hidden="true">
   <div class="glow glow-cyan"></div>
   <div class="glow glow-pink"></div>
-  {grid && <div class="grid-floor" />}
+  {variant === 'home' && <div class="glow glow-violet" />}
 </div>
 
 <style>
-  /* Gradientes radiais em vez de filter: blur — mesmo efeito, bem mais leve para renderizar. */
   .glow {
     position: absolute;
     width: 56rem;
     height: 56rem;
   }
   .glow-cyan {
-    background: radial-gradient(closest-side, rgb(33 212 253 / 0.2), transparent);
-    top: -28rem;
-    left: -20rem;
+    background: radial-gradient(closest-side, rgb(33 212 253 / 0.18), transparent);
+    top: -30rem;
+    left: -22rem;
   }
   .glow-pink {
-    background: radial-gradient(closest-side, rgb(247 71 185 / 0.15), transparent);
-    top: -18rem;
-    right: -24rem;
+    background: radial-gradient(closest-side, rgb(247 71 185 / 0.14), transparent);
+    top: -20rem;
+    right: -26rem;
   }
-  .grid-floor {
-    position: absolute;
-    inset: auto -50% 0;
-    height: 16rem;
-    background-image:
-      linear-gradient(to right, rgb(120 86 255 / 0.5) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(120 86 255 / 0.5) 1px, transparent 1px);
-    background-size: 3.5rem 3.5rem;
-    transform: perspective(28rem) rotateX(62deg);
-    transform-origin: bottom;
-    mask-image: linear-gradient(to top, black, transparent 85%);
+  /* Foco atrás dos dispositivos do hero da Home, só no computador (no celular eles ficam abaixo do texto). */
+  .glow-violet {
+    display: none;
+    width: 48rem;
+    height: 40rem;
+    background: radial-gradient(closest-side, rgb(120 86 255 / 0.22), transparent);
+    top: 50%;
+    right: -6rem;
+    transform: translateY(-45%);
+  }
+  @media (min-width: 64rem) {
+    .glow-violet {
+      display: block;
+    }
+  }
+  .page .glow-cyan {
+    background: radial-gradient(closest-side, rgb(33 212 253 / 0.13), transparent);
+  }
+  .page .glow-pink {
+    background: radial-gradient(closest-side, rgb(247 71 185 / 0.1), transparent);
+  }
+  .subtle .glow {
+    width: 40rem;
+    height: 40rem;
   }
 </style>

@@ -1,8 +1,16 @@
 ---
 // Botão em formato de link. `variant` muda o visual; `event` nomeia o clique para o analytics.
+// `icon` acrescenta um ícone decorativo (antes do texto, ou depois com iconPosition="end"; o
+// ícone do fim desliza um pouco ao passar o mouse). `size="lg"` é para as chamadas principais.
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
 interface Props {
   href: string;
   variant?: 'primary' | 'secondary';
+  size?: 'md' | 'lg';
+  icon?: IconName;
+  iconPosition?: 'start' | 'end';
   event?: string;
   external?: boolean;
   /** Nome acessível, quando o texto visível é uma versão curta dele (ex.: "Orçamento"). */
@@ -18,6 +26,9 @@ interface Props {
 const {
   href,
   variant = 'primary',
+  size = 'md',
+  icon,
+  iconPosition = 'start',
   event,
   external = false,
   ariaLabel,
@@ -26,8 +37,14 @@ const {
 } = Astro.props;
 
 const variants = {
-  primary: 'bg-action-gradient text-deep-black hover:brightness-110',
-  secondary: 'border border-stroke text-ice hover:border-lavender',
+  primary:
+    'bg-action-gradient text-deep-black shadow-[0_8px_28px_-10px_var(--color-violet)] hover:brightness-110',
+  secondary:
+    'border border-stroke bg-deep-black/40 text-ice hover:border-lavender hover:bg-surface/40',
+};
+const sizes = {
+  md: 'gap-2 px-6 py-3 text-sm',
+  lg: 'gap-2.5 px-7 py-3.5 text-[0.9375rem]',
 };
 ---
 
@@ -38,11 +55,19 @@ const variants = {
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
   class:list={[
-    'inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-bold transition',
+    'group inline-flex items-center justify-center rounded-full font-bold transition',
     wrap ? 'max-w-full text-center' : 'whitespace-nowrap',
+    sizes[size],
     variants[variant],
     className,
   ]}
 >
+  {icon && iconPosition === 'start' && <Icon name={icon} class="size-4" />}
   <slot />
+  {icon && iconPosition === 'end' && (
+    <Icon
+      name={icon}
+      class="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+    />
+  )}
 </a>

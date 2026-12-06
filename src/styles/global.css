@@ -33,8 +33,8 @@
   --font-sans: 'Manrope Variable', system-ui, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
 
-  /* Larguras máximas: max-w-content (páginas) e max-w-reading (textos longos). */
-  --container-content: 72rem;
+  /* Larguras máximas: max-w-content (páginas, 1280 px desde a Fase 5.2) e max-w-reading (textos longos). */
+  --container-content: 80rem;
   --container-reading: 48rem;
 }
 
@@ -47,7 +47,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  /* Altura do cabeçalho fixo (até 5rem no computador) mais uma folga. */
+  scroll-padding-top: 6rem;
 }
 
 body {

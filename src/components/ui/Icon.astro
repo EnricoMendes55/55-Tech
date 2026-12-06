@@ -1,0 +1,29 @@
+---
+// Ícone em SVG embutido (desenhos da Lucide, ver icons.ts). Sempre decorativo: o texto ao lado
+// (ou o nome acessível do controle) é que diz o que ele significa. O tamanho vem de `class`
+// (ex.: "size-5"); a cor acompanha o texto (currentColor).
+import { icons, type IconName } from './icons';
+
+interface Props {
+  name: IconName;
+  class?: string;
+  /** Espessura do traço; 2 é o padrão da Lucide. */
+  strokeWidth?: number;
+}
+
+const { name, class: className = 'size-5', strokeWidth = 2 } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  class:list={['shrink-0', className]}
+  set:html={icons[name]}
+/>

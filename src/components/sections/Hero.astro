@@ -24,15 +24,17 @@ const quoteHref = getQuoteHref(undefined, { onHome: true });
   <!--
     Duas colunas a partir de 1024 px (lg) com contêiner de 56rem: com letra ampliada, a
     composição desce para baixo do texto antes de as colunas ficarem estreitas demais. No
-    computador, a composição avança um pouco sobre a margem direita (margem negativa), como uma
-    imagem de vitrine. Os botões quebram a linha (wrap) em vez de passar da borda.
+    computador, a composição avança um pouco sobre a margem direita (largura maior que a coluna:
+    1,5rem a partir de 1280 px e 4rem a partir de 1408 px, sem encostar na borda da tela), como uma
+    imagem de vitrine. A proporção das colunas (1 : 1,32) é a maior que ainda deixa os dois botões
+    lado a lado em 1280 px. Os botões quebram a linha (wrap) em vez de passar da borda.
     Com letra muito ampliada no celular (contêiner abaixo de 17rem, o que não acontece com a letra
     normal nem em 320 px), o H1 diminui para as palavras longas não serem partidas ao meio.
     Os diferenciais ficam numa faixa de largura total abaixo das colunas: cabem em uma linha cada
     e não disputam espaço com o título nem com os botões.
   -->
   <Container class="@container relative pt-10 pb-12 sm:pt-16 sm:pb-14 lg:pt-12 lg:pb-16">
-    <div class="grid grid-cols-1 items-center gap-10 lg:@min-[56rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:@min-[56rem]:gap-6 xl:@min-[56rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.42fr)]">
+    <div class="grid grid-cols-1 items-center gap-10 lg:@min-[56rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:@min-[56rem]:gap-6 xl:@min-[56rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.32fr)]">
       <div>
         <Eyebrow>{hero.eyebrow}</Eyebrow>
         <h1 class="mt-5 max-w-[18ch] font-display text-[2.5rem] leading-[1.05] font-bold tracking-tight text-balance @max-[17rem]:text-[2rem] sm:text-[3.4rem] lg:text-[2.9rem] xl:text-[3.6rem]">
@@ -59,7 +61,7 @@ const quoteHref = getQuoteHref(undefined, { onHome: true });
         </div>
       </div>
 
-      <figure class="-mx-3 max-w-xl sm:mx-auto sm:w-full lg:@min-[56rem]:-mr-4 lg:@min-[56rem]:max-w-none xl:@min-[56rem]:-mr-10">
+      <figure class="-mx-3 max-w-xl sm:mx-auto sm:w-full lg:@min-[56rem]:-mr-4 lg:@min-[56rem]:max-w-none xl:@min-[56rem]:mr-0 xl:@min-[56rem]:w-[calc(100%+1.5rem)] min-[88rem]:@min-[56rem]:w-[calc(100%+4rem)]">
         <Picture
           src={heroDevices}
           alt={hero.mockup.alt}

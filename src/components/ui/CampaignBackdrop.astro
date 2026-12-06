@@ -4,6 +4,8 @@
 // em cima e embaixo. Decorativo (alt vazio, aria-hidden). O pai precisa de `relative`, `isolate`
 // e `overflow-hidden`, com fundo `bg-deep-violet`.
 // `priority`: carregamento prioritário (quando a foto aparece no topo da página).
+// Qualidade de compressão 35: a foto fica sempre sob o véu violeta e a máscara, então a diferença
+// não aparece, e o arquivo fica bem menor (no celular, ela é o maior elemento do topo).
 import { Picture } from 'astro:assets';
 import dusk from '../../assets/real-estate/exterior-dusk.jpg';
 
@@ -21,6 +23,7 @@ const { priority = false } = Astro.props;
     formats={['avif']}
     fallbackFormat="webp"
     widths={[640, 960, 1280, 1600]}
+    quality={35}
     sizes="(min-width: 1024px) 66vw, 100vw"
     loading={priority ? 'eager' : 'lazy'}
     fetchpriority={priority ? 'high' : undefined}

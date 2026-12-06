@@ -34,9 +34,9 @@ const year = new Date().getFullYear();
     ></div>
     <Container class="grid gap-x-10 gap-y-12 py-16 sm:grid-cols-2 sm:py-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)]">
       <div class="sm:col-span-2 lg:col-span-1">
-        <a href={url('/')} class="inline-block" aria-label="55 Tech, página inicial">
+        <a href={url('/')} class="-ml-2 inline-block" aria-label="55 Tech, página inicial">
           {/* O PNG tem um halo transparente: a parte visível é menor que a altura da imagem. */}
-          <Image src={logo} alt="" width={400} class="-ml-2 h-[4.5rem] w-auto sm:h-20" />
+          <Image src={logo} alt="" width={400} class="h-[4.5rem] w-auto sm:h-20" />
         </a>
         <p class="text-brand-gradient mt-5 font-display text-xl font-bold sm:text-2xl">
           {site.tagline}

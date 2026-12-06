@@ -3,6 +3,8 @@
 // segmento. A nota de viabilidade é obrigatória. Textos em src/data/realEstate.ts.
 import Section from '../layout/Section.astro';
 import Card from '../ui/Card.astro';
+import Icon from '../ui/Icon.astro';
+import IconBadge from '../ui/IconBadge.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { realEstateModernization as content } from '../../data/realEstate';
 import { getAuditOffer, servicePath } from '../../utils/services';
@@ -11,7 +13,7 @@ import { url } from '../../utils/url';
 const audit = await getAuditOffer();
 ---
 
-<Section id={content.anchor} tone="alt">
+<Section id={content.anchor} spacing="loose">
   <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
     <div>
       <SectionHeading
@@ -19,8 +21,9 @@ const audit = await getAuditOffer();
         title={content.title}
         description={content.description}
       />
-      <p class="mt-6 max-w-2xl border-l-2 border-violet pl-5 text-sm leading-relaxed text-ice">
-        {content.note}
+      <p class="mt-8 flex max-w-2xl gap-3 rounded-2xl border border-stroke/70 bg-midnight/50 p-5 text-sm leading-relaxed text-ice">
+        <Icon name="shield-check" class="mt-0.5 size-5 text-cyan" />
+        <span class="min-w-0">{content.note}</span>
       </p>
       <p class="mt-6 text-muted">
         {content.auditLink.lead}{' '}
@@ -32,14 +35,14 @@ const audit = await getAuditOffer();
 
     <!-- Duas colunas só com espaço real para elas (letra ampliada: ver architecture.md). -->
     <div class="@container">
-      <ol class="grid grid-cols-1 gap-5 sm:@min-[34rem]:grid-cols-2">
-        {content.points.map((point, index) => (
-          <Card as="li" class="p-6">
-            <p class="text-brand-gradient font-mono text-sm">
-              {String(index + 1).padStart(2, '0')}
-            </p>
-            <h3 class="mt-3 font-display text-lg font-bold">{point.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">{point.description}</p>
+      <ol class="grid grid-cols-1 gap-4 sm:@min-[34rem]:grid-cols-2">
+        {content.points.map((point) => (
+          <Card as="li" class="flex flex-col gap-4 p-6">
+            {point.icon && <IconBadge icon={point.icon} />}
+            <div>
+              <h3 class="font-display text-lg font-bold">{point.title}</h3>
+              <p class="mt-2 leading-relaxed text-muted">{point.description}</p>
+            </div>
           </Card>
         ))}
       </ol>

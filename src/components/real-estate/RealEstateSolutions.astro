@@ -2,6 +2,9 @@
 // Soluções e benefícios (/imobiliarias/#solucoes), com a nota de que são objetivos, não garantias.
 // Itens com `service` ganham link para a página do serviço. Textos em src/data/realEstate.ts.
 import Section from '../layout/Section.astro';
+import Card from '../ui/Card.astro';
+import Icon from '../ui/Icon.astro';
+import IconBadge from '../ui/IconBadge.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { realEstateSolutions as content } from '../../data/realEstate';
 import { getServices, servicePath } from '../../utils/services';
@@ -16,7 +19,7 @@ function serviceHref(id: string): string {
 }
 ---
 
-<Section id={content.anchor}>
+<Section id={content.anchor} spacing="loose">
   <SectionHeading
     eyebrow={content.eyebrow}
     title={content.title}
@@ -25,26 +28,28 @@ function serviceHref(id: string): string {
 
   <!-- Colunas pela largura disponível em rem (letra ampliada: ver architecture.md). -->
   <div class="@container mt-12">
-    <ul class="grid grid-cols-1 gap-x-8 gap-y-10 sm:@min-[34rem]:grid-cols-2 lg:@min-[58rem]:grid-cols-3">
+    <ul class="grid grid-cols-1 gap-4 sm:@min-[34rem]:grid-cols-2 lg:@min-[58rem]:grid-cols-3">
       {content.items.map((item) => (
-        <li class="border-l-2 border-violet pl-5">
-          <h3 class="font-display text-lg font-bold">{item.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
+        <Card as="li" class="flex flex-col p-6">
+          {item.icon && <IconBadge icon={item.icon} />}
+          <h3 class="mt-5 font-display text-lg font-bold">{item.title}</h3>
+          <p class="mt-2 leading-relaxed text-muted">{item.description}</p>
           {item.service && (
             <a
               href={serviceHref(item.service)}
-              class="mt-3 inline-block text-sm font-bold text-cyan hover:underline"
+              class="mt-auto inline-block pt-4 text-sm font-bold text-cyan hover:underline"
             >
               {content.serviceLinkLabel}
               <span class="sr-only">: {item.title}</span> <span aria-hidden="true">→</span>
             </a>
           )}
-        </li>
+        </Card>
       ))}
     </ul>
   </div>
 
-  <p class="mt-14 max-w-3xl rounded-2xl border border-stroke p-6 text-sm leading-relaxed text-muted">
-    {content.note}
+  <p class="mt-12 flex max-w-3xl gap-3 rounded-2xl border border-stroke/70 bg-midnight/40 p-5 text-sm leading-relaxed text-muted sm:p-6">
+    <Icon name="shield-check" class="mt-0.5 size-5 text-cyan" />
+    <span class="min-w-0">{content.note}</span>
   </p>
 </Section>

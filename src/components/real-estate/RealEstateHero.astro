@@ -1,49 +1,71 @@
 ---
-// Topo de /imobiliarias/: trilha, <h1>, os dois contatos e a linha de ofertas. Textos em
-// src/data/realEstate.ts. O contato principal leva ao formulário da própria página (#contato).
+// Topo de /imobiliarias/: trilha, <h1>, os dois contatos e as ofertas, numa faixa de campanha
+// (violeta profundo com a foto da casa ao entardecer à direita, a mesma linguagem da seção da Home).
+// Textos em src/data/realEstate.ts. O contato principal leva ao formulário da própria página.
 import Container from '../layout/Container.astro';
 import Breadcrumbs from '../layout/Breadcrumbs.astro';
 import Button from '../ui/Button.astro';
+import CampaignBackdrop from '../ui/CampaignBackdrop.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
-import HeroBackdrop from '../ui/HeroBackdrop.astro';
+import IconBadge from '../ui/IconBadge.astro';
 import { realEstateHero as hero, realEstateWhatsAppMessage } from '../../data/realEstate';
 import { getContactWithMessage, quoteRequest } from '../../utils/contact';
 
 const contact = getContactWithMessage(realEstateWhatsAppMessage);
+const offers = hero.tags.map((tag, index) => ({ label: tag, icon: hero.tagIcons[index] }));
 ---
 
-<section class="relative overflow-hidden">
-  <HeroBackdrop variant="page" />
+<section class="relative isolate overflow-hidden bg-deep-violet">
+  <CampaignBackdrop priority />
 
-  <Container class="relative pt-10 pb-28 sm:pb-40">
+  <Container class="@container relative pt-8 pb-20 sm:pb-28 lg:pb-32">
     <Breadcrumbs items={[{ label: hero.breadcrumb }]} />
 
-    <Eyebrow class="mt-14 sm:mt-20">{hero.eyebrow}</Eyebrow>
-    <h1 class="mt-5 max-w-4xl font-display text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl lg:text-6xl">
-      {hero.titleStart} <span class="text-brand-gradient">{hero.titleHighlight}</span>
-    </h1>
-    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{hero.description}</p>
+    <div class="mt-14 grid grid-cols-1 items-end gap-12 sm:mt-20 lg:@min-[60rem]:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:@min-[60rem]:gap-16">
+      <div>
+        <Eyebrow>{hero.eyebrow}</Eyebrow>
+        <h1 class="mt-5 max-w-4xl font-display text-4xl leading-[1.06] font-bold tracking-tight text-balance sm:text-5xl lg:text-[3.6rem]">
+          {hero.titleStart} <span class="text-brand-gradient">{hero.titleHighlight}</span>
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ice/85 sm:text-xl sm:leading-relaxed">
+          {hero.description}
+        </p>
 
-    <div class="mt-9 flex flex-wrap gap-4">
-      <Button href="#contato" event={quoteRequest.event} wrap>
-        {hero.primaryCta}
-      </Button>
-      <Button
-        href={contact.href}
-        event={contact.event}
-        ariaLabel={`${hero.secondaryCta} ${hero.secondaryCtaHint}`}
-        variant="secondary"
-        external
-        wrap
-      >
-        {hero.secondaryCta}
-      </Button>
+        <div class="mt-10 flex flex-wrap gap-3 sm:gap-4">
+          <Button
+            href="#contato"
+            event={quoteRequest.event}
+            size="lg"
+            icon="arrow-right"
+            iconPosition="end"
+            wrap
+          >
+            {hero.primaryCta}
+          </Button>
+          <Button
+            href={contact.href}
+            event={contact.event}
+            ariaLabel={`${hero.secondaryCta} ${hero.secondaryCtaHint}`}
+            variant="secondary"
+            size="lg"
+            icon="message-circle"
+            external
+            wrap
+          >
+            {hero.secondaryCta}
+          </Button>
+        </div>
+      </div>
+
+      <!-- Ofertas num painel de vidro sobre a foto. -->
+      <ul class="grid gap-3 rounded-3xl border border-ice/15 bg-deep-black/55 p-5 backdrop-blur-md sm:p-6">
+        {offers.map((offer) => (
+          <li class="flex items-center gap-3.5 font-medium text-ice">
+            <IconBadge icon={offer.icon} size="sm" />
+            {offer.label}
+          </li>
+        ))}
+      </ul>
     </div>
-
-    <ul class="mt-14 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs tracking-[0.2em] wrap-anywhere text-muted uppercase">
-      {hero.tags.map((tag) => (
-        <li>{tag}</li>
-      ))}
-    </ul>
   </Container>
 </section>

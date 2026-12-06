@@ -3,23 +3,22 @@
 // fictício, sempre com o aviso de demonstração conceitual visível. A composição inteira é uma
 // imagem para leitores de tela (role="img" com descrição); as partes internas ficam ocultas.
 import Section from '../layout/Section.astro';
+import Icon from '../ui/Icon.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import DemoDesktop from './demo/DemoDesktop.astro';
 import DemoPhone from './demo/DemoPhone.astro';
 import { demoDisclaimer, realEstateShowcase as content } from '../../data/realEstate';
 ---
 
-<Section id={content.anchor}>
+<Section id={content.anchor} tone="spotlight" spacing="loose">
   <SectionHeading
     eyebrow={content.eyebrow}
     title={content.title}
     description={content.description}
   />
 
-  <p class="mt-8 inline-flex max-w-full items-start gap-3 rounded-2xl border border-stroke px-4 py-3 text-sm text-ice">
-    <span class="font-mono text-cyan" aria-hidden="true">
-      i
-    </span>
+  <p class="mt-8 inline-flex max-w-full items-start gap-3 rounded-2xl border border-stroke bg-deep-black/60 px-4 py-3 text-sm text-ice">
+    <Icon name="eye" class="mt-px size-4 text-cyan" />
     <span class="min-w-0">{demoDisclaimer}</span>
   </p>
 

@@ -49,9 +49,9 @@ const serviceJsonLd = {
   <RealEstateIssues />
   <RealEstateSolutions />
 
-  <Section id={process.anchor} tone="alt">
-    <SectionHeading eyebrow={process.eyebrow} title={process.title} />
-    <ProcessSteps items={process.steps} class="mt-12 lg:@min-[58rem]:grid-cols-5" />
+  <Section id={process.anchor} tone="alt" spacing="loose">
+    <SectionHeading eyebrow={process.eyebrow} title={process.title} layout="split" />
+    <ProcessSteps items={process.steps} class="mt-14" />
     <p class="mt-12 max-w-3xl text-muted">
       {process.conditions}{' '}
       <a href={url('/servicos/#contratacao')} class="font-bold text-cyan hover:underline">

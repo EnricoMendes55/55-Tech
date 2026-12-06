@@ -1,0 +1,994 @@
+<!doctype html>
+<!--
+  Modelo da composição do hero da Home: notebook (site), tablet (sistema de gestão) e celular
+  (aplicativo) de uma empresa fictícia. Demonstração conceitual: nenhum cliente, marca ou dado real.
+  Gerar a imagem: `node tools/hero/render.mjs` (ver docs/maintenance.md). A saída vai para
+  src/assets/hero/hero-devices.png, com fundo transparente, em 2×.
+  Ícones: desenhos da Lucide (https://lucide.dev, licença ISC).
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: SG;
+        src: url(../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2)
+          format('woff2');
+        font-weight: 300 700;
+      }
+      @font-face {
+        font-family: MR;
+        src: url(../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2)
+          format('woff2');
+        font-weight: 200 800;
+      }
+      @font-face {
+        font-family: SM;
+        src: url(../../node_modules/@fontsource/space-mono/files/space-mono-latin-400-normal.woff2)
+          format('woff2');
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        background: transparent;
+        font-family: MR, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      svg {
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* ---------- Palco ---------- */
+      #stage {
+        position: relative;
+        width: 850px;
+        height: 612px;
+        perspective: 2200px;
+        perspective-origin: 50% 40%;
+      }
+      .floor {
+        position: absolute;
+        left: 40px;
+        right: 10px;
+        bottom: 6px;
+        height: 120px;
+        background:
+          radial-gradient(closest-side, rgb(120 86 255 / 0.55), transparent 75%),
+          radial-gradient(closest-side at 30% 50%, rgb(33 212 253 / 0.25), transparent 80%);
+        filter: blur(18px);
+      }
+      .floor-line {
+        position: absolute;
+        left: 90px;
+        right: 60px;
+        bottom: 34px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgb(33 212 253 / 0.7),
+          rgb(120 86 255 / 0.9),
+          rgb(247 71 185 / 0.7),
+          transparent
+        );
+        filter: blur(1.5px);
+      }
+
+      /* ---------- Notebook ---------- */
+      .laptop {
+        position: absolute;
+        left: 44px;
+        top: 42px;
+        width: 530px;
+        transform: rotateY(11deg) rotateX(3deg);
+        transform-origin: 70% 60%;
+        transform-style: preserve-3d;
+      }
+      .lid {
+        position: relative;
+        height: 344px;
+        padding: 11px 11px 18px;
+        border-radius: 18px 18px 8px 8px;
+        background: linear-gradient(160deg, #3a3a55 0%, #17172a 35%, #0b0b16 100%);
+        box-shadow:
+          inset 0 0 0 1px rgb(255 255 255 / 0.14),
+          inset 0 1px 0 rgb(255 255 255 / 0.25),
+          -14px 0 40px -18px rgb(33 212 253 / 0.65),
+          18px 0 46px -20px rgb(247 71 185 / 0.55),
+          0 40px 70px -20px rgb(0 0 0 / 0.85);
+      }
+      .lid::before {
+        /* câmera */
+        content: '';
+        position: absolute;
+        top: 4px;
+        left: 50%;
+        width: 4px;
+        height: 4px;
+        margin-left: -2px;
+        border-radius: 50%;
+        background: #23233a;
+        box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+      }
+      .lid::after {
+        /* marca inferior do aro */
+        content: '';
+        position: absolute;
+        bottom: 6px;
+        left: 50%;
+        width: 46px;
+        height: 4px;
+        margin-left: -23px;
+        border-radius: 2px;
+        background: rgb(255 255 255 / 0.05);
+      }
+      .base {
+        position: relative;
+        left: -32px;
+        width: 594px;
+        height: 19px;
+        margin-top: -1px;
+        border-radius: 4px 4px 16px 16px / 4px 4px 12px 12px;
+        background: linear-gradient(180deg, #9a9abb 0%, #5b5b7c 14%, #2e2e46 48%, #15151f 100%);
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 0.55),
+          inset 0 -2px 3px rgb(0 0 0 / 0.5),
+          0 18px 30px -8px rgb(0 0 0 / 0.9),
+          0 2px 18px -4px rgb(120 86 255 / 0.5);
+      }
+      .base::after {
+        /* sombra de contato com a superfície */
+        content: '';
+        position: absolute;
+        left: 6%;
+        right: 6%;
+        top: 100%;
+        height: 26px;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgb(0 0 0 / 0.75), transparent);
+        filter: blur(4px);
+      }
+      .base::before {
+        /* reentrância para abrir a tampa */
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 96px;
+        height: 7px;
+        margin-left: -48px;
+        border-radius: 0 0 9px 9px;
+        background: linear-gradient(180deg, #1a1a2e, #3a3a58);
+      }
+
+      /* Brilho de vidro, comum às três telas. */
+      .glass::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          118deg,
+          rgb(255 255 255 / 0.1) 0%,
+          rgb(255 255 255 / 0.03) 32%,
+          transparent 33%,
+          transparent 100%
+        );
+        pointer-events: none;
+      }
+
+      /* ---------- Site (tela do notebook) ---------- */
+      .site {
+        position: relative;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 6px;
+        background:
+          radial-gradient(120% 90% at 85% 10%, rgb(120 86 255 / 0.35), transparent 55%),
+          radial-gradient(90% 80% at 0% 100%, rgb(33 212 253 / 0.16), transparent 60%), #0c0d1f;
+        color: #f4f3ff;
+      }
+      .site-nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        height: 38px;
+        padding: 0 20px;
+        border-bottom: 1px solid rgb(255 255 255 / 0.07);
+        font-size: 8.5px;
+        color: #b7b4d4;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-right: auto;
+        font:
+          700 10.5px SG,
+          sans-serif;
+        color: #f4f3ff;
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #21d4fd, #7856ff);
+        font:
+          700 10px SG,
+          sans-serif;
+        color: #0c0d1f;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .pill-fill {
+        background: linear-gradient(110deg, #21d4fd, #7f60ff 55%, #f747b9);
+        color: #0c0d1f;
+      }
+      .pill-line {
+        border: 1px solid rgb(255 255 255 / 0.25);
+        color: #f4f3ff;
+      }
+      .site-hero {
+        display: grid;
+        grid-template-columns: 1fr 196px;
+        gap: 18px;
+        padding: 24px 20px 0;
+      }
+      .eyebrow {
+        font:
+          700 6.5px MR,
+          sans-serif;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #21d4fd;
+      }
+      .site h1 {
+        margin-top: 8px;
+        font:
+          700 21.5px/1.08 SG,
+          sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .site h1 span {
+        background: linear-gradient(110deg, #21d4fd, #a59bff 60%, #f747b9);
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+      .site-lead {
+        margin-top: 8px;
+        font-size: 8.5px;
+        line-height: 1.55;
+        color: #b7b4d4;
+      }
+      .site-actions {
+        display: flex;
+        gap: 6px;
+        margin-top: 12px;
+        font-size: 7.5px;
+      }
+      .booking {
+        position: relative;
+        height: 140px;
+        border-radius: 12px;
+        background:
+          radial-gradient(70% 60% at 70% 25%, rgb(247 71 185 / 0.9), transparent 70%),
+          radial-gradient(80% 70% at 20% 80%, rgb(33 212 253 / 0.8), transparent 70%),
+          linear-gradient(140deg, #7856ff, #2b1f6b);
+        box-shadow: 0 14px 30px -10px rgb(120 86 255 / 0.7);
+        overflow: hidden;
+      }
+      .booking::before {
+        /* formas suaves da "imagem" */
+        content: '';
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        right: -40px;
+        bottom: -70px;
+        border-radius: 50%;
+        border: 18px solid rgb(255 255 255 / 0.12);
+      }
+      .booking-card {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        padding: 9px 10px;
+        border-radius: 9px;
+        background: rgb(12 13 31 / 0.72);
+        border: 1px solid rgb(255 255 255 / 0.16);
+        backdrop-filter: blur(6px);
+      }
+      .booking-title {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font:
+          700 8px SG,
+          sans-serif;
+      }
+      .booking-title svg {
+        width: 10px;
+        height: 10px;
+        color: #21d4fd;
+      }
+      .slots {
+        display: flex;
+        gap: 4px;
+        margin-top: 7px;
+        font-size: 6.5px;
+        font-weight: 700;
+      }
+      .slots span {
+        flex: 1;
+        padding: 4px 0;
+        text-align: center;
+        border-radius: 5px;
+        border: 1px solid rgb(255 255 255 / 0.18);
+        color: #d9d6f2;
+      }
+      .slots span.on {
+        border-color: transparent;
+        background: #f4f3ff;
+        color: #0c0d1f;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        width: 330px;
+        padding: 18px 0 0 20px;
+      }
+      .feature {
+        padding: 9px 10px;
+        border-radius: 9px;
+        background: rgb(255 255 255 / 0.04);
+        border: 1px solid rgb(255 255 255 / 0.09);
+      }
+      .feature svg {
+        width: 12px;
+        height: 12px;
+        color: #a59bff;
+      }
+      .feature b {
+        display: block;
+        margin-top: 5px;
+        font:
+          700 8px SG,
+          sans-serif;
+      }
+      .feature p {
+        margin-top: 2px;
+        font-size: 6.5px;
+        line-height: 1.45;
+        color: #9c99bd;
+      }
+
+      /* ---------- Tablet ---------- */
+      .tablet {
+        position: absolute;
+        left: 482px;
+        top: 272px;
+        width: 336px;
+        height: 240px;
+        padding: 10px;
+        border-radius: 20px;
+        background: linear-gradient(150deg, #44445f 0%, #1a1a2c 30%, #0b0b15 100%);
+        transform: rotateY(-16deg) rotateX(3deg);
+        transform-origin: 0% 50%;
+        box-shadow:
+          inset 0 0 0 1px rgb(255 255 255 / 0.16),
+          inset 0 1px 0 rgb(255 255 255 / 0.3),
+          18px 0 44px -16px rgb(247 71 185 / 0.6),
+          -10px 0 30px -14px rgb(33 212 253 / 0.45),
+          0 34px 60px -14px rgb(0 0 0 / 0.9);
+      }
+      .dash {
+        position: relative;
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 11px;
+        background: #0f1124;
+        color: #eceaff;
+      }
+      .dash-side {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 11px;
+        padding-top: 10px;
+        background: #0a0b1a;
+        border-right: 1px solid rgb(255 255 255 / 0.06);
+        color: #6f6c94;
+      }
+      .dash-side .logo {
+        width: 16px;
+        height: 16px;
+        border-radius: 5px;
+        background: linear-gradient(135deg, #21d4fd, #7856ff);
+        margin-bottom: 3px;
+      }
+      .dash-side svg {
+        width: 11px;
+        height: 11px;
+      }
+      .dash-side .active {
+        padding: 4px;
+        margin: -4px;
+        border-radius: 6px;
+        background: rgb(120 86 255 / 0.25);
+        color: #f4f3ff;
+      }
+      .dash-main {
+        padding: 9px 10px;
+        min-width: 0;
+      }
+      .dash-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .dash-top h2 {
+        margin-right: auto;
+        font:
+          700 9.5px SG,
+          sans-serif;
+      }
+      .chip {
+        padding: 2px 6px;
+        border-radius: 999px;
+        font-size: 5.5px;
+        font-weight: 700;
+        background: rgb(255 255 255 / 0.07);
+        color: #b7b4d4;
+      }
+      .avatar {
+        display: grid;
+        place-items: center;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #7856ff, #f747b9);
+        font:
+          700 5.5px SG,
+          sans-serif;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .kpi {
+        padding: 6px 7px;
+        border-radius: 7px;
+        background: #171a33;
+        border: 1px solid rgb(255 255 255 / 0.06);
+      }
+      .kpi span {
+        font-size: 5.5px;
+        color: #9c99bd;
+      }
+      .kpi b {
+        display: block;
+        margin-top: 2px;
+        font:
+          700 14px/1 SG,
+          sans-serif;
+      }
+      .kpi i {
+        display: block;
+        height: 2px;
+        margin-top: 5px;
+        border-radius: 2px;
+        background: rgb(255 255 255 / 0.08);
+      }
+      .kpi i::before {
+        content: '';
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+      }
+      .kpi:nth-child(1) i::before {
+        width: 72%;
+        background: #21d4fd;
+      }
+      .kpi:nth-child(2) i::before {
+        width: 38%;
+        background: #a59bff;
+      }
+      .kpi:nth-child(3) i::before {
+        width: 62%;
+        background: #f747b9;
+      }
+      .dash-row {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .panel {
+        padding: 7px;
+        border-radius: 7px;
+        background: #171a33;
+        border: 1px solid rgb(255 255 255 / 0.06);
+      }
+      .panel h3 {
+        font:
+          700 6.5px SG,
+          sans-serif;
+      }
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 5px;
+        height: 84px;
+        margin-top: 7px;
+        padding-bottom: 9px;
+        position: relative;
+        background: repeating-linear-gradient(
+          180deg,
+          transparent 0 15px,
+          rgb(255 255 255 / 0.05) 15px 16px
+        );
+      }
+      .bars i {
+        flex: 1;
+        border-radius: 2px 2px 0 0;
+        background: linear-gradient(180deg, #21d4fd, #7856ff);
+        opacity: 0.85;
+      }
+      .bars i:nth-child(5) {
+        background: linear-gradient(180deg, #f747b9, #7856ff);
+        opacity: 1;
+      }
+      .days {
+        display: flex;
+        gap: 5px;
+        margin-top: -7px;
+        font-size: 4.5px;
+        color: #8a87ad;
+      }
+      .days span {
+        flex: 1;
+        text-align: center;
+      }
+      .orders {
+        margin-top: 5px;
+        list-style: none;
+      }
+      .orders li {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 0;
+        border-bottom: 1px solid rgb(255 255 255 / 0.06);
+        font-size: 5.5px;
+      }
+      .orders li:last-child {
+        border: 0;
+      }
+      .orders b {
+        font-family: SG, sans-serif;
+      }
+      .orders em {
+        margin-left: auto;
+        padding: 1.5px 4px;
+        border-radius: 999px;
+        font-style: normal;
+        font-weight: 700;
+        font-size: 4.8px;
+      }
+      .st-prep {
+        background: rgb(165 155 255 / 0.2);
+        color: #c9c3ff;
+      }
+      .st-route {
+        background: rgb(33 212 253 / 0.18);
+        color: #7fe6ff;
+      }
+      .st-done {
+        background: rgb(255 255 255 / 0.08);
+        color: #b7b4d4;
+      }
+
+      /* ---------- Celular ---------- */
+      .phone {
+        position: absolute;
+        left: 396px;
+        top: 312px;
+        width: 128px;
+        height: 264px;
+        padding: 6px;
+        border-radius: 26px;
+        background: linear-gradient(150deg, #55557a 0%, #1d1d30 25%, #0a0a14 100%);
+        transform: rotateY(-8deg) rotateZ(-1.5deg);
+        box-shadow:
+          inset 0 0 0 1px rgb(255 255 255 / 0.2),
+          inset 0 1px 0 rgb(255 255 255 / 0.35),
+          -12px 0 34px -12px rgb(33 212 253 / 0.6),
+          14px 0 36px -12px rgb(247 71 185 / 0.55),
+          0 34px 50px -10px rgb(0 0 0 / 0.95);
+      }
+      .phone::before {
+        /* botão lateral */
+        content: '';
+        position: absolute;
+        right: -2px;
+        top: 78px;
+        width: 3px;
+        height: 34px;
+        border-radius: 2px;
+        background: #3a3a55;
+      }
+      .app {
+        position: relative;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 21px;
+        background: #f4f3ff;
+        color: #15142a;
+      }
+      .island {
+        position: absolute;
+        top: 6px;
+        left: 50%;
+        width: 38px;
+        height: 11px;
+        margin-left: -19px;
+        border-radius: 999px;
+        background: #07070d;
+        z-index: 2;
+      }
+      .app-head {
+        padding: 21px 11px 10px;
+        background:
+          radial-gradient(90% 120% at 100% 0%, rgb(247 71 185 / 0.55), transparent 60%),
+          linear-gradient(140deg, #2a1f7a, #7856ff);
+        color: #f4f3ff;
+      }
+      .app-head small {
+        font-size: 5.5px;
+        color: rgb(244 243 255 / 0.75);
+      }
+      .app-head b {
+        display: block;
+        margin-top: 1px;
+        font:
+          700 10.5px SG,
+          sans-serif;
+      }
+      .app-head .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        margin-top: 6px;
+        padding: 2.5px 6px;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 0.18);
+        font-size: 5.5px;
+        font-weight: 700;
+      }
+      .app-head .status svg {
+        width: 7px;
+        height: 7px;
+      }
+      .app-body {
+        padding: 9px 10px;
+      }
+      .eta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 8px;
+        border-radius: 9px;
+        background: #ffffff;
+        box-shadow: 0 4px 12px -6px rgb(21 20 42 / 0.35);
+      }
+      .eta span {
+        font-size: 5.5px;
+        color: #5c5a7a;
+      }
+      .eta b {
+        font:
+          700 11px SG,
+          sans-serif;
+        color: #4a2fd6;
+      }
+      .steps {
+        margin-top: 8px;
+        list-style: none;
+      }
+      .steps li {
+        position: relative;
+        display: flex;
+        gap: 7px;
+        padding-bottom: 6px;
+        font-size: 6.2px;
+      }
+      .steps li::before {
+        /* linha que liga as etapas */
+        content: '';
+        position: absolute;
+        left: 5px;
+        top: 11px;
+        bottom: 0;
+        width: 1.5px;
+        background: #d8d5f0;
+      }
+      .steps li.done::before {
+        background: #7856ff;
+      }
+      .steps li:last-child::before {
+        display: none;
+      }
+      .dot {
+        position: relative;
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #e4e1f7;
+        color: #ffffff;
+      }
+      .done .dot {
+        background: #7856ff;
+      }
+      .now .dot {
+        background: #21d4fd;
+        box-shadow: 0 0 0 3px rgb(33 212 253 / 0.25);
+      }
+      .dot svg {
+        width: 7px;
+        height: 7px;
+        stroke-width: 3;
+      }
+      .steps b {
+        display: block;
+        font-family: SG, sans-serif;
+      }
+      .steps small {
+        font-size: 5px;
+        color: #74729a;
+      }
+      .todo b {
+        color: #9a98b8;
+      }
+      .app-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        margin-top: 2px;
+        padding: 6px 0;
+        border-radius: 999px;
+        background: linear-gradient(110deg, #21d4fd, #7f60ff 55%, #f747b9);
+        font-size: 6.5px;
+        font-weight: 800;
+        color: #0c0d1f;
+      }
+      .app-btn svg {
+        width: 8px;
+        height: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <div class="floor"></div>
+      <div class="floor-line"></div>
+
+      <!-- Notebook: site de uma empresa fictícia -->
+      <div class="laptop">
+        <div class="lid">
+          <div class="site glass">
+            <div class="site-nav">
+              <span class="brand"><span class="brand-mark">S</span>Sua Empresa</span>
+              <span>Início</span><span>Serviços</span><span>Sobre</span><span>Contato</span>
+              <span class="pill pill-fill">Fale conosco</span>
+            </div>
+            <div class="site-hero">
+              <div>
+                <p class="eyebrow">Soluções para o seu negócio</p>
+                <h1>Sua empresa com presença digital <span>profissional.</span></h1>
+                <p class="site-lead">
+                  Apresente seus serviços, mostre seus diferenciais e receba contatos de novos
+                  clientes.
+                </p>
+                <div class="site-actions">
+                  <span class="pill pill-fill">Fale conosco</span>
+                  <span class="pill pill-line">Nossos serviços</span>
+                </div>
+              </div>
+              <div class="booking">
+                <div class="booking-card">
+                  <p class="booking-title">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M8 2v4" />
+                      <path d="M16 2v4" />
+                      <rect width="18" height="18" x="3" y="4" rx="2" />
+                      <path d="M3 10h18" />
+                    </svg>
+                    Agende uma conversa
+                  </p>
+                  <div class="slots">
+                    <span>09:00</span><span class="on">10:30</span><span>14:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="features">
+              <div class="feature">
+                <svg viewBox="0 0 24 24">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+                <b>Atendimento próximo</b>
+                <p>Canais de contato claros em todas as páginas.</p>
+              </div>
+              <div class="feature">
+                <svg viewBox="0 0 24 24">
+                  <rect width="7" height="9" x="3" y="3" rx="1" />
+                  <rect width="7" height="5" x="14" y="3" rx="1" />
+                  <rect width="7" height="9" x="14" y="12" rx="1" />
+                  <rect width="7" height="5" x="3" y="16" rx="1" />
+                </svg>
+                <b>Serviços sob medida</b>
+                <p>Cada serviço apresentado com detalhes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="base"></div>
+      </div>
+
+      <!-- Tablet: sistema de gestão -->
+      <div class="tablet">
+        <div class="dash glass">
+          <div class="dash-side">
+            <span class="logo"></span>
+            <span class="active"
+              ><svg viewBox="0 0 24 24">
+                <rect width="7" height="9" x="3" y="3" rx="1" />
+                <rect width="7" height="5" x="14" y="3" rx="1" />
+                <rect width="7" height="9" x="14" y="12" rx="1" />
+                <rect width="7" height="5" x="3" y="16" rx="1" /></svg
+            ></span>
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"
+              />
+              <path d="M12 22V12" />
+              <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+            </svg>
+            <svg viewBox="0 0 24 24">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <svg viewBox="0 0 24 24">
+              <path d="M8 2v4" />
+              <path d="M16 2v4" />
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M3 10h18" />
+            </svg>
+            <svg viewBox="0 0 24 24">
+              <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+              <path d="M18 17V9" />
+              <path d="M13 17V5" />
+              <path d="M8 17v-3" />
+            </svg>
+          </div>
+          <div class="dash-main">
+            <div class="dash-top">
+              <h2>Painel de gestão</h2>
+              <span class="chip">Hoje</span>
+              <span class="avatar">SE</span>
+            </div>
+            <div class="kpis">
+              <div class="kpi"><span>Pedidos hoje</span><b>24</b><i></i></div>
+              <div class="kpi"><span>Em andamento</span><b>9</b><i></i></div>
+              <div class="kpi"><span>Concluídos</span><b>15</b><i></i></div>
+            </div>
+            <div class="dash-row">
+              <div class="panel">
+                <h3>Pedidos por semana</h3>
+                <div class="bars">
+                  <i style="height: 46%"></i><i style="height: 62%"></i><i style="height: 54%"></i
+                  ><i style="height: 78%"></i><i style="height: 92%"></i><i style="height: 40%"></i>
+                </div>
+                <div class="days">
+                  <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span
+                  ><span>Sáb</span>
+                </div>
+              </div>
+              <div class="panel">
+                <h3>Próximas entregas</h3>
+                <ul class="orders">
+                  <li><b>#1042</b><em class="st-prep">Em preparo</em></li>
+                  <li><b>#1041</b><em class="st-route">A caminho</em></li>
+                  <li><b>#1040</b><em class="st-route">A caminho</em></li>
+                  <li><b>#1039</b><em class="st-done">Entregue</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Celular: aplicativo de acompanhamento do mesmo pedido -->
+      <div class="phone">
+        <div class="app glass">
+          <span class="island"></span>
+          <div class="app-head">
+            <small>Acompanhe seu pedido</small>
+            <b>Pedido #1041</b>
+            <span class="status"
+              ><svg viewBox="0 0 24 24">
+                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                <path d="M15 18H9" />
+                <path
+                  d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"
+                />
+                <circle cx="17" cy="18" r="2" />
+                <circle cx="7" cy="18" r="2" /></svg
+              >A caminho</span
+            >
+          </div>
+          <div class="app-body">
+            <div class="eta"><span>Previsão de entrega</span><b>10:40</b></div>
+            <ol class="steps">
+              <li class="done">
+                <span class="dot"
+                  ><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg
+                ></span>
+                <span><b>Pedido recebido</b><small>09:12</small></span>
+              </li>
+              <li class="done">
+                <span class="dot"
+                  ><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg
+                ></span>
+                <span><b>Em preparo</b><small>09:30</small></span>
+              </li>
+              <li class="now">
+                <span class="dot"></span>
+                <span><b>Saiu para entrega</b><small>10:05</small></span>
+              </li>
+              <li class="todo">
+                <span class="dot"></span>
+                <span><b>Entregue</b><small>Aguardando</small></span>
+              </li>
+            </ol>
+            <span class="app-btn"
+              ><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>Falar com a
+              loja</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

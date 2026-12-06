@@ -1,0 +1,52 @@
+---
+// Seção da Home (#imobiliarias) que apresenta a oferta para imobiliárias e leva a /imobiliarias/.
+// Fica logo depois de Serviços. Textos em src/data/realEstate.ts; a miniatura é a demonstração
+// conceitual do celular, com o aviso logo abaixo.
+import Section from '../layout/Section.astro';
+import Button from '../ui/Button.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import HeroBackdrop from '../ui/HeroBackdrop.astro';
+import DemoPhone from '../real-estate/demo/DemoPhone.astro';
+import {
+  demoDisclaimer,
+  realEstateHome as content,
+  realEstatePath,
+  realEstateShowcase,
+} from '../../data/realEstate';
+import { url } from '../../utils/url';
+---
+
+<Section id={content.anchor} class="pt-0 sm:pt-0">
+  <div class="border-brand-gradient relative overflow-hidden rounded-3xl">
+    <HeroBackdrop grid={false} />
+    <div class="relative grid grid-cols-1 gap-12 p-6 sm:p-12 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-center lg:gap-16">
+      <div>
+        <Eyebrow>{content.eyebrow}</Eyebrow>
+        <h2 class="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          {content.title}
+        </h2>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{content.description}</p>
+        <ul class="mt-6 space-y-3">
+          {content.highlights.map((highlight) => (
+            <li class="flex gap-3 text-ice">
+              <span class="text-cyan" aria-hidden="true">
+                ✓
+              </span>
+              {highlight}
+            </li>
+          ))}
+        </ul>
+        <Button href={url(realEstatePath)} event={content.ctaEvent} wrap class="mt-8">
+          {content.ctaLabel}
+        </Button>
+      </div>
+
+      <figure class="mx-auto w-full max-w-[15rem] lg:max-w-none">
+        <DemoPhone label={realEstateShowcase.phoneLabel} />
+        <figcaption class="mt-4 text-center text-xs leading-relaxed text-muted">
+          {demoDisclaimer}
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</Section>

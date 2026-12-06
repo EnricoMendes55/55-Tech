@@ -38,8 +38,9 @@ páginas citados na mensagem do WhatsApp ficam em `src/utils/pages.ts`.
 
 **Editar um serviço ou a Auditoria Digital 55** — `src/content/services/<nome>.md`.
 O cabeçalho entre `---` tem os campos curtos (título, resumo do card, objetivo, descrição para
-buscadores de até 160 caracteres e `combinesWith`, a lista de serviços do bloco "Combina com",
-pelo nome do arquivo sem `.md`); abaixo dele vem o texto da página, em Markdown
+buscadores de até 160 caracteres, `icon`, o ícone do serviço (um nome de
+`src/components/ui/icons.ts`; outro nome faz o build falhar) e `combinesWith`, a lista de serviços
+do bloco "Combina com", pelo nome do arquivo sem `.md`); abaixo dele vem o texto da página, em Markdown
 (`## Título`, listas com `-`, `**negrito**`). Use aspas nos textos do cabeçalho. A mudança aparece
 na home, em `/servicos/`, na página do serviço e no formulário.
 
@@ -49,7 +50,7 @@ URL, em português e sem acentos: `novo-servico.md` → `/servicos/novo-servico/
 serviços que não seja múltiplo de três, a última linha fica incompleta. Depois de publicada, não renomeie o arquivo: a URL muda e links quebram.
 
 **Por onde começar (home e Serviços)** — `src/data/guide.ts`: etiqueta, título, descrição, as
-situações e o fecho da seção `#por-onde-comecar`, e o link do hero para ela. Cada situação leva
+situações e o fecho da seção `#por-onde-comecar`, e o link para ela no fim da seção Serviços. Cada situação leva
 a um serviço (`target: { service: 'nome-do-arquivo' }`, o nome do arquivo em
 `src/content/services` sem `.md`) ou à seção Soluções integradas da própria página
 (`target: { section: 'solucoes-integradas' }`). O nome exibido no destino vem do título do
@@ -141,13 +142,21 @@ node tools/hero/render.mjs
 O script abre o modelo no Chrome sem janela, espera as fontes, recorta o palco (`#stage`) com
 fundo transparente em 2× e grava o PNG (1700 × 1224 px). Para outro Chrome, use a variável
 `CHROME_PATH`. O `astro:assets` converte o PNG em AVIF (com WebP de reserva) em cinco larguras;
-o navegador baixa só uma, de 13 KB a 62 KB. Ao mudar textos das telas, mantenha empresas e
+o navegador baixa só uma, de 13 KB a 60 KB. Ao mudar textos das telas, mantenha empresas e
 números fictícios e atualize o `alt` em `home.ts`.
 
 **Ícones** — `src/components/ui/icons.ts` guarda o desenho (o conteúdo interno do `<svg>`) de
 cada ícone, copiado de https://lucide.dev (licença ISC, aviso no topo do arquivo). Para
 acrescentar um, copie os elementos internos do SVG da Lucide para uma nova chave e use
 `<Icon name="nome" />`. Ícones são decorativos: o texto ao lado dá o significado.
+
+**Área de conversão e rodapé** — textos da área "Vamos conversar sobre o seu projeto?" e dos itens
+de confiança ("Análise da sua necessidade", "Proposta personalizada", "Sem compromisso") em
+`src/data/conversion.ts`; colunas do rodapé em `src/components/layout/FooterColumns.astro` (os
+serviços vêm de `src/content/services/`, os contatos de `site.ts`). Quais páginas mostram o
+formulário compacto no rodapé é decidido pelas props `footerForm` e `joinFooter` do `BaseLayout`
+(ver `architecture.md`, Decisões › Formulário no rodapé). Nunca ligue `footerForm` numa página que
+já tem formulário: a página ficaria com dois.
 
 **Ordem das seções da página inicial** — `src/pages/index.astro`.
 
@@ -156,19 +165,23 @@ acrescentar um, copie os elementos internos do SVG da Lucide para uma nova chave
 Links para ela: `url('/nome/')`. Estrutura sugerida:
 
 ```astro
-<BaseLayout title="Título" description="Descrição única da página.">
-  <Container as="article" width="reading" class="py-20">
-    <PageHeader eyebrow="Etiqueta" title="Título da página" />
-    ...
-  </Container>
+<BaseLayout title="Título" description="Descrição única da página." footerForm>
+  <PageHero
+    breadcrumbs={[{ label: 'Nome da página' }]}
+    eyebrow="Etiqueta"
+    title="Título da página"
+    description="Frase de apoio."
+  />
   <Section id="ancora" tone="alt">
+    <SectionHeading eyebrow="Etiqueta" title="Título da seção" />
     ...
   </Section>
 </BaseLayout>
 ```
 
-Use `Section`, `Container`, `Card` e `Eyebrow` em vez de repetir as classes de largura,
-espaçamento e borda.
+Use `PageHero`, `Section`, `SectionHeading`, `Container`, `Card`, `IconBadge` e `Eyebrow` em vez de
+repetir as classes de largura, espaçamento e borda. `footerForm` só se a página não tiver
+formulário próprio.
 
 **Link contextual numa página de serviço** — campo opcional `relatedLink` no cabeçalho do
 Markdown (`lead`, `label` e `path`, caminho interno começando por `/`), exibido no fim do texto.

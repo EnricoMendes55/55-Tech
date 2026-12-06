@@ -38,6 +38,8 @@ src/
     site.ts             Nome, slogan, descrição, contatos, atendimento, atuação, analytics e menu
     contactForm.ts      Textos do formulário de orçamento e da mensagem que ele prepara
     about.ts            Diferenciais (home e /quem-somos/)
+    conversion.ts       Área de conversão do rodapé e itens de confiança (rodapé, Contato da home
+                        e /contato/)
     process.ts          Etapas do processo, passos depois do pedido de orçamento e formatos de trabalho
     solutions.ts        Textos da seção Soluções integradas (home e /servicos/)
     guide.ts            Guia "Por onde começar" (#por-onde-comecar): situações e destinos
@@ -49,8 +51,10 @@ src/
   layouts/
     BaseLayout.astro    <head> (SEO, Open Graph, JSON-LD), Header, Footer e banner
   components/
-    layout/             Estrutura: Container, Section, PageHeader, Breadcrumbs, Prose
-    ui/                 Peças genéricas: Button, Card, Eyebrow, SectionHeading, HeroBackdrop
+    layout/             Estrutura: Container, Section, PageHero, Breadcrumbs, Prose e as partes do
+                        rodapé (FooterCta, FooterColumns)
+    ui/                 Peças genéricas: Button, Card, Eyebrow, SectionHeading, Icon, IconBadge,
+                        HeroBackdrop, CampaignBackdrop
     sections/           Uma seção da página inicial por arquivo (Hero, Services, RealEstate, ...)
     real-estate/        Seções de /imobiliarias/ (Hero, Modernization, Showcase, Issues,
                         Solutions, Contact)
@@ -58,8 +62,11 @@ src/
     Header, MobileMenu, Footer, ConsentBanner
     ServiceCard, ServiceGrid        Card de serviço; grade dos serviços + Auditoria em destaque
     ProcessSteps, WorkFormats       Etapas do processo; formatos de trabalho
-    ContactChannels, ContactForm    Canais de contato; formulário que abre o WhatsApp
-    CallToAction                    Bloco final "Vamos conversar" das páginas internas
+    ContactChannels, ContactForm    Canais de contato; formulário que abre o WhatsApp (completo ou
+                                    compacto, prop `compact`)
+    TrustList                       Itens de confiança com ícone (Análise, Proposta, Sem compromisso)
+    Differentiators, TeamAvatar     Diferenciais 2×2 com ícones; avatar de iniciais da equipe
+    ServiceIconMosaic, ServiceEmblem  Elementos visuais do topo de /servicos/ e de cada serviço
     StartGuide                      Guia "Por onde começar" (#por-onde-comecar), na home e em /servicos/
     IntegratedSolutions             Seção Soluções integradas (#solucoes-integradas)
     TeamSection                     Seção Equipe de /quem-somos/ (#equipe)
@@ -107,24 +114,26 @@ src/
 
 ## Componentes de layout e de interface
 
-| Componente          | Uso                                                                                                                                                           |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `layout/Container`  | Largura máxima e margens laterais. `width="reading"` para textos longos; `as` troca a tag.                                                                    |
-| `layout/Section`    | Seção de página: Container + espaçamento vertical. `id` é a âncora pública; `tone="alt"` dá a faixa de fundo alternada. `class` vai para o Container interno. |
-| `layout/PageHeader` | Topo das páginas internas: etiqueta, `<h1>` e descrição opcional.                                                                                             |
-| `ui/Card`           | Superfície padrão (fundo midnight, borda stroke, cantos). Padding fica com quem usa. `as="a"` com `href` faz do card inteiro um link.                         |
-| `ui/Eyebrow`        | Etiqueta mono ciano acima de títulos.                                                                                                                         |
-| `ui/SectionHeading` | Etiqueta + `<h2>` + descrição das seções.                                                                                                                     |
-| `ui/Button`         | Link com aparência de botão (`primary`/`secondary`), com `event` para analytics; `size` (`md`/`lg`) e `icon` (+ `iconPosition`) opcionais.                    |
-| `ui/Icon`           | Ícone SVG decorativo (`aria-hidden`) pelo nome (`name`); os desenhos ficam em `ui/icons.ts` (Lucide, licença ISC no arquivo).                                 |
-| `ui/HeroBackdrop`   | Fundo decorativo dos heróis (brilhos). O pai precisa de `relative` e `overflow-hidden`. `variant`: `home`, `page` (padrão) ou `subtle`.                       |
+| Componente            | Uso                                                                                                                                                                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `layout/Container`    | Largura máxima e margens laterais. `width="reading"` para textos longos; `as` troca a tag.                                                                                                                                                                                |
+| `layout/Section`      | Seção de página: Container + espaçamento vertical. `id` é a âncora pública. `tone`: `default`, `alt` (faixa alternada), `spotlight` (foco de luz violeta) ou `band` (faixa com bordas). `spacing`: `compact`, `default` ou `loose`. `class` vai para o Container interno. |
+| `layout/PageHero`     | Topo das páginas internas: trilha (`breadcrumbs`, opcional), etiqueta, `<h1>` (com `titleHighlight` em gradiente), descrição, `icon`; o slot padrão recebe as ações e o slot `aside` um elemento à direita. `variant="simple"` (Privacidade) tira o fundo com brilho.     |
+| `ui/Card`             | Superfície padrão (`surface-card`, borda stroke, cantos). Padding fica com quem usa. `as="a"` com `href` faz do card inteiro um link; `interactive` faz o card subir e acender ao passar o mouse (sem animação com `prefers-reduced-motion`).                             |
+| `ui/IconBadge`        | Ícone dentro de um selo arredondado. `size` (`sm`, `md`, `lg`, `xl`), `tone` (`outline`, borda em gradiente; `solid`, preenchido). Decorativo (`aria-hidden`).                                                                                                            |
+| `ui/CampaignBackdrop` | Fundo das áreas de campanha para imobiliárias: violeta profundo, foto da casa ao entardecer dissolvida e linhas de luz. Pai com `relative isolate overflow-hidden bg-deep-violet`; `priority` quando aparece no topo.                                                     |
+| `ui/Eyebrow`          | Etiqueta mono ciano acima de títulos.                                                                                                                                                                                                                                     |
+| `ui/SectionHeading`   | Etiqueta + `<h2>` + descrição das seções. `layout="split"` põe a descrição ao lado do título no computador; `size` (`md`, `lg`); `headingTag` troca o nível do título.                                                                                                    |
+| `ui/Button`           | Link com aparência de botão (`primary`/`secondary`), com `event` para analytics; `size` (`md`/`lg`) e `icon` (+ `iconPosition`) opcionais.                                                                                                                                |
+| `ui/Icon`             | Ícone SVG decorativo (`aria-hidden`) pelo nome (`name`); os desenhos ficam em `ui/icons.ts` (Lucide, licença ISC no arquivo).                                                                                                                                             |
+| `ui/HeroBackdrop`     | Fundo decorativo dos heróis (brilhos). O pai precisa de `relative` e `overflow-hidden`. `variant`: `home`, `page` (padrão) ou `subtle`.                                                                                                                                   |
 
 ## Estilos
 
 - **Tokens** no bloco `@theme` de `global.css`: `--color-deep-black`, `--color-midnight`,
   `--color-surface`, `--color-cyan`, `--color-violet`, `--color-pink`, `--color-lavender`,
-  `--color-ice`, `--color-muted`, `--color-stroke` (bordas de cards e controles, contraste 3:1)
-  e as fontes `--font-display`, `--font-sans`, `--font-mono`.
+  `--color-ice`, `--color-muted`, `--color-stroke` (bordas de cards e controles, contraste 3:1),
+  `--color-deep-violet` (fundo das áreas de campanha para imobiliárias, Fase 5.2) e as fontes `--font-display`, `--font-sans`, `--font-mono`.
   Cada token vira classes (`bg-midnight`, `text-cyan`, `border-stroke`, `font-display`...).
 - **Fontes:** importadas do Fontsource em `global.css`. O `BaseLayout` pré-carrega o arquivo
   latino de cada uma (`<link rel="preload">`), para que cheguem antes da primeira pintura: sem
@@ -137,6 +146,13 @@ src/
   `bg-brand-gradient`, `text-brand-gradient` e `border-brand-gradient` (decorativo).
   Botões com texto escuro usam `bg-action-gradient` (`--gradient-action`), com o violeta um pouco
   mais claro para o texto ter contraste de 4,5:1 ou mais.
+- **Superfícies (Fase 5.2):** `surface-card` (degradê discreto dos cards) e `bg-spotlight`
+  (fundo com foco de luz das seções `tone="spotlight"` e da área de conversão do rodapé).
+  `border-brand-gradient` usa `--fill` como fundo interno (padrão: midnight).
+- **Margens laterais** (`Container`): 20 px no celular, 32 px a partir de 640 px e 48 px a partir
+  de 1024 px, para a largura de 80rem não encostar nas bordas.
+- **Ícones:** `ui/icons.ts` reúne os desenhos (Lucide, ISC). O tipo `IconName` vem das chaves
+  desse arquivo; o schema dos serviços aceita só esses nomes no campo `icon`.
 - **Bordas:** `border-stroke` em cards e controles (campos, botões); `border-surface` só em
   divisórias e detalhes decorativos.
 - O Tailwind só procura classes em `src/` (`source('..')` no `@import`), então texto da
@@ -169,6 +185,17 @@ src/
 - `ConsentBanner.astro` + `scripts/analytics.ts`: banner de consentimento e carregamento do GA4.
 
 ## Decisões
+
+- **Formulário no rodapé (Fase 5.2).** Cada página tem no máximo um formulário (`#contact-form`).
+  A regra é explícita, por props do `BaseLayout`, nunca por detecção:
+  - `footerForm`: o rodapé abre com a área de conversão (`FooterCta`) e o formulário compacto
+    (nome, serviço de interesse e "O que você precisa?"). Usado em `/servicos/`, nas páginas de
+    serviço e da Auditoria e em `/quem-somos/`, que não têm formulário próprio;
+  - `joinFooter`: a página termina com a própria seção de contato (Home), que se emenda no rodapé;
+  - sem nenhuma das duas: rodapé institucional só (`/contato/` e `/imobiliarias/`, que já têm o
+    formulário completo, Privacidade e 404).
+    O formulário compacto usa o mesmo script e a mesma mensagem do completo; os campos que ele não
+    tem simplesmente não entram na mensagem.
 
 - **Domínio e caminhos.** O site fica na raiz de https://55techsolutions.com/ (`site` em
   `astro.config.mjs`, sem `base`). Canonical, Open Graph, sitemap, robots.txt e JSON-LD derivam
@@ -231,15 +258,18 @@ src/
     reduzir o logo. Com o menu aberto e a letra grande, o cabeçalho fixo pode passar da altura da
     tela: ele tem altura máxima de uma tela (`max-h-dvh`) e rolagem interna (`overflow-y-auto`),
     para que todos os itens possam ser vistos, tocados e recebam foco visível;
-  - **etapas** (`ProcessSteps`): 2 colunas com `sm` e ≥ 34rem; 5 colunas com `lg` e ≥ 58rem;
+  - **etapas** (`ProcessSteps`): linha do tempo vertical; com `layout="stepper"` (padrão), etapas
+    lado a lado com `lg` e ≥ 58rem; `layout="timeline"` é sempre vertical (/contato/);
+  - **títulos de seção** com `layout="split"` e colunas de páginas internas: ≥ 56rem;
   - **diagrama de Soluções integradas:** os nomes só quebram no meio da palavra abaixo de 15rem;
   - **hero da home:** duas colunas com `lg` **e** contêiner ≥ 56rem; o H1 diminui para 2rem
     abaixo de 17rem de contêiner (letra muito ampliada no celular); os diferenciais ficam em 3
     colunas com `md` **e** ≥ 46rem.
 
   Os limites ficam um pouco abaixo dos pontos de quebra, já descontada uma barra de rolagem de
-  até 17 px, para que nada mude com a letra normal. O `body` tem `overflow-wrap: break-word`: uma
-  palavra que não cabe na largura quebra em vez de ser cortada ou cobrir o texto vizinho. Ao criar
+  até 17 px, para que nada mude com a letra normal. O `body` tem `overflow-wrap: anywhere` (desde a Fase 5.2;
+  antes `break-word`): uma palavra que não cabe na largura quebra em vez de ser cortada, cobrir o
+  texto vizinho ou alargar cards e colunas a ponto de criar rolagem lateral. Ao criar
   grades com várias colunas ou cabeçalhos novos, siga o mesmo padrão e confira com a letra do
   navegador em 200% (no Chrome: Configurações › Aparência › Tamanho da fonte › Personalizar).
 

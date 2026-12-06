@@ -1,16 +1,18 @@
 ---
 // Uma página por arquivo de src/content/services. O nome do arquivo é a URL.
+// Topo com o ícone do serviço e os dois contatos; texto em Markdown com o card lateral (objetivo,
+// entregas, "Combina com"); "Veja também"; e o formulário compacto no rodapé (footerForm).
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../../components/layout/Container.astro';
+import PageHero from '../../components/layout/PageHero.astro';
 import Section from '../../components/layout/Section.astro';
-import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
-import PageHeader from '../../components/layout/PageHeader.astro';
 import Prose from '../../components/layout/Prose.astro';
-import Card from '../../components/ui/Card.astro';
 import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/ui/Icon.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
+import ServiceEmblem from '../../components/ServiceEmblem.astro';
 import { site } from '../../data/site';
 import { getContactAbout, getQuoteHref, quoteRequest } from '../../utils/contact';
 import {
@@ -32,7 +34,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { kind, number, title, summary, goal, seoDescription, deliverables, relatedLink } =
+const { kind, number, title, icon, summary, goal, seoDescription, deliverables, relatedLink } =
   entry.data;
 const { Content } = await render(entry);
 
@@ -60,22 +62,32 @@ const serviceJsonLd = {
 };
 ---
 
-<BaseLayout title={title} description={seoDescription} structuredData={[serviceJsonLd]}>
-  <Container class="pb-20 pt-10 sm:pb-28">
-    <Breadcrumbs items={[{ label: 'Serviços', path: '/servicos/' }, { label: title }]} />
-    <div class="mt-8">
-      <PageHeader
-        eyebrow={isAudit ? 'Diagnóstico inicial' : `Serviço ${number}`}
-        title={title}
-        description={summary}
-      />
-      {/* No celular a lateral fica depois do texto: este botão deixa o pedido perto do resumo. */}
-      <Button href={quote.href} event={quoteRequest.event} wrap class="mt-8 lg:hidden">
-        {quote.label}
-      </Button>
-    </div>
+<BaseLayout footerForm title={title} description={seoDescription} structuredData={[serviceJsonLd]}>
+  <PageHero
+    breadcrumbs={[{ label: 'Serviços', path: '/servicos/' }, { label: title }]}
+    eyebrow={isAudit ? 'Diagnóstico inicial' : `Serviço ${number}`}
+    title={title}
+    description={summary}
+    icon={icon}
+  >
+    <Button
+      href={quote.href}
+      event={quoteRequest.event}
+      size="lg"
+      icon="arrow-right"
+      iconPosition="end"
+      wrap
+    >
+      {quote.label}
+    </Button>
+    <Button href={contact.href} event={contact.event} variant="secondary" size="lg" external wrap>
+      {contact.label}
+    </Button>
+    <ServiceEmblem slot="aside" icon={icon} />
+  </PageHero>
 
-    <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+  <Container class="py-16 sm:py-20">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
       <Prose class="max-w-reading">
         <Content />
         {relatedLink && (
@@ -86,32 +98,36 @@ const serviceJsonLd = {
       </Prose>
 
       <aside class="lg:sticky lg:top-28 lg:self-start">
-        <Card class="p-6">
-          <p class="font-mono text-xs uppercase tracking-widest text-lavender">Objetivo</p>
-          <p class="mt-2 leading-relaxed text-ice">{goal}</p>
+        <div class="border-brand-gradient rounded-2xl p-6 shadow-[0_30px_60px_-40px_var(--color-violet)] sm:p-7">
+          <p class="font-mono text-xs tracking-widest text-lavender uppercase">Objetivo</p>
+          <p class="mt-2 text-lg leading-relaxed text-ice">{goal}</p>
           {deliverables.length > 0 && (
-            <ul class="mt-5 space-y-1 border-t border-surface pt-5 text-sm text-ice">
+            <ul class="mt-5 space-y-2 border-t border-surface pt-5 text-ice">
               {deliverables.map((deliverable) => (
-                <li>+ {deliverable}</li>
+                <li class="flex items-start gap-2.5">
+                  <Icon name="check" class="mt-1 size-4 text-cyan" strokeWidth={2.5} />
+                  {deliverable}
+                </li>
               ))}
             </ul>
           )}
           {combinedServices.length > 0 && (
             <div class="mt-5 border-t border-surface pt-5">
-              <p class="font-mono text-xs uppercase tracking-widest text-lavender">Combina com</p>
-              <ul class="mt-2 text-sm">
+              <p class="font-mono text-xs tracking-widest text-lavender uppercase">Combina com</p>
+              <ul class="mt-3 space-y-1">
                 {combinedServices.map((service) => (
                   <li>
                     <a
                       href={url(servicePath(service))}
-                      class="inline-block py-1 text-ice underline underline-offset-4 hover:text-cyan"
+                      class="group inline-flex items-center gap-2.5 py-1 text-ice hover:text-cyan"
                     >
-                      {service.data.title}
+                      <Icon name={service.data.icon} class="size-4 text-cyan" />
+                      <span class="underline underline-offset-4">{service.data.title}</span>
                     </a>
                   </li>
                 ))}
               </ul>
-              <p class="mt-2 text-xs leading-relaxed text-muted">
+              <p class="mt-3 text-sm leading-relaxed text-muted">
                 Contratados separadamente ou em um projeto integrado, conforme o escopo.{' '}
                 <a
                   href={url('/servicos/#solucoes-integradas')}
@@ -125,24 +141,12 @@ const serviceJsonLd = {
           <Button href={quote.href} event={quoteRequest.event} wrap class="mt-6 w-full">
             {quote.label}
           </Button>
-          <p class="mt-4 text-center text-sm text-muted">
-            ou fale direto pelo{' '}
-            <a
-              href={contact.href}
-              data-event={contact.event}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-ice underline underline-offset-4"
-            >
-              {contact.channel}
-            </a>
-          </p>
-        </Card>
+        </div>
       </aside>
     </div>
   </Container>
 
-  <Section tone="alt">
+  <Section tone="band">
     <SectionHeading
       eyebrow={isAudit ? 'Serviços' : 'Outros serviços'}
       title={isAudit ? 'O que a 55 Tech faz.' : 'Veja também.'}
@@ -150,7 +154,7 @@ const serviceJsonLd = {
     <ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {otherServices.map((service) => (
         <li>
-          <ServiceCard service={service} />
+          <ServiceCard service={service} showGoal={false} />
         </li>
       ))}
     </ul>

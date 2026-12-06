@@ -1,0 +1,27 @@
+---
+// Composição decorativa do topo de /servicos/: os ícones dos seis serviços em selos, sobre um
+// painel com brilho. Só decoração (aria-hidden): os serviços em si vêm logo abaixo, em cards.
+import IconBadge from './ui/IconBadge.astro';
+import { getServices } from '../utils/services';
+
+const services = await getServices();
+---
+
+<div class="relative mx-auto hidden w-full max-w-md lg:block" aria-hidden="true">
+  <div class="absolute inset-[-10%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-violet)_30%,transparent),transparent)]"></div>
+  <ul class="relative grid grid-cols-3 gap-4">
+    {services.map((service, index) => (
+      <li
+        class:list={[
+          'surface-card flex aspect-square flex-col items-center justify-center gap-3 rounded-3xl border border-stroke/70 p-3 text-center',
+          index % 2 === 1 && 'translate-y-6',
+        ]}
+      >
+        <IconBadge icon={service.data.icon} size="lg" />
+        <span class="font-display text-xs leading-tight font-bold text-ice/85">
+          {service.data.title}
+        </span>
+      </li>
+    ))}
+  </ul>
+</div>

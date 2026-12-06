@@ -1,35 +1,51 @@
 ---
+// /servicos/: os serviços, o guia "Por onde começar", Soluções integradas, os formatos de trabalho
+// e a contratação. O rodapé traz a área de conversão com o formulário compacto (footerForm).
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Container from '../../components/layout/Container.astro';
 import Section from '../../components/layout/Section.astro';
-import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
-import PageHeader from '../../components/layout/PageHeader.astro';
+import PageHero from '../../components/layout/PageHero.astro';
+import Button from '../../components/ui/Button.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
 import ServiceGrid from '../../components/ServiceGrid.astro';
+import ServiceIconMosaic from '../../components/ServiceIconMosaic.astro';
 import StartGuide from '../../components/StartGuide.astro';
 import IntegratedSolutions from '../../components/IntegratedSolutions.astro';
 import WorkFormats from '../../components/WorkFormats.astro';
 import HiringTerms from '../../components/HiringTerms.astro';
-import CallToAction from '../../components/CallToAction.astro';
+import { guide } from '../../data/guide';
+import { getQuoteHref, quoteRequest } from '../../utils/contact';
 ---
 
 <BaseLayout
+  footerForm
   title="Serviços"
   description="Identidade visual, landing pages, sites, sistemas, aplicativos e crescimento digital: serviços da 55 Tech, contratados separadamente ou combinados."
 >
-  <Container class="pb-20 pt-10 sm:pb-28">
-    <Breadcrumbs items={[{ label: 'Serviços' }]} />
-    <div class="mt-8">
-      <PageHeader
-        eyebrow="Serviços"
-        title="Soluções digitais completas, do logotipo ao aplicativo."
-        description="Contrate um serviço específico ou combine vários em um projeto integrado. Cada um parte de um problema concreto da sua empresa."
-      />
-    </div>
-    <div class="mt-12">
-      <ServiceGrid headingTag="h2" />
-    </div>
-  </Container>
+  <PageHero
+    breadcrumbs={[{ label: 'Serviços' }]}
+    eyebrow="Serviços"
+    title="Soluções digitais completas, do logotipo ao aplicativo."
+    description="Contrate um serviço específico ou combine vários em um projeto integrado. Cada um parte de um problema concreto da sua empresa."
+  >
+    <Button
+      href={getQuoteHref()}
+      event={quoteRequest.event}
+      size="lg"
+      icon="arrow-right"
+      iconPosition="end"
+      wrap
+    >
+      {quoteRequest.label}
+    </Button>
+    <Button href={`#${guide.anchor}`} variant="secondary" size="lg" wrap>
+      {guide.eyebrow}
+    </Button>
+    <ServiceIconMosaic slot="aside" />
+  </PageHero>
+
+  <Section spacing="compact">
+    <ServiceGrid headingTag="h2" />
+  </Section>
 
   <StartGuide />
 
@@ -40,11 +56,10 @@ import CallToAction from '../../components/CallToAction.astro';
       eyebrow="Formatos de trabalho"
       title="Do projeto pontual ao acompanhamento contínuo."
       description="Cada serviço pode ser contratado no formato que faz mais sentido para o momento da sua empresa."
+      layout="split"
     />
     <WorkFormats headingTag="h3" class="mt-12" />
   </Section>
 
   <HiringTerms />
-
-  <CallToAction />
 </BaseLayout>

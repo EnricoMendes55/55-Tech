@@ -3,7 +3,9 @@
 // <details>/<summary> nativo: abre e fecha por clique, toque ou teclado (Enter/Espaço), sem
 // JavaScript. Sem dados estruturados de FAQ. Textos em src/data/faq.ts; outra página pode passar
 // as próprias perguntas por props (ex.: /imobiliarias/).
+// No computador, o título fica à esquerda e as perguntas à direita.
 import Section from './layout/Section.astro';
+import Icon from './ui/Icon.astro';
 import SectionHeading from './ui/SectionHeading.astro';
 import { faq, type FaqItem } from '../data/faq';
 
@@ -16,22 +18,26 @@ interface Props {
 const { eyebrow = faq.eyebrow, title = faq.title, items = faq.items } = Astro.props;
 ---
 
-<Section id="perguntas-frequentes">
+<Section
+  id="perguntas-frequentes"
+  spacing="loose"
+  class="grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16"
+>
   <SectionHeading eyebrow={eyebrow} title={title} />
-  <div class="mt-12 max-w-3xl border-t border-surface">
+  <div class="space-y-3">
     {items.map((item) => (
-      <details class="group border-b border-surface">
-        <summary class="flex cursor-pointer list-none items-start justify-between gap-4 py-5 font-display text-lg font-bold [&::-webkit-details-marker]:hidden">
+      <details class="group surface-card rounded-2xl border border-stroke/70 transition open:border-lavender">
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-4 p-5 font-display text-lg font-bold sm:px-6 [&::-webkit-details-marker]:hidden">
           <span class="min-w-0">{item.question}</span>
           {/* Indicador decorativo: "+" que gira para "×" com a pergunta aberta. */}
           <span
-            class="mt-0.5 shrink-0 text-xl leading-none text-cyan transition group-open:rotate-45"
+            class="flex size-8 shrink-0 items-center justify-center rounded-full border border-stroke text-cyan transition group-open:rotate-45"
             aria-hidden="true"
           >
-            +
+            <Icon name="plus" class="size-4" />
           </span>
         </summary>
-        <p class="pb-6 pr-8 leading-relaxed text-muted">{item.answer}</p>
+        <p class="px-5 pb-6 leading-relaxed text-muted sm:px-6 sm:pr-16">{item.answer}</p>
       </details>
     ))}
   </div>

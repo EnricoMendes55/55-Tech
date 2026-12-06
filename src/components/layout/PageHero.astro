@@ -1,0 +1,97 @@
+---
+// Topo das páginas internas (substitui o PageHeader): trilha, etiqueta, o <h1>, descrição e
+// ações opcionais, com fundo de brilho mais leve que o da Home.
+// - slot padrão: ações (botões) abaixo da descrição;
+// - slot "aside": elemento à direita no computador (abaixo, no celular), como um formulário ou
+//   uma composição decorativa;
+// - `icon`: selo ao lado da etiqueta (páginas de serviço); com "aside", só aparece enquanto o
+//   elemento da direita está abaixo do texto (o emblema do serviço já mostra o ícone);
+// - `variant="simple"`: sem brilho e com título menor, para páginas de leitura (Privacidade).
+import Breadcrumbs from './Breadcrumbs.astro';
+import Container from './Container.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import HeroBackdrop from '../ui/HeroBackdrop.astro';
+import IconBadge from '../ui/IconBadge.astro';
+import type { IconName } from '../ui/icons';
+
+interface Props {
+  /** Trilha de navegação (com dados estruturados). Opcional: Privacidade não tem. */
+  breadcrumbs?: { label: string; path?: string }[];
+  eyebrow: string;
+  title: string;
+  /** Parte final do título, em gradiente (opcional). */
+  titleHighlight?: string;
+  description?: string;
+  icon?: IconName;
+  variant?: 'default' | 'simple';
+  width?: 'content' | 'reading';
+}
+
+const {
+  breadcrumbs,
+  eyebrow,
+  title,
+  titleHighlight,
+  description,
+  icon,
+  variant = 'default',
+  width = 'content',
+} = Astro.props;
+const hasAside = Astro.slots.has('aside');
+const hasActions = Astro.slots.has('default');
+const simple = variant === 'simple';
+---
+
+<section class="relative overflow-hidden border-b border-surface/60">
+  {!simple && <HeroBackdrop variant="page" />}
+  <Container
+    width={width}
+    class:list={['@container relative pt-8', simple ? 'pb-12' : 'pb-16 sm:pb-20']}
+  >
+    {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
+    <div
+      class:list={[
+        'grid grid-cols-1 gap-12',
+        breadcrumbs ? 'mt-10 sm:mt-12' : 'pt-8 sm:pt-12',
+        hasAside &&
+          'lg:@min-[56rem]:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:@min-[56rem]:items-center lg:@min-[56rem]:gap-16',
+      ]}
+    >
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-4">
+          {icon && (
+            <IconBadge
+              icon={icon}
+              size="lg"
+              tone="solid"
+              class={hasAside ? 'lg:@min-[56rem]:hidden' : undefined}
+            />
+          )}
+          <Eyebrow>{eyebrow}</Eyebrow>
+        </div>
+        <h1
+          class:list={[
+            'mt-5 font-display font-bold tracking-tight text-balance',
+            simple
+              ? 'text-4xl leading-tight sm:text-[2.75rem]'
+              : 'text-[2.4rem] leading-[1.06] sm:text-5xl lg:text-[3.4rem]',
+          ]}
+        >
+          {title}
+          {titleHighlight && <span class="text-brand-gradient">{titleHighlight}</span>}
+        </h1>
+        {description && (
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">
+            {description}
+          </p>
+        )}
+        {hasActions && (
+          <div class="mt-9 flex flex-wrap gap-3 sm:gap-4">
+            <slot />
+          </div>
+        )}
+      </div>
+      {hasAside && <slot name="aside" />}
+    </div>
+  </Container>
+</section>

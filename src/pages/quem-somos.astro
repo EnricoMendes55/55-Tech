@@ -1,64 +1,78 @@
 ---
+// /quem-somos/: apresentação (com uma das frases em destaque), diferenciais, equipe e processo.
+// O rodapé traz a área de conversão com o formulário compacto (footerForm).
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-55.png';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/layout/Container.astro';
 import Section from '../components/layout/Section.astro';
-import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
-import PageHeader from '../components/layout/PageHeader.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
+import Differentiators from '../components/Differentiators.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
-import CallToAction from '../components/CallToAction.astro';
 import TeamSection from '../components/TeamSection.astro';
-import { differentiators } from '../data/about';
 import { url } from '../utils/url';
 ---
 
 <BaseLayout
+  footerForm
   title="Quem somos"
   description="A 55 Tech une estratégia, design e desenvolvimento para que cada entrega resolva um problema real da sua empresa. Conheça como trabalhamos."
 >
-  <Container class="pb-20 pt-10 sm:pb-28">
-    <Breadcrumbs items={[{ label: 'Quem somos' }]} />
-    <div class="mt-8">
-      <PageHeader
-        eyebrow="Sobre a 55 Tech"
-        title="Tecnologia a serviço do negócio."
-        description="A 55 Tech une estratégia, design e desenvolvimento para que cada entrega resolva um problema real da sua empresa."
-      />
+  <PageHero
+    breadcrumbs={[{ label: 'Quem somos' }]}
+    eyebrow="Sobre a 55 Tech"
+    title="Tecnologia a serviço do negócio."
+    description="A 55 Tech une estratégia, design e desenvolvimento para que cada entrega resolva um problema real da sua empresa."
+  >
+    <div slot="aside" class="relative mx-auto hidden w-full max-w-sm lg:block" aria-hidden="true">
+      <div class="absolute inset-[-15%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-violet)_34%,transparent),transparent)]"></div>
+      <Image src={logo} alt="" width={448} class="relative h-auto w-full" />
     </div>
+  </PageHero>
 
-    <div class="mt-16 grid gap-12 lg:grid-cols-2">
+  <Container class="py-16 sm:py-24">
+    <div class="grid gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
       <div>
-        <h2 class="font-display text-2xl font-bold">
+        <h2 class="font-display text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
           Tecnologia com propósito. Projetos com atenção de verdade.
         </h2>
-        <p class="mt-4 text-lg leading-relaxed text-muted">
-          A 55 Tech é uma empresa brasileira de soluções digitais completas, com atuação nacional e
-          atendimento consultivo e personalizado. Unimos estratégia, design e desenvolvimento para
-          ajudar empresas a evoluir por meio da tecnologia.
-        </p>
-        <p class="mt-4 text-lg leading-relaxed text-muted">
-          Trabalhamos com uma estrutura independente e uma atuação próxima, acompanhando cada
-          projeto desde o entendimento do problema até a entrega da solução.
-        </p>
-        <p class="mt-4 text-lg leading-relaxed text-muted">
-          Nosso trabalho se organiza em seis serviços: identidade visual, landing pages, sites
-          profissionais, sistemas personalizados, aplicativos e crescimento e visibilidade digital,
-          que podem ser contratados individualmente ou combinados.
-        </p>
-        <p class="mt-4 text-lg leading-relaxed text-muted">
-          Acreditamos que um bom projeto começa com uma conversa clara, objetivos bem definidos e
-          escolhas técnicas que façam sentido para cada negócio.
-        </p>
-        <p class="mt-4 text-lg leading-relaxed text-muted">
-          Por isso, valorizamos a transparência, o cuidado com os detalhes e a construção de
-          soluções que sejam úteis, eficientes e possíveis de manter e evoluir.
-        </p>
-        <p class="mt-4 text-lg leading-relaxed text-muted">
-          O próprio site da 55 Tech reflete essa filosofia: uma experiência rápida, acessível,
-          responsiva e construída com atenção à qualidade técnica.
-        </p>
-        <p class="mt-6">
-          <a href={url('/servicos/')} class="font-bold text-cyan hover:underline">
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-muted">
+          <p>
+            A 55 Tech é uma empresa brasileira de soluções digitais completas, com atuação nacional
+            e atendimento consultivo e personalizado. Unimos estratégia, design e desenvolvimento
+            para ajudar empresas a evoluir por meio da tecnologia.
+          </p>
+          <p>
+            Trabalhamos com uma estrutura independente e uma atuação próxima, acompanhando cada
+            projeto desde o entendimento do problema até a entrega da solução.
+          </p>
+          <p>
+            Nosso trabalho se organiza em seis serviços: identidade visual, landing pages, sites
+            profissionais, sistemas personalizados, aplicativos e crescimento e visibilidade
+            digital, que podem ser contratados individualmente ou combinados.
+          </p>
+        </div>
+        <blockquote class="border-brand-gradient my-10 flex gap-4 rounded-2xl p-6 [--fill:var(--color-deep-black)] sm:p-8">
+          <Icon name="quote" class="mt-1 size-6 text-lavender" />
+          <p class="font-display text-xl leading-snug font-bold text-ice sm:text-2xl">
+            Acreditamos que um bom projeto começa com uma conversa clara, objetivos bem definidos e
+            escolhas técnicas que façam sentido para cada negócio.
+          </p>
+        </blockquote>
+        <div class="space-y-4 text-lg leading-relaxed text-muted">
+          <p>
+            Por isso, valorizamos a transparência, o cuidado com os detalhes e a construção de
+            soluções que sejam úteis, eficientes e possíveis de manter e evoluir.
+          </p>
+          <p>
+            O próprio site da 55 Tech reflete essa filosofia: uma experiência rápida, acessível,
+            responsiva e construída com atenção à qualidade técnica.
+          </p>
+        </div>
+        <p class="mt-8">
+          <a href={url('/servicos/')} class="inline-block py-1 font-bold text-cyan hover:underline">
             Conheça os serviços →
           </a>
         </p>
@@ -66,28 +80,20 @@ import { url } from '../utils/url';
 
       <div>
         <h2 class="font-display text-2xl font-bold">O que nos guia</h2>
-        <ul class="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2">
-          {differentiators.map((item) => (
-            <li class="border-l-2 border-violet pl-5">
-              <h3 class="font-display text-lg font-bold">{item.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
-            </li>
-          ))}
-        </ul>
+        <Differentiators class="mt-6" />
       </div>
     </div>
   </Container>
 
   <TeamSection />
 
-  <Section tone="alt">
+  <Section tone="alt" spacing="loose">
     <SectionHeading
       eyebrow="Processo"
       title="Como funciona, da primeira conversa à entrega."
       description="Um caminho simples, com escopo combinado antes de começar e sem surpresas no meio."
+      layout="split"
     />
-    <ProcessSteps class="mt-12 lg:@min-[58rem]:grid-cols-5" />
+    <ProcessSteps class="mt-14" />
   </Section>
-
-  <CallToAction />
 </BaseLayout>

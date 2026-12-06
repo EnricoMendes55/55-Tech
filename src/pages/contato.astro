@@ -1,13 +1,15 @@
 ---
+// /contato/: topo com o formulário completo ao lado (âncora pública #formulario), o que acontece
+// depois da solicitação (linha do tempo) e as perguntas frequentes. Sem área de conversão no
+// rodapé: a página já tem o formulário completo.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Container from '../components/layout/Container.astro';
 import Section from '../components/layout/Section.astro';
-import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
-import PageHeader from '../components/layout/PageHeader.astro';
+import PageHero from '../components/layout/PageHero.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import ContactChannels from '../components/ContactChannels.astro';
 import ContactForm from '../components/ContactForm.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
+import TrustList from '../components/TrustList.astro';
 import Faq from '../components/Faq.astro';
 import { afterRequestSteps } from '../data/process';
 import { hiring } from '../data/hiring';
@@ -18,36 +20,41 @@ import { url } from '../utils/url';
   title="Contato"
   description="Solicite um orçamento à 55 Tech: conte sua necessidade e seu objetivo. Avaliamos cada solicitação e, havendo alinhamento, preparamos uma proposta."
 >
-  <Container class="pb-20 pt-10 sm:pb-28">
-    <Breadcrumbs items={[{ label: 'Contato' }]} />
-    <div class="mt-8 grid gap-12 lg:grid-cols-2">
-      <div>
-        <PageHeader
-          eyebrow="Contato"
-          title="Solicite um orçamento."
-          description="Conte o que você precisa e qual é o seu objetivo. Nossa equipe avaliará sua solicitação e, quando houver alinhamento, preparará uma proposta personalizada."
-        />
-        <ContactChannels class="mt-8" />
-      </div>
-      {/* Âncora pública dos botões "Solicitar orçamento" (/contato/#formulario). */}
-      <div id="formulario">
-        <ContactForm />
-      </div>
+  <PageHero
+    breadcrumbs={[{ label: 'Contato' }]}
+    eyebrow="Contato"
+    title="Solicite um orçamento."
+    description="Conte o que você precisa e qual é o seu objetivo. Nossa equipe avaliará sua solicitação e, quando houver alinhamento, preparará uma proposta personalizada."
+  >
+    <div class="w-full">
+      <TrustList />
+      <ContactChannels class="mt-10 border-t border-surface pt-8" />
     </div>
-  </Container>
+    {/* Âncora pública dos botões "Solicitar orçamento" (/contato/#formulario). */}
+    <div slot="aside" id="formulario" class="lg:self-start">
+      <ContactForm />
+    </div>
+  </PageHero>
 
   <Section tone="alt">
-    <SectionHeading
-      eyebrow="Depois da solicitação"
-      title="O que acontece em seguida."
-      description="Do primeiro contato ao início do projeto, você sabe quem está cuidando de cada etapa."
-    />
-    <ProcessSteps items={afterRequestSteps} class="mt-12 max-w-3xl" />
-    <p class="mt-10 text-sm">
-      <a href={url('/servicos/#contratacao')} class="font-bold text-cyan hover:underline">
-        {hiring.linkLabel}
-      </a>
-    </p>
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <SectionHeading
+          eyebrow="Depois da solicitação"
+          title="O que acontece em seguida."
+          description="Do primeiro contato ao início do projeto, você sabe quem está cuidando de cada etapa."
+        />
+        <p class="mt-8">
+          <a
+            href={url('/servicos/#contratacao')}
+            class="inline-block py-1 font-bold text-cyan hover:underline"
+          >
+            {hiring.linkLabel}
+          </a>
+        </p>
+      </div>
+      <ProcessSteps items={afterRequestSteps} layout="timeline" />
+    </div>
   </Section>
 
   <Faq />

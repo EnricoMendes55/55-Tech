@@ -1,0 +1,95 @@
+---
+// Demonstração conceitual: a página inicial de um site imobiliário fictício, no computador.
+// Funciona como uma imagem: tudo é medido em `cqw` (porcentagem da largura do próprio quadro),
+// então a composição só muda de escala, sem rearranjar. Nada aqui é link, botão ou formulário.
+// Quem usa dá o nome acessível (role="img") e mostra o aviso de demonstração.
+import { Image } from 'astro:assets';
+import dusk from '../../../assets/real-estate/exterior-dusk.jpg';
+import pool from '../../../assets/real-estate/exterior-pool.jpg';
+import terrace from '../../../assets/real-estate/exterior-terrace.jpg';
+import view from '../../../assets/real-estate/interior-view.jpg';
+import { demoContent as demo } from '../../../data/realEstate';
+
+const listingImages = [pool, terrace, view];
+---
+
+<div class="@container">
+  <div class="overflow-hidden rounded-[1.4cqw] border border-stroke bg-demo-paper text-demo-ink shadow-2xl shadow-black/50">
+    <!-- Barra do navegador fictício -->
+    <div class="flex items-center gap-[0.8cqw] bg-surface px-[1.8cqw] py-[1.2cqw]">
+      <span class="size-[1.1cqw] rounded-full bg-pink"></span>
+      <span class="size-[1.1cqw] rounded-full bg-lavender"></span>
+      <span class="size-[1.1cqw] rounded-full bg-cyan"></span>
+      <span class="ml-[2cqw] rounded-full bg-deep-black/60 px-[2cqw] py-[0.5cqw] font-mono text-[1.1cqw] text-muted">
+        {demo.addressBar}
+      </span>
+    </div>
+
+    <!-- Cabeçalho do site fictício -->
+    <div class="flex items-center justify-between px-[3cqw] py-[1.8cqw]">
+      <span class="font-serif text-[2.1cqw] font-semibold tracking-tight">{demo.brand}</span>
+      <span class="flex gap-[2.6cqw] text-[1.25cqw] text-demo-muted">
+        {demo.nav.map((item) => (
+          <span>{item}</span>
+        ))}
+      </span>
+      <span class="rounded-full bg-demo-accent px-[1.8cqw] py-[0.8cqw] text-[1.2cqw] font-semibold text-demo-paper">
+        {demo.headerCta}
+      </span>
+    </div>
+
+    <!-- Destaque com foto e busca -->
+    <div class="relative mx-[3cqw] overflow-hidden rounded-[1.1cqw]">
+      <Image
+        src={dusk}
+        alt=""
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 1152px) 900px, 92vw"
+        class="h-[31cqw] w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-linear-to-r from-demo-ink/85 via-demo-ink/45 to-transparent"></div>
+      <div class="absolute inset-y-0 left-0 flex w-[58%] flex-col justify-center gap-[2.2cqw] p-[3.6cqw]">
+        <p class="font-serif text-[3.7cqw] leading-[1.1] text-demo-paper">{demo.headline}</p>
+        <div class="flex items-center gap-[0.6cqw] rounded-[0.9cqw] bg-demo-card p-[0.7cqw] text-[1.15cqw]">
+          {demo.search.map((field) => (
+            <span class="flex-1 rounded-[0.5cqw] border border-demo-ink/15 px-[1cqw] py-[0.8cqw] text-demo-muted">
+              {field}
+            </span>
+          ))}
+          <span class="rounded-[0.5cqw] bg-demo-accent px-[1.6cqw] py-[0.8cqw] font-semibold text-demo-paper">
+            {demo.searchButton}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Imóveis em destaque -->
+    <div class="px-[3cqw] pt-[2.6cqw] pb-[3cqw]">
+      <div class="flex items-baseline justify-between">
+        <span class="font-serif text-[2.1cqw]">{demo.featuredTitle}</span>
+        <span class="text-[1.15cqw] font-semibold text-demo-accent">{demo.viewAll}</span>
+      </div>
+      <div class="mt-[1.6cqw] grid grid-cols-3 gap-[1.8cqw]">
+        {demo.listings.map((listing, index) => (
+          <div class="overflow-hidden rounded-[0.9cqw] bg-demo-card shadow-lg shadow-demo-ink/10">
+            <Image
+              src={listingImages[index]}
+              alt=""
+              widths={[240, 400, 600]}
+              sizes="(min-width: 1152px) 280px, 30vw"
+              class="aspect-4/3 w-full object-cover"
+            />
+            <div class="p-[1.4cqw]">
+              <span class="block text-[1.4cqw] font-semibold">{listing.title}</span>
+              <span class="mt-[0.4cqw] block text-[1.1cqw] text-demo-muted">{demo.location}</span>
+              <span class="mt-[0.4cqw] block text-[1.1cqw] text-demo-muted">{listing.details}</span>
+              <span class="mt-[1cqw] block text-[1.2cqw] font-semibold text-demo-accent">
+                {demo.price}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>

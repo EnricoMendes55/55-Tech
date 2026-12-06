@@ -1,0 +1,36 @@
+---
+// Demonstração visual (/imobiliarias/#demonstracao): computador e celular de um site imobiliário
+// fictício, sempre com o aviso de demonstração conceitual visível. A composição inteira é uma
+// imagem para leitores de tela (role="img" com descrição); as partes internas ficam ocultas.
+import Section from '../layout/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import DemoDesktop from './demo/DemoDesktop.astro';
+import DemoPhone from './demo/DemoPhone.astro';
+import { demoDisclaimer, realEstateShowcase as content } from '../../data/realEstate';
+---
+
+<Section id={content.anchor}>
+  <SectionHeading
+    eyebrow={content.eyebrow}
+    title={content.title}
+    description={content.description}
+  />
+
+  <p class="mt-8 inline-flex max-w-full items-start gap-3 rounded-2xl border border-stroke px-4 py-3 text-sm text-ice">
+    <span class="font-mono text-cyan" aria-hidden="true">
+      i
+    </span>
+    <span class="min-w-0">{demoDisclaimer}</span>
+  </p>
+
+  <div role="img" aria-label={content.imageLabel} class="relative mt-10 select-none">
+    <div aria-hidden="true">
+      <div class="lg:pr-[16%]">
+        <DemoDesktop />
+      </div>
+      <div class="mx-auto mt-10 w-[72%] max-w-[18rem] lg:absolute lg:right-0 lg:-bottom-10 lg:mt-0 lg:w-[24%] lg:max-w-none">
+        <DemoPhone />
+      </div>
+    </div>
+  </div>
+</Section>

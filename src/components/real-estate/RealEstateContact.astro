@@ -1,0 +1,47 @@
+---
+// CTA final de /imobiliarias/ (#contato): WhatsApp com a mensagem pronta sobre imobiliárias e o
+// formulário de orçamento de sempre (a mensagem dele cita "página: Imobiliárias"). Sem backend.
+import Section from '../layout/Section.astro';
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ContactForm from '../ContactForm.astro';
+import { site } from '../../data/site';
+import { realEstateContact as content, realEstateWhatsAppMessage } from '../../data/realEstate';
+import { getContactWithMessage, instagramUrl } from '../../utils/contact';
+
+const contact = getContactWithMessage(realEstateWhatsAppMessage);
+---
+
+<Section id="contato" class="grid grid-cols-1 gap-12 lg:grid-cols-2">
+  <div>
+    <SectionHeading
+      eyebrow={content.eyebrow}
+      title={content.title}
+      description={content.description}
+    />
+
+    <Button href={contact.href} event={contact.event} external wrap class="mt-8">
+      {content.buttonLabel}
+    </Button>
+    {site.whatsapp && <p class="mt-3 text-sm text-muted">{content.buttonNote}</p>}
+
+    {site.whatsapp && (
+      <>
+        <p class="mt-8 text-ice">{content.formLead}</p>
+        <p class="mt-6">
+          <a
+            href={instagramUrl}
+            data-event="instagram_click"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-muted transition hover:text-ice"
+          >
+            Instagram: @{site.instagram}
+          </a>
+        </p>
+      </>
+    )}
+    <p class="mt-4 text-sm text-muted">{site.availability}</p>
+  </div>
+  <ContactForm />
+</Section>

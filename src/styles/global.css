@@ -18,6 +18,17 @@
   /* Borda de cards e controles: contraste mínimo de 3:1 sobre deep-black e midnight. */
   --color-stroke: #645f9e;
 
+  /*
+    Só para a demonstração conceitual de /imobiliarias/ (src/components/real-estate/demo/): uma
+    identidade fictícia, de propósito diferente da 55 Tech, para mostrar a personalização. Não usar
+    no restante do site.
+  */
+  --color-demo-paper: #f6f2ea;
+  --color-demo-card: #fffdf8;
+  --color-demo-ink: #1c2422;
+  --color-demo-muted: #58625d;
+  --color-demo-accent: #1f4a3f;
+
   --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-sans: 'Manrope Variable', system-ui, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;

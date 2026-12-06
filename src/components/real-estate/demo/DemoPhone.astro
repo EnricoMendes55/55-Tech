@@ -1,0 +1,80 @@
+---
+// Demonstração conceitual: a página de um imóvel fictício, no celular. Como o DemoDesktop, tudo é
+// medido em `cqw` (largura do próprio aparelho) e nada é link, botão ou formulário.
+// Quem usa define a largura e mostra o aviso de demonstração.
+import { Image } from 'astro:assets';
+import living from '../../../assets/real-estate/interior-living.jpg';
+import { demoContent as demo } from '../../../data/realEstate';
+
+interface Props {
+  /** Nome acessível da imagem. Sem ele, a composição fica oculta (parte de uma imagem maior). */
+  label?: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div
+  class="@container"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  <div
+    class="rounded-[13cqw] bg-deep-black p-[3cqw] shadow-2xl ring-1 shadow-black/60 ring-stroke"
+    aria-hidden="true"
+  >
+    <div class="overflow-hidden rounded-[10cqw] bg-demo-paper text-demo-ink">
+      <!-- Topo do site fictício -->
+      <div class="flex items-center justify-between px-[6cqw] pt-[7cqw] pb-[4cqw]">
+        <span class="font-serif text-[5.2cqw] font-semibold tracking-tight">{demo.brand}</span>
+        <span class="flex w-[6cqw] flex-col gap-[1.2cqw]">
+          <span class="h-[0.8cqw] rounded-full bg-demo-ink"></span>
+          <span class="h-[0.8cqw] rounded-full bg-demo-ink"></span>
+          <span class="h-[0.8cqw] rounded-full bg-demo-ink"></span>
+        </span>
+      </div>
+
+      <!-- Foto principal com contador da galeria -->
+      <div class="relative">
+        <Image
+          src={living}
+          alt=""
+          widths={[300, 600]}
+          sizes="(min-width: 1024px) 300px, 70vw"
+          class="aspect-[20/17] w-full object-cover"
+        />
+        <span class="absolute right-[4cqw] bottom-[4cqw] rounded-full bg-demo-ink/75 px-[3cqw] py-[1.2cqw] text-[3.2cqw] text-demo-paper">
+          1 / 12
+        </span>
+      </div>
+
+      <!-- Informações do imóvel -->
+      <div class="px-[6cqw] pt-[5cqw] pb-[7cqw]">
+        <span class="block text-[3.4cqw] text-demo-muted">{demo.detail.location}</span>
+        <span class="mt-[1.5cqw] block font-serif text-[6.6cqw] leading-tight">
+          {demo.detail.title}
+        </span>
+        <span class="mt-[3.5cqw] flex flex-wrap gap-[2cqw]">
+          {demo.detail.features.map((feature) => (
+            <span class="rounded-full border border-demo-ink/20 px-[3cqw] py-[1.2cqw] text-[3.2cqw]">
+              {feature}
+            </span>
+          ))}
+        </span>
+        <span class="mt-[3.5cqw] block text-[3.6cqw] leading-snug text-demo-muted">
+          {demo.detail.text}
+        </span>
+        <span class="mt-[3cqw] block text-[4.4cqw] font-semibold text-demo-accent">
+          {demo.price}
+        </span>
+        <span class="mt-[5cqw] block rounded-full bg-demo-accent py-[3.2cqw] text-center text-[3.8cqw] font-semibold text-demo-paper">
+          {demo.detail.primary}
+        </span>
+        <span class="mt-[2.5cqw] block rounded-full border border-demo-accent py-[3cqw] text-center text-[3.8cqw] font-semibold text-demo-accent">
+          {demo.detail.secondary}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

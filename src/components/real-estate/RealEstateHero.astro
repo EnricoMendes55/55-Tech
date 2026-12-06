@@ -1,0 +1,49 @@
+---
+// Topo de /imobiliarias/: trilha, <h1>, os dois contatos e a linha de ofertas. Textos em
+// src/data/realEstate.ts. O contato principal leva ao formulário da própria página (#contato).
+import Container from '../layout/Container.astro';
+import Breadcrumbs from '../layout/Breadcrumbs.astro';
+import Button from '../ui/Button.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import HeroBackdrop from '../ui/HeroBackdrop.astro';
+import { realEstateHero as hero, realEstateWhatsAppMessage } from '../../data/realEstate';
+import { getContactWithMessage, quoteRequest } from '../../utils/contact';
+
+const contact = getContactWithMessage(realEstateWhatsAppMessage);
+---
+
+<section class="relative overflow-hidden">
+  <HeroBackdrop />
+
+  <Container class="relative pt-10 pb-28 sm:pb-40">
+    <Breadcrumbs items={[{ label: hero.breadcrumb }]} />
+
+    <Eyebrow class="mt-14 sm:mt-20">{hero.eyebrow}</Eyebrow>
+    <h1 class="mt-5 max-w-4xl font-display text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl lg:text-6xl">
+      {hero.titleStart} <span class="text-brand-gradient">{hero.titleHighlight}</span>
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{hero.description}</p>
+
+    <div class="mt-9 flex flex-wrap gap-4">
+      <Button href="#contato" event={quoteRequest.event} wrap>
+        {hero.primaryCta}
+      </Button>
+      <Button
+        href={contact.href}
+        event={contact.event}
+        ariaLabel={`${hero.secondaryCta} ${hero.secondaryCtaHint}`}
+        variant="secondary"
+        external
+        wrap
+      >
+        {hero.secondaryCta}
+      </Button>
+    </div>
+
+    <ul class="mt-14 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs tracking-[0.2em] wrap-anywhere text-muted uppercase">
+      {hero.tags.map((tag) => (
+        <li>{tag}</li>
+      ))}
+    </ul>
+  </Container>
+</section>

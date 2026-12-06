@@ -1,0 +1,48 @@
+---
+// Modernização de sites existentes (/imobiliarias/#modernizacao): a oferta principal para o
+// segmento. A nota de viabilidade é obrigatória. Textos em src/data/realEstate.ts.
+import Section from '../layout/Section.astro';
+import Card from '../ui/Card.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { realEstateModernization as content } from '../../data/realEstate';
+import { getAuditOffer, servicePath } from '../../utils/services';
+import { url } from '../../utils/url';
+
+const audit = await getAuditOffer();
+---
+
+<Section id={content.anchor} tone="alt">
+  <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+    <div>
+      <SectionHeading
+        eyebrow={content.eyebrow}
+        title={content.title}
+        description={content.description}
+      />
+      <p class="mt-6 max-w-2xl border-l-2 border-violet pl-5 text-sm leading-relaxed text-ice">
+        {content.note}
+      </p>
+      <p class="mt-6 text-muted">
+        {content.auditLink.lead}{' '}
+        <a href={url(servicePath(audit))} class="font-bold text-cyan hover:underline">
+          {content.auditLink.label}
+        </a>
+      </p>
+    </div>
+
+    <!-- Duas colunas só com espaço real para elas (letra ampliada: ver architecture.md). -->
+    <div class="@container">
+      <ol class="grid grid-cols-1 gap-5 sm:@min-[34rem]:grid-cols-2">
+        {content.points.map((point, index) => (
+          <Card as="li" class="p-6">
+            <p class="text-brand-gradient font-mono text-sm">
+              {String(index + 1).padStart(2, '0')}
+            </p>
+            <h3 class="mt-3 font-display text-lg font-bold">{point.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{point.description}</p>
+          </Card>
+        ))}
+      </ol>
+    </div>
+  </div>
+</Section>

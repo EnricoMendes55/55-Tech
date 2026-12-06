@@ -1,0 +1,28 @@
+---
+// Situações comuns (/imobiliarias/#situacoes): sinais de que o site ficou para trás.
+// Textos em src/data/realEstate.ts.
+import Section from '../layout/Section.astro';
+import Card from '../ui/Card.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { realEstateIssues as content } from '../../data/realEstate';
+---
+
+<Section id={content.anchor} tone="alt">
+  <SectionHeading
+    eyebrow={content.eyebrow}
+    title={content.title}
+    description={content.description}
+  />
+
+  <!-- Colunas pela largura disponível em rem (letra ampliada: ver architecture.md). -->
+  <div class="@container mt-12">
+    <ul class="grid grid-cols-1 gap-5 sm:@min-[34rem]:grid-cols-2 lg:@min-[58rem]:grid-cols-3">
+      {content.items.map((item) => (
+        <Card as="li" class="p-6">
+          <h3 class="font-display text-lg font-bold">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
+        </Card>
+      ))}
+    </ul>
+  </div>
+</Section>

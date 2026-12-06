@@ -1,63 +1,89 @@
 ---
+// Hero da Home: à esquerda, o que a 55 Tech faz e as duas chamadas; à direita (abaixo, no
+// celular), a composição de dispositivos. Textos em src/data/home.ts.
+// A composição é uma imagem gerada a partir de tools/hero/hero-mockup.html (ver
+// docs/maintenance.md): uma só imagem otimizada em vez de centenas de elementos no primeiro
+// carregamento. É o maior elemento do topo no computador, por isso carrega com prioridade.
+import { Picture } from 'astro:assets';
+import heroDevices from '../../assets/hero/hero-devices.png';
 import Button from '../ui/Button.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
+import Icon from '../ui/Icon.astro';
 import Container from '../layout/Container.astro';
 import HeroBackdrop from '../ui/HeroBackdrop.astro';
-import { site } from '../../data/site';
-import { guide } from '../../data/guide';
-import { getDirectContact, getQuoteHref, quoteRequest } from '../../utils/contact';
-import { getPageName } from '../../utils/pages';
-import { url } from '../../utils/url';
+import { homeHero as hero } from '../../data/home';
+import { getQuoteHref, quoteRequest } from '../../utils/contact';
 
 // O hero só existe na home: o orçamento leva ao formulário da própria página (#contato).
 const quoteHref = getQuoteHref(undefined, { onHome: true });
-const directContact = getDirectContact(await getPageName(Astro.url.pathname));
 ---
 
 <section class="relative overflow-hidden">
-  <HeroBackdrop />
+  <HeroBackdrop variant="home" />
 
   <!--
-    Ampliação de texto: os &shy; (hífen condicional, invisível) marcam onde as palavras longas do
-    título podem quebrar em português, sem depender de dicionário de hifenização do navegador. Eles
-    ficam desligados (hyphens-none) e só valem quando a coluna do título tem menos de 16rem
-    (@container), ou seja, com letra muito ampliada; na letra normal o título quebra como antes.
-    Se ainda faltar espaço, a palavra quebra (overflow-wrap, em global.css) em vez de ser cortada.
-    Os botões quebram a linha (wrap) em vez de passar da borda.
+    Duas colunas a partir de 1024 px (lg) com contêiner de 56rem: com letra ampliada, a
+    composição desce para baixo do texto antes de as colunas ficarem estreitas demais. No
+    computador, a composição avança um pouco sobre a margem direita (margem negativa), como uma
+    imagem de vitrine. Os botões quebram a linha (wrap) em vez de passar da borda.
+    Com letra muito ampliada no celular (contêiner abaixo de 17rem, o que não acontece com a letra
+    normal nem em 320 px), o H1 diminui para as palavras longas não serem partidas ao meio.
+    Os diferenciais ficam numa faixa de largura total abaixo das colunas: cabem em uma linha cada
+    e não disputam espaço com o título nem com os botões.
   -->
-  <Container class="@container relative pb-32 pt-20 sm:pb-44 sm:pt-28">
-    <Eyebrow>Soluções digitais</Eyebrow>
-    <h1 class="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight hyphens-none sm:text-6xl @max-[16rem]:hyphens-manual">
-      Tec&shy;no&shy;lo&shy;gia que faz ne&shy;gó&shy;cios{' '}
-      <span class="text-brand-gradient">evo&shy;luí&shy;rem.</span>
-    </h1>
-    <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{site.description}</p>
+  <Container class="@container relative pt-10 pb-12 sm:pt-16 sm:pb-14 lg:pt-12 lg:pb-16">
+    <div class="grid grid-cols-1 items-center gap-10 lg:@min-[56rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:@min-[56rem]:gap-6 xl:@min-[56rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+      <div>
+        <Eyebrow>{hero.eyebrow}</Eyebrow>
+        <h1 class="mt-5 max-w-[18ch] font-display text-[2.5rem] leading-[1.05] font-bold tracking-tight text-balance @max-[17rem]:text-[2rem] sm:text-[3.4rem] lg:text-[2.9rem] xl:text-[3.6rem]">
+          {hero.titleStart} <span class="text-brand-gradient">{hero.titleHighlight}</span>
+        </h1>
+        <p class="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-muted sm:mt-6 sm:text-xl sm:leading-relaxed">
+          {hero.description}
+        </p>
 
-    <div class="mt-9 flex flex-wrap gap-4">
-      <Button href={quoteHref} event={quoteRequest.event} wrap>
-        {quoteRequest.label}
-      </Button>
-      <Button
-        href={directContact.href}
-        event={directContact.event}
-        variant="secondary"
-        external
-        wrap
-      >
-        {directContact.label}
-      </Button>
+        <div class="mt-9 flex flex-wrap gap-3 sm:gap-4">
+          <Button
+            href={quoteHref}
+            event={quoteRequest.event}
+            size="lg"
+            icon="arrow-right"
+            iconPosition="end"
+            wrap
+          >
+            {quoteRequest.label}
+          </Button>
+          <Button href={`#${hero.solutionsCta.anchor}`} variant="secondary" size="lg" wrap>
+            {hero.solutionsCta.label}
+          </Button>
+        </div>
+      </div>
+
+      <figure class="-mx-3 max-w-xl sm:mx-auto sm:w-full lg:@min-[56rem]:-mr-4 lg:@min-[56rem]:max-w-none xl:@min-[56rem]:-mr-12">
+        <Picture
+          src={heroDevices}
+          alt={hero.mockup.alt}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[480, 720, 960, 1280, 1700]}
+          sizes="(min-width: 1280px) 760px, (min-width: 1024px) 60vw, (min-width: 640px) 576px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="h-auto w-full"
+        />
+        <figcaption class="-mt-1 text-center text-xs text-muted">{hero.mockup.caption}</figcaption>
+      </figure>
     </div>
-    <p class="mt-6 text-sm text-muted">
-      {guide.heroLink.lead}{' '}
-      <a href={url(`/#${guide.anchor}`)} class="font-bold text-cyan hover:underline">
-        {guide.heroLink.label}
-      </a>
-    </p>
 
-    <ul class="mt-14 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs uppercase tracking-[0.2em] text-muted wrap-anywhere">
-      <li>Estratégia</li>
-      <li>Design</li>
-      <li>Desenvolvimento</li>
+    <ul class="mt-10 grid grid-cols-1 gap-x-8 gap-y-3 rounded-2xl border border-surface bg-midnight/50 px-4 py-4 backdrop-blur-sm sm:mt-12 sm:gap-y-4 sm:px-7 sm:py-5 md:@min-[46rem]:grid-cols-3">
+      {hero.highlights.map((item) => (
+        <li class="flex items-center gap-3 text-sm leading-snug text-ice sm:text-[0.9375rem]">
+          <span class="flex size-9 shrink-0 items-center justify-center rounded-xl border border-stroke/70 bg-deep-black/60 text-cyan sm:size-10">
+            <Icon name={item.icon} class="size-[1.125rem] sm:size-5" />
+          </span>
+          {item.text}
+        </li>
+      ))}
     </ul>
   </Container>
 </section>

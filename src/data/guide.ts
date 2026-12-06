@@ -61,7 +61,7 @@ export const guide = {
     linkLabel: 'Solicite um orçamento',
     trail: 'e conte o seu caso.',
   },
-  /** Link do hero para o guia (T-21). */
+  /** Atalho para o guia, no fim da seção Serviços da Home (ficava no hero até a Fase 5.2). */
   heroLink: {
     lead: 'Não sabe por onde começar?',
     label: 'Veja qual solução faz sentido →',

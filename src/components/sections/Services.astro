@@ -2,6 +2,8 @@
 import Section from '../layout/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import ServiceGrid from '../ServiceGrid.astro';
+import { guide } from '../../data/guide';
+import { url } from '../../utils/url';
 ---
 
 <Section id="servicos">
@@ -14,4 +16,12 @@ import ServiceGrid from '../ServiceGrid.astro';
   <div class="mt-12">
     <ServiceGrid onHome />
   </div>
+
+  {/* Atalho para o guia "Por onde começar" (ficava no hero até a Fase 5.2). */}
+  <p class="mt-8 text-muted">
+    {guide.heroLink.lead}{' '}
+    <a href={url(`/#${guide.anchor}`)} class="font-bold text-cyan hover:underline">
+      {guide.heroLink.label}
+    </a>
+  </p>
 </Section>

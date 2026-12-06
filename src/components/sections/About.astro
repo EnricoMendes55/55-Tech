@@ -1,12 +1,15 @@
 ---
+// Seção Sobre da Home (#sobre): apresentação, prévia da equipe (iniciais, nomes e cargos) e os
+// diferenciais em cards com ícone.
 import Section from '../layout/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { differentiators } from '../../data/about';
+import Differentiators from '../Differentiators.astro';
+import TeamAvatar from '../TeamAvatar.astro';
 import { team, teamPreview, teamSection } from '../../data/team';
 import { url } from '../../utils/url';
 ---
 
-<Section id="sobre" tone="alt" class="grid gap-12 lg:grid-cols-2">
+<Section id="sobre" tone="alt" class="grid gap-12 lg:grid-cols-2 lg:gap-16">
   <div>
     <SectionHeading eyebrow="Sobre a 55 Tech" title="Tecnologia a serviço do negócio." />
     <p class="mt-6 text-lg leading-relaxed text-muted">
@@ -18,33 +21,31 @@ import { url } from '../../utils/url';
       franca sobre o que a tecnologia pode entregar.
     </p>
 
-    <h3 class="mt-10 font-display text-lg font-bold">{teamPreview.title}</h3>
-    <ul class="mt-4 space-y-3">
-      {team.map((member) => (
-        <li>
-          <span class="font-bold text-ice">{member.name}</span>
-          <span class="mt-0.5 block font-mono text-xs uppercase tracking-widest text-lavender">
-            {member.role}
-          </span>
-        </li>
-      ))}
-    </ul>
-    <p class="mt-6">
-      <a
-        href={url(`/quem-somos/#${teamSection.anchor}`)}
-        class="font-bold text-cyan hover:underline"
-      >
-        {teamPreview.linkLabel}
-      </a>
-    </p>
+    <div class="mt-10 rounded-2xl border border-surface bg-deep-black/40 p-6">
+      <h3 class="font-display text-lg font-bold">{teamPreview.title}</h3>
+      <ul class="mt-5 space-y-4">
+        {team.map((member) => (
+          <li class="flex items-center gap-4">
+            <TeamAvatar initials={member.initials} />
+            <span>
+              <span class="block font-bold text-ice">{member.name}</span>
+              <span class="mt-0.5 block font-mono text-xs tracking-widest text-lavender uppercase">
+                {member.role}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6">
+        <a
+          href={url(`/quem-somos/#${teamSection.anchor}`)}
+          class="inline-block py-1 font-bold text-cyan hover:underline"
+        >
+          {teamPreview.linkLabel}
+        </a>
+      </p>
+    </div>
   </div>
 
-  <ul class="grid gap-x-8 gap-y-8 sm:grid-cols-2">
-    {differentiators.map((item) => (
-      <li class="border-l-2 border-violet pl-5">
-        <h3 class="font-display text-lg font-bold">{item.title}</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
-      </li>
-    ))}
-  </ul>
+  <Differentiators class="lg:pt-24" />
 </Section>

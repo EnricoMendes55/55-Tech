@@ -1,30 +1,73 @@
 ---
-// Etapas numeradas. Sem `items`, mostra as etapas do processo (home e Quem somos).
+// Etapas numeradas, com ícone e conectores. Sem `items`, mostra as etapas do processo (home e
+// Quem somos). `layout`:
+// - stepper (padrão): linha do tempo vertical no celular e etapas lado a lado, ligadas por uma
+//   linha em gradiente, a partir de lg com contêiner de 58rem;
+// - timeline: sempre vertical (ex.: "O que acontece em seguida", em /contato/).
+import Icon from './ui/Icon.astro';
 import { steps, type Step } from '../data/process';
 
 interface Props {
   /** Outra lista de etapas (ex.: `afterRequestSteps`, em /contato/). */
   items?: Step[];
+  layout?: 'stepper' | 'timeline';
   class?: string;
 }
 
-const { items = steps, class: className } = Astro.props;
+const { items = steps, layout = 'stepper', class: className } = Astro.props;
+const horizontal = layout === 'stepper';
+
+// Classes completas (o Tailwind só gera as que aparecem escritas no código).
+const columns: Record<number, string> = {
+  3: 'lg:@min-[58rem]:grid-cols-3',
+  4: 'lg:@min-[58rem]:grid-cols-4',
+  5: 'lg:@min-[58rem]:grid-cols-5',
+};
 ---
 
 <!--
   O número de colunas acompanha a largura disponível medida em rem (@container), e não só a tela:
-  com letra ampliada, as etapas usam menos colunas em vez de se sobreporem. Os limites ficam um
-  pouco abaixo dos pontos de quebra sm e lg, para a letra normal manter o mesmo layout. Quem usa o
-  componente passa as colunas extras com @min (ex.: lg:@min-[58rem]:grid-cols-5).
+  com letra ampliada, as etapas continuam na linha do tempo vertical em vez de se sobreporem.
 -->
-<div class="@container">
-  <ol class:list={['grid gap-x-6 gap-y-10 sm:@min-[34rem]:grid-cols-2', className]}>
-    {items.map((step, index) => (
-      <li class="border-t border-surface pt-5">
-        <p class="font-mono text-sm text-brand-gradient">{String(index + 1).padStart(2, '0')}</p>
-        <h3 class="mt-3 font-display text-lg font-bold">{step.title}</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
-      </li>
-    ))}
+<div class:list={['@container', className]}>
+  <ol class:list={['grid', horizontal && ['lg:@min-[58rem]:gap-x-6', columns[items.length]]]}>
+    {items.map((step, index) => {
+      const isLast = index === items.length - 1;
+      return (
+        <li
+          class:list={[
+            'relative flex gap-5',
+            !isLast && 'pb-10',
+            horizontal && 'lg:@min-[58rem]:flex-col lg:@min-[58rem]:gap-0 lg:@min-[58rem]:pb-0',
+          ]}
+        >
+          {!isLast && (
+            <span
+              aria-hidden="true"
+              class:list={[
+                'absolute top-16 bottom-2 left-7 w-px bg-linear-to-b from-violet to-violet/10',
+                horizontal &&
+                  'lg:@min-[58rem]:top-7 lg:@min-[58rem]:-right-6 lg:@min-[58rem]:bottom-auto lg:@min-[58rem]:left-[4.5rem] lg:@min-[58rem]:h-px lg:@min-[58rem]:w-auto lg:@min-[58rem]:bg-linear-to-r lg:@min-[58rem]:from-violet lg:@min-[58rem]:to-pink/40',
+              ]}
+            />
+          )}
+          <span
+            class="border-brand-gradient relative flex size-14 shrink-0 items-center justify-center rounded-full text-cyan shadow-[0_0_32px_-10px_var(--color-violet)] [--fill:var(--color-deep-black)]"
+            aria-hidden="true"
+          >
+            {step.icon ? (
+              <Icon name={step.icon} class="size-6" strokeWidth={1.75} />
+            ) : (
+              <span class="font-mono text-sm">{String(index + 1).padStart(2, '0')}</span>
+            )}
+          </span>
+          <div class:list={['min-w-0 pt-1', horizontal && 'lg:@min-[58rem]:pt-6']}>
+            <p class="font-mono text-sm text-lavender">{String(index + 1).padStart(2, '0')}</p>
+            <h3 class="mt-1.5 font-display text-lg font-bold sm:text-xl">{step.title}</h3>
+            <p class="mt-2 leading-relaxed text-muted">{step.description}</p>
+          </div>
+        </li>
+      );
+    })}
   </ol>
 </div>

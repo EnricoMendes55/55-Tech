@@ -1,11 +1,16 @@
 ---
-// Seção da Home (#imobiliarias) que apresenta a oferta para imobiliárias e leva a /imobiliarias/.
-// Fica logo depois de Serviços. Textos em src/data/realEstate.ts; a miniatura é a demonstração
-// conceitual do celular, com o aviso logo abaixo.
-import Section from '../layout/Section.astro';
+// Seção da Home (#imobiliarias): a oferta para imobiliárias como uma campanha dentro da página.
+// Faixa em violeta profundo, com a foto da casa ao entardecer integrada à direita e, sobre ela, a
+// demonstração conceitual (computador na versão compacta e celular), sempre com o aviso.
+// Fica logo depois de Serviços. Textos em src/data/realEstate.ts.
+// O fundo (foto e luzes) é o CampaignBackdrop, decorativo; a composição tem nome acessível próprio
+// (role="img").
+import Container from '../layout/Container.astro';
 import Button from '../ui/Button.astro';
+import CampaignBackdrop from '../ui/CampaignBackdrop.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
-import HeroBackdrop from '../ui/HeroBackdrop.astro';
+import Icon from '../ui/Icon.astro';
+import DemoDesktop from '../real-estate/demo/DemoDesktop.astro';
 import DemoPhone from '../real-estate/demo/DemoPhone.astro';
 import {
   demoDisclaimer,
@@ -16,37 +21,63 @@ import {
 import { url } from '../../utils/url';
 ---
 
-<Section id={content.anchor} class="pt-0 sm:pt-0">
-  <div class="border-brand-gradient relative overflow-hidden rounded-3xl">
-    <HeroBackdrop variant="subtle" />
-    <div class="relative grid grid-cols-1 gap-12 p-6 sm:p-12 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-center lg:gap-16">
-      <div>
-        <Eyebrow>{content.eyebrow}</Eyebrow>
-        <h2 class="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
-          {content.title}
-        </h2>
-        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{content.description}</p>
-        <ul class="mt-6 space-y-3">
-          {content.highlights.map((highlight) => (
-            <li class="flex gap-3 text-ice">
-              <span class="text-cyan" aria-hidden="true">
-                ✓
-              </span>
-              {highlight}
-            </li>
-          ))}
-        </ul>
-        <Button href={url(realEstatePath)} event={content.ctaEvent} wrap class="mt-8">
-          {content.ctaLabel}
-        </Button>
-      </div>
+<section id={content.anchor} class="relative isolate overflow-hidden bg-deep-violet">
+  <CampaignBackdrop />
 
-      <figure class="mx-auto w-full max-w-[15rem] lg:max-w-none">
-        <DemoPhone label={realEstateShowcase.phoneLabel} />
-        <figcaption class="mt-4 text-center text-xs leading-relaxed text-muted">
-          {demoDisclaimer}
-        </figcaption>
-      </figure>
+  <Container class="@container grid grid-cols-1 items-center gap-14 py-20 sm:py-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 lg:py-32">
+    <div class="max-w-xl">
+      <Eyebrow>{content.eyebrow}</Eyebrow>
+      <h2 class="mt-4 font-display text-[2rem] leading-[1.1] font-bold tracking-tight text-balance sm:text-[2.6rem] lg:text-5xl">
+        {content.title}
+      </h2>
+      <p class="mt-6 text-lg leading-relaxed text-ice/85">{content.description}</p>
+      <ul class="mt-8 space-y-3.5">
+        {content.highlights.map((highlight) => (
+          <li class="flex items-start gap-3 text-ice">
+            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-cyan/15 text-cyan">
+              <Icon name="check" class="size-3.5" strokeWidth={3} />
+            </span>
+            {highlight}
+          </li>
+        ))}
+      </ul>
+      <Button
+        href={url(realEstatePath)}
+        event={content.ctaEvent}
+        size="lg"
+        icon="arrow-right"
+        iconPosition="end"
+        wrap
+        class="mt-10"
+      >
+        {content.ctaLabel}
+      </Button>
     </div>
-  </div>
-</Section>
+
+    <figure class="relative">
+      <!--
+        Computador no alto, à direita; celular embaixo, à esquerda, sobrepondo só a margem do
+        computador (o título do site fictício fica livre). Proporção fixa: nada pula ao carregar.
+      -->
+      <div
+        role="img"
+        aria-label={realEstateShowcase.homeImageLabel}
+        class="relative mx-auto aspect-[100/74] max-w-[46rem] select-none lg:mr-0 lg:ml-auto"
+      >
+        <div aria-hidden="true">
+          <div class="absolute top-[4%] right-0 w-[76%] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]">
+            <DemoDesktop compact />
+          </div>
+          <div class="absolute bottom-0 left-0 w-[27%] drop-shadow-[0_30px_40px_rgb(0_0_0/0.6)]">
+            <DemoPhone />
+          </div>
+        </div>
+      </div>
+      <figcaption class="mt-6 text-center lg:text-right">
+        <span class="inline-block rounded-full bg-deep-black/70 px-4 py-1.5 text-xs leading-relaxed text-ice/85 backdrop-blur-sm">
+          {demoDisclaimer}
+        </span>
+      </figcaption>
+    </figure>
+  </Container>
+</section>

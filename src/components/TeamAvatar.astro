@@ -1,0 +1,26 @@
+---
+// Avatar com as iniciais (enquanto não houver fotografia real), com anel em gradiente.
+interface Props {
+  initials: string;
+  size?: 'md' | 'lg';
+}
+
+const { initials, size = 'md' } = Astro.props;
+---
+
+<span
+  class:list={[
+    'bg-brand-gradient flex shrink-0 items-center justify-center rounded-full p-0.5',
+    size === 'lg' ? 'size-18' : 'size-12',
+  ]}
+  aria-hidden="true"
+>
+  <span
+    class:list={[
+      'flex size-full items-center justify-center rounded-full bg-deep-black font-display font-bold text-ice',
+      size === 'lg' ? 'text-xl' : 'text-sm',
+    ]}
+  >
+    {initials}
+  </span>
+</span>

@@ -4,10 +4,13 @@
 // análise; a demonstração é conceitual e precisa continuar identificada como tal.
 // Escopo: sites e landing pages. Os imóveis vêm sempre do sistema que a imobiliária já usa; o site
 // não tem cadastro próprio de imóveis e a 55 Tech não oferece sistema de gestão nesta oferta.
+import type { IconName } from '../components/ui/icons';
 
 export interface RealEstateItem {
   title: string;
   description: string;
+  /** Ícone (nome de src/components/ui/icons.ts). */
+  icon?: IconName;
 }
 
 export interface RealEstateSolution extends RealEstateItem {
@@ -68,6 +71,8 @@ export const realEstateHero = {
   /** Completa o nome acessível do botão secundário ("… pelo WhatsApp"), que abre o WhatsApp. */
   secondaryCtaHint: 'pelo WhatsApp',
   tags: ['Modernização de sites', 'Desenvolvimento personalizado', 'Identidade visual'],
+  /** Ícones das ofertas acima, na mesma ordem (nomes de src/components/ui/icons.ts). */
+  tagIcons: ['sparkles', 'code-xml', 'pen-tool'] satisfies IconName[],
 };
 
 /** B. Modernização de sites existentes (logo depois do hero: é a oferta principal). */
@@ -80,29 +85,35 @@ export const realEstateModernization = {
   points: [
     {
       title: 'Avaliação da plataforma atual',
+      icon: 'scan-search',
       description:
         'Entendemos como o site foi construído, o que a plataforma permite e o que pode ser aproveitado.',
     },
     {
       title: 'Apresentação visual renovada',
+      icon: 'sparkles',
       description: 'Um visual atual, coerente com a marca e com o padrão dos imóveis oferecidos.',
     },
     {
       title: 'Navegação mais clara',
+      icon: 'map',
       description:
         'Menus, buscas e páginas reorganizados para o visitante chegar mais rápido ao que procura.',
     },
     {
       title: 'Imóveis valorizados',
+      icon: 'image',
       description: 'Fotos em destaque e informações organizadas em cada anúncio.',
     },
     {
       title: 'O que funciona pode ficar',
+      icon: 'shield-check',
       description:
         'Estruturas e funcionalidades existentes podem ser preservadas, quando isso for tecnicamente viável.',
     },
     {
       title: 'Um site novo, quando for melhor',
+      icon: 'rocket',
       description:
         'Se modernizar não for o caminho mais adequado, propomos o desenvolvimento de um novo site.',
     },
@@ -122,7 +133,10 @@ export const realEstateShowcase = {
   description:
     'Uma demonstração das possibilidades de um site imobiliário moderno: fotos em destaque, informações organizadas e contato a um toque, com uma identidade própria da imobiliária.',
   /** Nome acessível da composição (as partes internas ficam ocultas para leitores de tela). */
-  /** Nome acessível da miniatura (só o celular), usada na Home. */
+  /** Nome acessível da composição da Home (computador na versão compacta e celular). */
+  homeImageLabel:
+    'Demonstração conceitual de um site imobiliário: no computador, a página inicial com uma foto em destaque e a busca de imóveis; no celular, a página de um imóvel com fotos, características e botões de contato.',
+  /** Nome acessível da miniatura (só o celular). */
   phoneLabel:
     'Demonstração conceitual de um site imobiliário no celular: a página de um imóvel com fotos, características e botões de contato.',
   imageLabel:
@@ -171,29 +185,35 @@ export const realEstateIssues = {
   items: [
     {
       title: 'Aparência desatualizada',
+      icon: 'clock',
       description:
         'O visual envelheceu e já não transmite a confiança que a imobiliária construiu.',
     },
     {
       title: 'Difícil de usar no celular',
+      icon: 'smartphone',
       description:
         'Textos pequenos, botões apertados e páginas que não se ajustam à tela, justamente onde muita gente procura imóveis.',
     },
     {
       title: 'Imóveis pouco valorizados',
+      icon: 'image',
       description: 'Fotos pequenas, informações espalhadas e anúncios que não despertam interesse.',
     },
     {
       title: 'Navegação confusa',
+      icon: 'map',
       description:
         'Quem visita não encontra com facilidade o tipo de imóvel ou a região que procura.',
     },
     {
       title: 'Contato escondido',
+      icon: 'phone',
       description: 'Falar com um corretor exige cliques demais, ou o caminho não fica claro.',
     },
     {
       title: 'Marca que não representa a empresa',
+      icon: 'badge-check',
       description:
         'A presença digital não reflete o padrão do atendimento e dos imóveis oferecidos.',
     },
@@ -210,46 +230,55 @@ export const realEstateSolutions = {
   items: [
     {
       title: 'Design moderno e profissional',
+      icon: 'palette',
       description:
         'Um visual atual e coerente, que transmite credibilidade desde o primeiro acesso.',
     },
     {
       title: 'Imóveis em destaque',
+      icon: 'house',
       description:
         'Páginas pensadas para apresentar fotos, características e diferenciais de cada imóvel com clareza.',
     },
     {
       title: 'Experiência no celular',
+      icon: 'smartphone',
       description: 'Leitura, fotos e botões ajustados a qualquer tamanho de tela.',
     },
     {
       title: 'Navegação intuitiva',
+      icon: 'mouse-pointer-click',
       description:
         'Uma organização que ajuda o visitante a encontrar o que procura com menos cliques.',
     },
     {
       title: 'Identidade visual',
+      icon: 'pen-tool',
       description:
         'Criação ou atualização da marca da imobiliária, para uma apresentação consistente em todos os canais.',
       service: 'identidade-visual',
     },
     {
       title: 'Contato facilitado',
+      icon: 'message-circle',
       description: 'Caminhos claros até o WhatsApp, o formulário ou o telefone da imobiliária.',
     },
     {
       title: 'SEO e visibilidade digital',
+      icon: 'search',
       description:
         'Estrutura técnica e conteúdo preparados para os buscadores, com indicadores que dá para acompanhar.',
       service: 'crescimento-e-visibilidade-digital',
     },
     {
       title: 'Landing pages para lançamentos',
+      icon: 'megaphone',
       description: 'Páginas focadas em um empreendimento ou campanha, com contato direto.',
       service: 'landing-pages',
     },
     {
       title: 'Soluções personalizadas',
+      icon: 'settings-2',
       description:
         'Escopo definido com você: do ajuste de um site existente a um site novo conectado ao sistema da imobiliária.',
     },
@@ -266,25 +295,30 @@ export const realEstateProcess = {
   steps: [
     {
       title: 'Conhecemos a imobiliária',
+      icon: 'building',
       description:
         'Conversamos sobre a empresa, o público e a presença digital atual: site, redes sociais e canais de contato.',
     },
     {
       title: 'Identificamos necessidades e oportunidades',
+      icon: 'scan-search',
       description: 'Avaliamos o que funciona, o que pode melhorar e o que faz sentido priorizar.',
     },
     {
       title: 'Apresentamos uma proposta personalizada',
+      icon: 'file-text',
       description:
         'Quando houver alinhamento, enviamos uma proposta com escopo, etapas, prazo e investimento definidos.',
     },
     {
       title: 'Desenvolvemos a solução',
+      icon: 'code-xml',
       description:
         'Com a proposta aceita, o contrato formalizado, a entrada confirmada e os materiais disponíveis, construímos em etapas, conforme o escopo aprovado.',
     },
     {
       title: 'Validamos e entregamos',
+      icon: 'rocket',
       description:
         'Revisamos com você, publicamos e explicamos como usar e manter o que foi entregue.',
     },

@@ -1,0 +1,27 @@
+---
+// Diferenciais da 55 Tech em cards 2 × 2 com ícone. Usado na Home (Sobre) e em /quem-somos/.
+// Textos em src/data/about.ts.
+import Card from './ui/Card.astro';
+import IconBadge from './ui/IconBadge.astro';
+import { differentiators } from '../data/about';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['@container', className]}>
+  <ul class="grid gap-4 sm:@min-[30rem]:grid-cols-2">
+    {differentiators.map((item) => (
+      <Card as="li" class="flex flex-col gap-4 p-6">
+        <IconBadge icon={item.icon} />
+        <div>
+          <h3 class="font-display text-lg font-bold">{item.title}</h3>
+          <p class="mt-2 leading-relaxed text-muted">{item.description}</p>
+        </div>
+      </Card>
+    ))}
+  </ul>
+</div>

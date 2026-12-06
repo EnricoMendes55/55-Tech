@@ -1,19 +1,23 @@
 ---
+// Seção Processo da Home (#processo): as etapas em linha (com conectores) e os formatos de trabalho.
 import Section from '../layout/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import ProcessSteps from '../ProcessSteps.astro';
 import WorkFormats from '../WorkFormats.astro';
 ---
 
-<Section id="processo" class="border-t border-surface/60">
+<Section id="processo" tone="spotlight" spacing="loose">
   <SectionHeading
     eyebrow="Processo"
     title="Como funciona, da primeira conversa à entrega."
     description="Um caminho simples, com escopo combinado antes de começar e sem surpresas no meio."
+    layout="split"
   />
 
-  <ProcessSteps class="mt-12 lg:@min-[58rem]:grid-cols-5" />
+  <ProcessSteps class="mt-14" />
 
-  <h3 class="mt-20 font-display text-2xl font-bold">Formatos de trabalho</h3>
-  <WorkFormats class="mt-6" />
+  <div class="mt-20 rounded-3xl border border-surface bg-midnight/30 p-6 sm:p-8">
+    <h3 class="font-display text-2xl font-bold">Formatos de trabalho</h3>
+    <WorkFormats class="mt-6" />
+  </div>
 </Section>

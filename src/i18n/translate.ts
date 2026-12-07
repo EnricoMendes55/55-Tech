@@ -39,7 +39,9 @@ export function translate<T>(base: T, overlay: unknown, path = ''): T {
   }
   if (Array.isArray(base)) {
     if (Array.isArray(overlay) && overlay.length !== base.length) {
-      throw new Error(`Tradução de "${path}" tem ${overlay.length} itens; o português tem ${base.length}.`);
+      throw new Error(
+        `Tradução de "${path}" tem ${overlay.length} itens; o português tem ${base.length}.`,
+      );
     }
     const items = overlay as unknown[] | undefined;
     return base.map((item, index) => translate(item, items?.[index], `${path}.${index}`)) as T;

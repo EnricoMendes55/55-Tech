@@ -60,6 +60,13 @@ export const ui = {
     /** Rótulo do mesmo pedido quando o assunto é a Auditoria Digital 55. */
     auditLabel: 'Solicitar a Auditoria',
   },
+  /** Pop-up aberto pelo botão do globo, no cabeçalho. */
+  preferences: {
+    title: 'Idioma e moeda',
+    language: 'Idioma',
+    currency: 'Moeda dos preços',
+    close: 'Fechar',
+  },
   price: {
     from: 'A partir de',
     switchLabel: 'Exibir valores em',

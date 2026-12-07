@@ -2,7 +2,10 @@
 // não envia nada a lugar nenhum. Os rótulos chegam prontos, no idioma da página.
 
 export interface QuoteMessageText {
-  fields: Record<'name' | 'company' | 'service' | 'deadline' | 'website' | 'need' | 'currency', string>;
+  fields: Record<
+    'name' | 'company' | 'service' | 'deadline' | 'website' | 'need' | 'currency',
+    string
+  >;
   origin: string;
   page: string;
 }

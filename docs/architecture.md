@@ -36,7 +36,9 @@ src/
     real-estate/        Fotos da demonstração de /imobiliarias/ (Unsplash; créditos em maintenance.md)
   styles/global.css     Tailwind, tokens da marca (@theme), utilitários e estilos base
   styles/motion.css     Movimento: tokens de tempo e distância, entradas do topo e abertura da marca
-  data/                 Conteúdo estruturado e tipado
+  i18n/                 Idiomas, endereços traduzidos e traduções (en/, es/)
+  views/                Corpo de cada página, comum aos três idiomas
+  data/                 Conteúdo estruturado e tipado (em português, a base das traduções)
     site.ts             Nome, slogan, descrição, contatos, atendimento, atuação, analytics e menu
     contactForm.ts      Textos do formulário de orçamento e da mensagem que ele prepara
     about.ts            Diferenciais (home e /quem-somos/)
@@ -98,6 +100,7 @@ src/
     privacidade.astro   Política de privacidade
     404.astro           Página não encontrada (noindex)
     robots.txt.ts       Gera o robots.txt apontando para o sitemap
+    en/, es/            As mesmas páginas em inglês e espanhol
 ```
 
 ## Fluxo
@@ -374,15 +377,29 @@ Planejada para as próximas fases, sujeita a aprovação a cada etapa:
 - `src/content/` + `src/content.config.ts` (Content Collections) para blog, cases e páginas de serviço.
 - Páginas: `/planos/`, `/cases/` e `/blog/`, quando houver conteúdo real (preços, clientes, artigos).
 
-## Outros idiomas (planejamento, nada implementado)
+## Idiomas e moedas (Fase 6)
 
-O domínio `.com` prevê a expansão internacional. Quando houver versões em inglês e espanhol:
+O site existe em português (raiz), inglês (`/en/`) e espanhol (`/es/`), sempre no mesmo domínio.
 
-- O português continua na raiz (`/`); as traduções ficam em subpastas: `/en/` e `/es/`, no mesmo
-  domínio. O Astro tem roteamento por idioma nativo (`i18n`, com `prefixDefaultLocale: false`).
-- Cada versão tem `lang` próprio e `og:locale`; `hreflang` (com reciprocidade e `x-default`) só
-  entra quando a página traduzida existir. Nada de páginas vazias.
-- Sem redirecionamento automático por IP ou idioma do navegador: no máximo um seletor visível.
-- Textos já ficam fora dos componentes (`src/data`, `src/content`), o que facilita traduzir.
-  Os caminhos em português (`/servicos/`) não mudam; as traduções podem ter caminhos próprios
-  (`/en/services/`).
+- **Textos.** O português de `src/data/` é a base. `src/i18n/en/` e `src/i18n/es/` têm só as
+  traduções, aplicadas por `translate()` (`src/i18n/translate.ts`): um texto sem tradução faz o
+  build falhar, então não há página com idioma misturado. Ícones, âncoras, caminhos, eventos e
+  contatos vêm sempre da base. Os serviços têm um Markdown por idioma
+  (`src/content/services/`, `.../en/` e `.../es/`, com o mesmo nome de arquivo).
+- **Leitura.** Componentes usam `useContent(Astro.url)`, que devolve o idioma e os textos.
+- **Endereços.** `src/i18n/routes.ts` traduz os caminhos (`/servicos/` → `/en/services/`,
+  `/es/servicios/`); as âncoras (`#contato`) são as mesmas nos três. Links internos usam
+  `link(caminhoEmPortugues, locale)`.
+- **Páginas.** O corpo de cada página está em `src/views/`; os arquivos de `src/pages/`,
+  `src/pages/en/` e `src/pages/es/` só escolhem a rota.
+- **SEO.** `lang`, `og:locale`, canonical próprio e `hreflang` recíproco com `x-default`. Sem
+  redirecionamento por IP ou idioma do navegador.
+- **404.** A integração `localized404` (`astro.config.mjs`) grava `dist/en/404.html` e
+  `dist/es/404.html`; a Cloudflare serve o `404.html` mais próximo.
+- **Preços.** `src/data/pricing.ts`, sem conversão por câmbio. O HTML traz as três moedas e o CSS
+  mostra a de `<html data-currency>`. Padrão: real em português, dólar em inglês e espanhol. A
+  escolha do visitante fica no `localStorage` (`currency-choice`), aplicada por um script inline
+  antes da pintura.
+- **Seletor.** `PreferencesButton` abre `PreferencesDialog` (um `<dialog>` nativo). O botão fica no
+  cabeçalho a partir de 768 px e no menu abaixo disso. Sem JavaScript, o botão e o seletor de
+  moeda somem; os links de idioma continuam no rodapé.

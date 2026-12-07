@@ -1,0 +1,13 @@
+---
+import ServiceView from '../../../views/ServiceView.astro';
+import type { ServiceEntry } from '../../../utils/services';
+import { getServicePaths } from '../../../utils/servicePaths';
+
+export const getStaticPaths = () => getServicePaths('es');
+
+interface Props {
+  entry: ServiceEntry;
+}
+---
+
+<ServiceView entry={Astro.props.entry} />

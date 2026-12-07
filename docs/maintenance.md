@@ -11,6 +11,17 @@ O site abre em http://localhost:4321/ e recarrega a cada alteração.
 
 ## Tarefas comuns
 
+**Mudar um texto** — o português continua em `src/data/` e `src/content/services/`. Depois de
+mudar, atualize a mesma chave em `src/i18n/en/` e `src/i18n/es/` (e o Markdown em
+`src/content/services/en/` e `es/`). Texto novo sem tradução faz o build falhar; texto alterado
+não avisa, então revise os três.
+
+**Preços** — `src/data/pricing.ts`: um valor por moeda (real, dólar e euro) para cada serviço.
+Não há conversão automática. Um serviço novo precisa dos três valores.
+
+**Página ou serviço novo** — além da página em português, registre o caminho traduzido em
+`src/i18n/routes.ts` e crie os arquivos em `src/pages/en/` e `src/pages/es/`.
+
 **Contatos e analytics** — `src/data/site.ts`.
 
 - `whatsapp`: só dígitos, com DDI e DDD (oficial: `5548996232174`). Vazio: os botões de contato
@@ -18,8 +29,9 @@ O site abre em http://localhost:4321/ e recarrega a cada alteração.
   `/contato/`.
 - `email`: vazio = não aparece no site.
 - `availability`: dias de atendimento e área de atuação, exibidos com os canais de contato.
-- `coverage` (exportação separada no mesmo arquivo): área de atuação. `label` aparece no rodapé ("Atuação em todo o Brasil.") e
-  `country` vai para o `areaServed` dos dados estruturados da organização.
+- `coverage` (exportação separada no mesmo arquivo): área de atuação. `label` aparece no rodapé
+  ("Atendimento no Brasil e no exterior.") e `area` vai para o `areaServed` dos dados
+  estruturados da organização.
 - `ga4Id`: vazio = sem analytics e sem banner de cookies. Preenchido, o banner aparece e o
   Google Analytics só carrega depois que o visitante aceita.
 - `cloudflareAnalyticsToken`: vazio = sem Cloudflare Web Analytics. Preenchido (token do painel
@@ -142,6 +154,10 @@ na pasta do projeto, depois do `npm install`, porque o modelo usa as fontes de `
 ```bash
 node tools/hero/render.mjs
 ```
+
+O comando gera as três versões (`hero-devices.png`, `-en.png` e `-es.png`). Os textos em inglês
+e espanhol das telas ficam em `tools/hero/texts.mjs`; ao mudar um texto no modelo, mude a chave
+correspondente lá (o script para com erro se não encontrar).
 
 O script abre o modelo no Chrome sem janela, espera as fontes, recorta o palco (`#stage`) com
 fundo transparente em 2× e grava o PNG (1700 × 1224 px). Para outro Chrome, use a variável

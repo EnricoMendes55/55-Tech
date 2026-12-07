@@ -19,7 +19,9 @@ const codes = Object.keys(currencies) as Currency[];
   aria-label={price.switchLabel}
   class:list={['currency-switch flex flex-wrap items-center justify-between gap-3', className]}
 >
-  <span class="text-muted" aria-hidden="true">{price.switchLabel}</span>
+  <span class="text-muted" aria-hidden="true">
+    {price.switchLabel}
+  </span>
   <span class="inline-flex gap-1 rounded-full border border-stroke bg-deep-black/60 p-1">
     {codes.map((code) => (
       <button

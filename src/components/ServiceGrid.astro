@@ -61,13 +61,7 @@ const auditRequestHref = getQuoteHref(locale, serviceKey(audit), { onHome });
     </div>
     <div class="flex shrink-0 flex-col items-start gap-3 lg:items-center">
       <Price service={serviceKey(audit)} class="mb-1 lg:text-center" />
-      <Button
-        href={auditRequestHref}
-        event={quoteEvent}
-        icon="arrow-right"
-        iconPosition="end"
-        wrap
-      >
+      <Button href={auditRequestHref} event={quoteEvent} icon="arrow-right" iconPosition="end" wrap>
         {quote.auditLabel}
       </Button>
       <a

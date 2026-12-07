@@ -9,6 +9,7 @@ import monoFont from '@fontsource/space-mono/files/space-mono-latin-400-normal.w
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import PreferencesDialog from '../components/PreferencesDialog.astro';
 import BrandIntro from '../components/layout/BrandIntro.astro';
 import BrandIntroScript from '../components/layout/BrandIntroScript.astro';
 import MotionScript from '../components/layout/MotionScript.astro';
@@ -149,6 +150,7 @@ const jsonLd = {
       <slot />
     </main>
     <Footer showForm={footerForm} joined={joinFooter} />
+    <PreferencesDialog />
     <ConsentBanner />
     <script>
       import { initCurrency } from '../scripts/currency';

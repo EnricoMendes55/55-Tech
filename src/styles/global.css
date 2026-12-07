@@ -16,10 +16,11 @@ html[data-currency='EUR'] [data-price='EUR'] {
   display: inline;
 }
 
-/* Sem JavaScript o seletor de moeda não funciona: some. */
+/* Sem JavaScript os controles de moeda e o pop-up não funcionam: somem (o rodapé tem os idiomas). */
 @media (scripting: none) {
-  .currency-switch {
-    display: none;
+  .currency-switch,
+  .needs-js {
+    display: none !important;
   }
 }
 

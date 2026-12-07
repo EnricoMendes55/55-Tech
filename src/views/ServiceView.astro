@@ -117,7 +117,9 @@ const serviceJsonLd = {
           )}
           {combinedServices.length > 0 && (
             <div class="mt-5 border-t border-surface pt-5">
-              <p class="font-mono text-xs tracking-widest text-lavender uppercase">{page.combinesWith}</p>
+              <p class="font-mono text-xs tracking-widest text-lavender uppercase">
+                {page.combinesWith}
+              </p>
               <ul class="mt-3 space-y-1">
                 {combinedServices.map((service) => (
                   <li>

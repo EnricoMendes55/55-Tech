@@ -19,12 +19,8 @@ const page = t.pages.notFoundPage;
     <Container class="relative flex flex-col items-center py-24 text-center sm:py-32">
       <IconBadge icon="compass" size="xl" />
       <p class="text-brand-gradient mt-8 font-display text-7xl font-bold sm:text-8xl">404</p>
-      <h1 class="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-        {page.title}
-      </h1>
-      <p class="mt-4 max-w-md text-lg text-muted">
-        {page.description}
-      </p>
+      <h1 class="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">{page.title}</h1>
+      <p class="mt-4 max-w-md text-lg text-muted">{page.description}</p>
       <div class="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4">
         <Button href={link('/', locale)} icon="house" wrap>
           {page.home}

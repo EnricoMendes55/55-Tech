@@ -4,6 +4,7 @@
 import Button from './ui/Button.astro';
 import Icon from './ui/Icon.astro';
 import Container from './layout/Container.astro';
+import PreferencesButton from './PreferencesButton.astro';
 import { useContent } from '../i18n/content';
 import { getDirectContact, getQuoteHref, quoteEvent } from '../utils/contact';
 import { getPageName } from '../utils/pages';
@@ -55,6 +56,9 @@ const featured = navigation.find((item) => item.featured);
         </a>
       </li>
     )}
+    <li class="py-2 md:@min-[46rem]:hidden">
+      <PreferencesButton full class="flex w-full py-3" />
+    </li>
     <li class="mt-2 flex flex-col items-start gap-1 border-t border-surface/60 pt-4">
       <Button href={quoteHref} event={quoteEvent} icon="message-circle" wrap>
         {ui.quote.label}

@@ -45,7 +45,9 @@ const { process } = t.pages.homeSections;
           {page.storyTitle}
         </h2>
         <div class="mt-6 space-y-4 text-lg leading-relaxed text-muted">
-          {page.intro.map((paragraph) => <p>{paragraph}</p>)}
+          {page.intro.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
         </div>
         <blockquote class="border-brand-gradient my-10 flex gap-4 rounded-2xl p-6 [--fill:var(--color-deep-black)] sm:p-8">
           <Icon name="quote" class="mt-1 size-6 text-lavender" />
@@ -54,7 +56,9 @@ const { process } = t.pages.homeSections;
           </p>
         </blockquote>
         <div class="space-y-4 text-lg leading-relaxed text-muted">
-          {page.closing.map((paragraph) => <p>{paragraph}</p>)}
+          {page.closing.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
         </div>
         <p class="mt-8">
           <a

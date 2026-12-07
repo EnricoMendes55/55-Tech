@@ -29,7 +29,10 @@ const { cards } = t.ui;
     <p class="font-mono text-sm text-lavender">{number}</p>
   </div>
   <Heading class="mt-6 font-display text-xl font-bold tracking-tight sm:text-[1.375rem]">
-    <a href={link(servicePath(service), locale)} class="after:absolute after:inset-0 after:rounded-2xl">
+    <a
+      href={link(servicePath(service), locale)}
+      class="after:absolute after:inset-0 after:rounded-2xl"
+    >
       {title}
     </a>
   </Heading>
@@ -43,7 +46,10 @@ const { cards } = t.ui;
     </p>
   )}
   <Price service={serviceKey(service)} class="mt-auto pt-6" />
-  <p class="mt-5 flex items-center gap-1.5 border-t border-surface pt-5 text-sm font-bold text-cyan" aria-hidden="true">
+  <p
+    class="mt-5 flex items-center gap-1.5 border-t border-surface pt-5 text-sm font-bold text-cyan"
+    aria-hidden="true"
+  >
     {cards.more}
     <Icon
       name="arrow-right"

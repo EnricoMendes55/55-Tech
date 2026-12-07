@@ -8,7 +8,8 @@ export type ServiceEntry = CollectionEntry<'services'>;
 /** Nome do arquivo sem o idioma: é a identificação do serviço em todos os idiomas. */
 export const serviceKey = (entry: { id: string }) => entry.id.split('/').at(-1) as string;
 
-const entryLocale = (entry: { id: string }) => (entry.id.includes('/') ? entry.id.split('/')[0] : 'pt');
+const entryLocale = (entry: { id: string }) =>
+  entry.id.includes('/') ? entry.id.split('/')[0] : 'pt';
 
 const byOrder = (a: ServiceEntry, b: ServiceEntry) => a.data.order - b.data.order;
 

@@ -235,18 +235,21 @@ const fieldClass =
       if (!form.reportValidity()) return;
 
       const currency = document.documentElement.dataset.currency ?? '';
-      const message = buildQuoteMessage({
-        opening: select.selectedOptions[0].dataset.opening ?? '',
-        name: value('name'),
-        company: value('company'),
-        service: value('interest'),
-        deadline: value('deadline'),
-        website: value('website'),
-        need: value('need'),
-        // Quem vê os preços em dólar ou euro leva a preferência no pedido.
-        currency: ['USD', 'EUR'].includes(currency) ? currency : '',
-        page,
-      }, text.message);
+      const message = buildQuoteMessage(
+        {
+          opening: select.selectedOptions[0].dataset.opening ?? '',
+          name: value('name'),
+          company: value('company'),
+          service: value('interest'),
+          deadline: value('deadline'),
+          website: value('website'),
+          need: value('need'),
+          // Quem vê os preços em dólar ou euro leva a preferência no pedido.
+          currency: ['USD', 'EUR'].includes(currency) ? currency : '',
+          page,
+        },
+        text.message,
+      );
 
       window.open(getWhatsAppUrl(message), '_blank', 'noopener');
       trackEvent('contact_form_submit', { interest: value('interest') });

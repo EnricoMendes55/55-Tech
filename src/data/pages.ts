@@ -11,7 +11,8 @@ export const homeSections = {
   process: {
     eyebrow: 'Processo',
     title: 'Como funciona, da primeira conversa à entrega.',
-    description: 'Um caminho simples, com escopo combinado antes de começar e sem surpresas no meio.',
+    description:
+      'Um caminho simples, com escopo combinado antes de começar e sem surpresas no meio.',
     formatsTitle: 'Formatos de trabalho',
   },
   about: {

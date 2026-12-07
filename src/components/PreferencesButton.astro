@@ -1,0 +1,39 @@
+---
+// Botão que abre o pop-up de idioma e moeda: globo, idioma atual e, com espaço, a moeda.
+import Icon from './ui/Icon.astro';
+import { currencies } from '../data/pricing';
+import { useContent } from '../i18n/content';
+import { locales, type Currency } from '../i18n/locales';
+
+interface Props {
+  class?: string;
+  /** true no menu do celular: mostra o texto "Idioma e moeda" por extenso. */
+  full?: boolean;
+}
+
+const { class: className, full = false } = Astro.props;
+const { locale, t } = useContent(Astro.url);
+const { short } = locales[locale];
+const codes = Object.keys(currencies) as Currency[];
+---
+
+<button
+  type="button"
+  data-open-preferences
+  aria-haspopup="dialog"
+  aria-label={`${t.ui.preferences.title} (${short})`}
+  class:list={[
+    'needs-js items-center justify-center gap-2 rounded-full border border-stroke px-3.5 py-2.5 text-sm font-bold whitespace-nowrap text-ice transition hover:border-lavender hover:text-cyan',
+    className,
+  ]}
+>
+  <Icon name="globe" class="size-4" />
+  {full && <span>{t.ui.preferences.title}</span>}
+  <span>{short}</span>
+  <span class:list={[!full && 'hidden xl:inline']} aria-hidden="true">
+    ·{' '}
+    {codes.map((code) => (
+      <span data-price={code}>{currencies[code].symbol}</span>
+    ))}
+  </span>
+</button>

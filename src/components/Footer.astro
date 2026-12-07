@@ -9,8 +9,10 @@ import FooterColumns from './layout/FooterColumns.astro';
 import FooterCta from './layout/FooterCta.astro';
 import Icon from './ui/Icon.astro';
 import { useContent } from '../i18n/content';
+import { localeCodes, locales } from '../i18n/locales';
+import { canonicalPath } from '../i18n/routes';
 import { instagramUrl } from '../utils/contact';
-import { link } from '../utils/url';
+import { link, withoutBase } from '../utils/url';
 
 interface Props {
   showForm?: boolean;
@@ -21,6 +23,8 @@ const { showForm = false, joined = false } = Astro.props;
 const year = new Date().getFullYear();
 const { locale, t } = useContent(Astro.url);
 const { coverage, site, ui } = t;
+const path = canonicalPath(withoutBase(Astro.url.pathname));
+const languagePath = /^\/404\/?$/.test(path) ? '/' : path;
 ---
 
 <footer
@@ -56,7 +60,9 @@ const { coverage, site, ui } = t;
           data-event="instagram_click"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={ui.instagramLabel.replace('{name}', site.name).replace('{user}', site.instagram)}
+          aria-label={ui.instagramLabel
+            .replace('{name}', site.name)
+            .replace('{user}', site.instagram)}
           class="mt-6 inline-flex size-11 items-center justify-center rounded-full border border-stroke text-ice transition hover:border-lavender hover:text-cyan"
         >
           <Icon name="instagram" class="size-5" />
@@ -72,6 +78,21 @@ const { coverage, site, ui } = t;
       <p>
         © {year} {site.name}. {ui.rights}
       </p>
+      <ul class="flex flex-wrap gap-x-4" aria-label={ui.preferences.language}>
+        {localeCodes.map((code) => (
+          <li>
+            <a
+              href={link(languagePath, code)}
+              hreflang={locales[code].lang}
+              lang={locales[code].lang}
+              aria-current={code === locale ? 'true' : undefined}
+              class="inline-block py-1 transition hover:text-ice aria-[current]:text-cyan"
+            >
+              {locales[code].name}
+            </a>
+          </li>
+        ))}
+      </ul>
       {site.ga4Id && (
         <button type="button" data-open-consent class="py-1 transition hover:text-ice">
           {ui.cookiePreferences}

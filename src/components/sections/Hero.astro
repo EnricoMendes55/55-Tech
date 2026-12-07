@@ -9,7 +9,9 @@
 // --enter-i), cada um como um bloco; a composição de dispositivos vem da direita, em paralelo, como
 // uma imagem só; os diferenciais sobem em sequência. Só atributos: o layout é o da Fase 5.2.
 import { Picture } from 'astro:assets';
-import heroDevices from '../../assets/hero/hero-devices.png';
+import heroDevicesPt from '../../assets/hero/hero-devices.png';
+import heroDevicesEn from '../../assets/hero/hero-devices-en.png';
+import heroDevicesEs from '../../assets/hero/hero-devices-es.png';
 import Button from '../ui/Button.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import Icon from '../ui/Icon.astro';
@@ -22,6 +24,8 @@ import { getQuoteHref, quoteEvent } from '../../utils/contact';
 const { locale, t } = useContent(Astro.url);
 const { homeHero: hero, ui } = t;
 const quoteHref = getQuoteHref(locale, undefined, { onHome: true });
+// A imagem tem textos dentro: uma versão por idioma (tools/hero/render.mjs).
+const heroDevices = { pt: heroDevicesPt, en: heroDevicesEn, es: heroDevicesEs }[locale];
 ---
 
 <section class="relative overflow-hidden">

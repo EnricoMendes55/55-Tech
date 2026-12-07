@@ -12,7 +12,13 @@ import { afterRequestSteps, negotiationNote, steps, workFormats } from '../data/
 import * as realEstate from '../data/realEstate';
 import { coverage, navigation, site } from '../data/site';
 import { integratedSolutions } from '../data/solutions';
-import { members, showBusinessPartner, teamPreview, teamSection, visibleMembers } from '../data/team';
+import {
+  members,
+  showBusinessPartner,
+  teamPreview,
+  teamSection,
+  visibleMembers,
+} from '../data/team';
 import { ui } from '../data/ui';
 import { withoutBase } from '../utils/url';
 import { getLocale, type Locale } from './locales';

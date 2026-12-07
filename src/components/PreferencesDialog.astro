@@ -1,0 +1,119 @@
+---
+// Pop-up "Idioma e moeda", aberto por qualquer botão com data-open-preferences (cabeçalho e menu).
+// É um <dialog> nativo: prende o foco, fecha com Esc e devolve o foco ao botão. O idioma é um link
+// para a mesma página no outro idioma; a moeda usa os mesmos botões do seletor dos preços.
+import Icon from './ui/Icon.astro';
+import { currencies } from '../data/pricing';
+import { useContent } from '../i18n/content';
+import { localeCodes, locales, type Currency } from '../i18n/locales';
+import { canonicalPath } from '../i18n/routes';
+import { link, withoutBase } from '../utils/url';
+
+const { locale, t } = useContent(Astro.url);
+const { preferences, price } = t.ui;
+const path = canonicalPath(withoutBase(Astro.url.pathname));
+// A 404 não existe como página nos outros idiomas: leva ao início de cada um.
+const target = /^\/404\/?$/.test(path) ? '/' : path;
+const codes = Object.keys(currencies) as Currency[];
+
+const titleClass = 'font-mono text-xs tracking-[0.2em] text-lavender uppercase';
+const optionClass =
+  'flex min-h-16 flex-col items-center justify-center gap-1 rounded-2xl border border-stroke/80 bg-deep-black/50 px-2 py-3 text-center text-sm text-muted transition hover:border-lavender hover:text-ice';
+---
+
+<dialog
+  id="preferences"
+  aria-labelledby="preferences-title"
+  class="preferences-dialog m-auto w-[min(30rem,calc(100%-2rem))] rounded-3xl border border-stroke bg-midnight p-6 text-ice shadow-[0_40px_120px_-30px_var(--color-violet)] backdrop:bg-deep-black/75 backdrop:backdrop-blur-sm sm:p-8"
+>
+  <div class="flex items-start justify-between gap-4">
+    <h2 id="preferences-title" class="font-display text-2xl font-bold">
+      {preferences.title}
+    </h2>
+    <form method="dialog">
+      <button
+        class="flex size-10 items-center justify-center rounded-full border border-stroke text-ice transition hover:border-lavender hover:text-cyan"
+        aria-label={preferences.close}
+      >
+        <Icon name="plus" class="size-5 rotate-45" />
+      </button>
+    </form>
+  </div>
+
+  <h3 class:list={[titleClass, 'mt-6']}>{preferences.language}</h3>
+  <ul class="mt-3 grid grid-cols-3 gap-2">
+    {localeCodes.map((code) => (
+      <li class="grid">
+        <a
+          href={link(target, code)}
+          hreflang={locales[code].lang}
+          lang={locales[code].lang}
+          data-language-link
+          aria-current={code === locale ? 'true' : undefined}
+          class:list={[
+            optionClass,
+            'aria-[current]:border-cyan aria-[current]:bg-surface aria-[current]:text-ice',
+          ]}
+        >
+          <span class="font-display text-lg font-bold">{locales[code].short}</span>
+          <span>{locales[code].name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h3 class:list={[titleClass, 'mt-6']}>{preferences.currency}</h3>
+  <div class="mt-3 grid grid-cols-3 gap-2">
+    {codes.map((code) => (
+      <button
+        type="button"
+        data-set-currency={code}
+        aria-pressed="false"
+        class:list={[
+          optionClass,
+          'aria-pressed:border-cyan aria-pressed:bg-surface aria-pressed:text-ice',
+        ]}
+      >
+        <span class="font-display text-lg font-bold">{currencies[code].symbol}</span>
+        <span>{price.names[code]}</span>
+      </button>
+    ))}
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#preferences');
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    if (target.closest('[data-open-preferences]')) dialog?.showModal();
+    // Clique no fundo escurecido (fora da caixa) fecha.
+    else if (target === dialog) {
+      const box = dialog.getBoundingClientRect();
+      const { clientX: x, clientY: y } = event as MouseEvent;
+      if (x < box.left || x > box.right || y < box.top || y > box.bottom) dialog.close();
+    }
+  });
+
+  // Ao trocar de idioma, mantém o serviço já escolhido (?servico=) e a seção aberta (#).
+  document.querySelectorAll<HTMLAnchorElement>('[data-language-link]').forEach((anchor) => {
+    anchor.addEventListener('click', () => {
+      anchor.search = location.search;
+      anchor.hash = location.hash;
+    });
+  });
+</script>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .preferences-dialog[open] {
+      animation: preferences-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  @keyframes preferences-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+</style>

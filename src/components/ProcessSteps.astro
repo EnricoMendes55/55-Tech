@@ -30,7 +30,10 @@ const columns: Record<number, string> = {
   com letra ampliada, as etapas continuam na linha do tempo vertical em vez de se sobreporem.
 -->
 <div class:list={['@container', className]}>
-  <ol class:list={['grid', horizontal && ['lg:@min-[58rem]:gap-x-6', columns[items.length]]]}>
+  <ol
+    data-reveal-group="up"
+    class:list={['grid', horizontal && ['lg:@min-[58rem]:gap-x-6', columns[items.length]]]}
+  >
     {items.map((step, index) => {
       const isLast = index === items.length - 1;
       return (

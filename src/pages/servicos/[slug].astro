@@ -88,7 +88,7 @@ const serviceJsonLd = {
 
   <Container class="py-16 sm:py-20">
     <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
-      <Prose class="max-w-reading">
+      <Prose class="max-w-reading" data-reveal="left">
         <Content />
         {relatedLink && (
           <p>
@@ -98,7 +98,10 @@ const serviceJsonLd = {
       </Prose>
 
       <aside class="lg:sticky lg:top-28 lg:self-start">
-        <div class="border-brand-gradient rounded-2xl p-6 shadow-[0_30px_60px_-40px_var(--color-violet)] sm:p-7">
+        <div
+          data-reveal="right"
+          class="border-brand-gradient rounded-2xl p-6 shadow-[0_30px_60px_-40px_var(--color-violet)] sm:p-7"
+        >
           <p class="font-mono text-xs tracking-widest text-lavender uppercase">Objetivo</p>
           <p class="mt-2 text-lg leading-relaxed text-ice">{goal}</p>
           {deliverables.length > 0 && (
@@ -148,10 +151,11 @@ const serviceJsonLd = {
 
   <Section tone="band">
     <SectionHeading
+      data-reveal="left"
       eyebrow={isAudit ? 'Serviços' : 'Outros serviços'}
       title={isAudit ? 'O que a 55 Tech faz.' : 'Veja também.'}
     />
-    <ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <ul data-reveal-group="up" class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {otherServices.map((service) => (
         <li>
           <ServiceCard service={service} showGoal={false} />

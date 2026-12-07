@@ -31,14 +31,14 @@ import { url } from '../utils/url';
       <ContactChannels class="mt-10 border-t border-surface pt-8" />
     </div>
     {/* Âncora pública dos botões "Solicitar orçamento" (/contato/#formulario). */}
-    <div slot="aside" id="formulario" class="lg:self-start">
+    <div slot="aside" id="formulario" data-enter="right" class="[--enter-i:1] lg:self-start">
       <ContactForm />
     </div>
   </PageHero>
 
   <Section tone="alt">
     <div class="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-      <div>
+      <div data-reveal="left">
         <SectionHeading
           eyebrow="Depois da solicitação"
           title="O que acontece em seguida."

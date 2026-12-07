@@ -18,7 +18,7 @@ const contact = getContactWithMessage(realEstateWhatsAppMessage);
   spacing="loose"
   class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16"
 >
-  <div>
+  <div data-reveal="left">
     <SectionHeading
       eyebrow={content.eyebrow}
       title={content.title}
@@ -57,5 +57,5 @@ const contact = getContactWithMessage(realEstateWhatsAppMessage);
     )}
     <p class="mt-4 text-sm text-muted">{site.availability}</p>
   </div>
-  <ContactForm />
+  <ContactForm reveal="right" />
 </Section>

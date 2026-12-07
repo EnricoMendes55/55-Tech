@@ -44,7 +44,9 @@ import { getQuoteHref, quoteRequest } from '../../utils/contact';
   </PageHero>
 
   <Section spacing="compact">
-    <ServiceGrid headingTag="h2" />
+    <div data-reveal-group="up" data-reveal-items=":scope > ul > li, :scope > aside">
+      <ServiceGrid headingTag="h2" />
+    </div>
   </Section>
 
   <StartGuide />
@@ -53,6 +55,7 @@ import { getQuoteHref, quoteRequest } from '../../utils/contact';
 
   <Section tone="alt">
     <SectionHeading
+      data-reveal="left"
       eyebrow="Formatos de trabalho"
       title="Do projeto pontual ao acompanhamento contínuo."
       description="Cada serviço pode ser contratado no formato que faz mais sentido para o momento da sua empresa."

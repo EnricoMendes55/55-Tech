@@ -8,6 +8,7 @@ import WorkFormats from '../WorkFormats.astro';
 
 <Section id="processo" tone="spotlight" spacing="loose">
   <SectionHeading
+    data-reveal="left"
     eyebrow="Processo"
     title="Como funciona, da primeira conversa à entrega."
     description="Um caminho simples, com escopo combinado antes de começar e sem surpresas no meio."
@@ -17,7 +18,9 @@ import WorkFormats from '../WorkFormats.astro';
   <ProcessSteps class="mt-14" />
 
   <div class="mt-20 rounded-3xl border border-surface bg-midnight/30 p-6 sm:p-8">
-    <h3 class="font-display text-2xl font-bold">Formatos de trabalho</h3>
+    <h3 data-reveal="left" class="font-display text-2xl font-bold">
+      Formatos de trabalho
+    </h3>
     <WorkFormats class="mt-6" />
   </div>
 </Section>

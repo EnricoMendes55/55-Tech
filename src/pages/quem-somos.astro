@@ -26,7 +26,12 @@ import { url } from '../utils/url';
     title="Tecnologia a serviço do negócio."
     description="A 55 Tech une estratégia, design e desenvolvimento para que cada entrega resolva um problema real da sua empresa."
   >
-    <div slot="aside" class="relative mx-auto hidden w-full max-w-sm lg:block" aria-hidden="true">
+    <div
+      slot="aside"
+      data-enter="right"
+      class="[--enter-i:1] relative mx-auto hidden w-full max-w-sm lg:block"
+      aria-hidden="true"
+    >
       <div class="absolute inset-[-15%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-violet)_34%,transparent),transparent)]"></div>
       <Image src={logo} alt="" width={448} class="relative h-auto w-full" />
     </div>
@@ -34,7 +39,7 @@ import { url } from '../utils/url';
 
   <Container class="py-16 sm:py-24">
     <div class="grid gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
-      <div>
+      <div data-reveal="left">
         <h2 class="font-display text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
           Tecnologia com propósito. Projetos com atenção de verdade.
         </h2>
@@ -79,7 +84,9 @@ import { url } from '../utils/url';
       </div>
 
       <div>
-        <h2 class="font-display text-2xl font-bold">O que nos guia</h2>
+        <h2 data-reveal="right" class="font-display text-2xl font-bold">
+          O que nos guia
+        </h2>
         <Differentiators class="mt-6" />
       </div>
     </div>
@@ -89,6 +96,7 @@ import { url } from '../utils/url';
 
   <Section tone="alt" spacing="loose">
     <SectionHeading
+      data-reveal="left"
       eyebrow="Processo"
       title="Como funciona, da primeira conversa à entrega."
       description="Um caminho simples, com escopo combinado antes de começar e sem surpresas no meio."

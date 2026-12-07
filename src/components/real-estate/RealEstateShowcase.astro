@@ -12,22 +12,30 @@ import { demoDisclaimer, realEstateShowcase as content } from '../../data/realEs
 
 <Section id={content.anchor} tone="spotlight" spacing="loose">
   <SectionHeading
+    data-reveal="left"
     eyebrow={content.eyebrow}
     title={content.title}
     description={content.description}
   />
 
-  <p class="mt-8 inline-flex max-w-full items-start gap-3 rounded-2xl border border-stroke bg-deep-black/60 px-4 py-3 text-sm text-ice">
+  <p
+    data-reveal="left"
+    class="mt-8 inline-flex max-w-full items-start gap-3 rounded-2xl border border-stroke bg-deep-black/60 px-4 py-3 text-sm text-ice"
+  >
     <Icon name="eye" class="mt-px size-4 text-cyan" />
     <span class="min-w-0">{demoDisclaimer}</span>
   </p>
 
   <div role="img" aria-label={content.imageLabel} class="relative mt-10 select-none">
     <div aria-hidden="true">
-      <div class="lg:pr-[16%]">
+      <div data-reveal="right" class="lg:pr-[16%]">
         <DemoDesktop />
       </div>
-      <div class="mx-auto mt-10 w-[72%] max-w-[18rem] lg:absolute lg:right-0 lg:-bottom-10 lg:mt-0 lg:w-[24%] lg:max-w-none">
+      <div
+        data-reveal="up"
+        data-reveal-order="1"
+        class="mx-auto mt-10 w-[72%] max-w-[18rem] lg:absolute lg:right-0 lg:-bottom-10 lg:mt-0 lg:w-[24%] lg:max-w-none"
+      >
         <DemoPhone />
       </div>
     </div>

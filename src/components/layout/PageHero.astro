@@ -6,7 +6,8 @@
 //   uma composição decorativa;
 // - `icon`: selo ao lado da etiqueta (páginas de serviço); com "aside", só aparece enquanto o
 //   elemento da direita está abaixo do texto (o emblema do serviço já mostra o ícone);
-// - `variant="simple"`: sem brilho e com título menor, para páginas de leitura (Privacidade).
+// - `variant="simple"`: sem brilho, título menor e sem movimento, para leitura (Privacidade).
+// O elemento do slot "aside" leva data-enter="right" em quem o fornece.
 import Breadcrumbs from './Breadcrumbs.astro';
 import Container from './Container.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
@@ -40,9 +41,11 @@ const {
 const hasAside = Astro.slots.has('aside');
 const hasActions = Astro.slots.has('default');
 const simple = variant === 'simple';
+// Entrada no carregamento (camada de movimento); a variante de leitura não se move.
+const enter = simple ? undefined : 'left';
 ---
 
-<section class="relative overflow-hidden border-b border-surface/60">
+<section data-page-hero class="relative overflow-hidden border-b border-surface/60">
   {!simple && <HeroBackdrop variant="page" />}
   <Container
     width={width}
@@ -58,7 +61,7 @@ const simple = variant === 'simple';
       ]}
     >
       <div class="max-w-3xl">
-        <div class="flex items-center gap-4">
+        <div data-enter={enter} class="flex items-center gap-4">
           {icon && (
             <IconBadge
               icon={icon}
@@ -70,8 +73,9 @@ const simple = variant === 'simple';
           <Eyebrow>{eyebrow}</Eyebrow>
         </div>
         <h1
+          data-enter={enter}
           class:list={[
-            'mt-5 font-display font-bold tracking-tight text-balance',
+            '[--enter-i:1] mt-5 font-display font-bold tracking-tight text-balance',
             simple
               ? 'text-4xl leading-tight sm:text-[2.75rem]'
               : 'text-[2.4rem] leading-[1.06] sm:text-5xl lg:text-[3.4rem]',
@@ -81,12 +85,15 @@ const simple = variant === 'simple';
           {titleHighlight && <span class="text-brand-gradient">{titleHighlight}</span>}
         </h1>
         {description && (
-          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">
+          <p
+            data-enter={enter}
+            class="[--enter-i:2] mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed"
+          >
             {description}
           </p>
         )}
         {hasActions && (
-          <div class="mt-9 flex flex-wrap gap-3 sm:gap-4">
+          <div data-enter={enter} class="[--enter-i:3] mt-9 flex flex-wrap gap-3 sm:gap-4">
             <slot />
           </div>
         )}

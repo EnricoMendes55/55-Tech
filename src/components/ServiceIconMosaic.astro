@@ -7,7 +7,11 @@ import { getServices } from '../utils/services';
 const services = await getServices();
 ---
 
-<div class="relative mx-auto hidden w-full max-w-md lg:block" aria-hidden="true">
+<div
+  data-enter="right"
+  class="[--enter-i:1] relative mx-auto hidden w-full max-w-md lg:block"
+  aria-hidden="true"
+>
   <div class="absolute inset-[-10%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-violet)_30%,transparent),transparent)]"></div>
   <ul class="relative grid grid-cols-3 gap-4">
     {services.map((service, index) => (

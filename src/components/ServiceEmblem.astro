@@ -11,7 +11,11 @@ interface Props {
 const { icon } = Astro.props;
 ---
 
-<div class="relative mx-auto hidden aspect-square w-full max-w-xs lg:block" aria-hidden="true">
+<div
+  data-enter="right"
+  class="[--enter-i:1] relative mx-auto hidden aspect-square w-full max-w-xs lg:block"
+  aria-hidden="true"
+>
   <div class="absolute inset-[-20%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-violet)_32%,transparent),transparent)]"></div>
   <div class="border-brand-gradient absolute inset-0 rotate-6 rounded-[3rem] opacity-40 [--fill:transparent]"></div>
   <div class="border-brand-gradient absolute inset-[9%] -rotate-3 rounded-[2.5rem] opacity-70 [--fill:var(--color-deep-black)]"></div>

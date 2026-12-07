@@ -15,7 +15,7 @@ const directContact = getDirectContact(await getPageName(Astro.url.pathname));
 
 <div class="bg-spotlight border-t border-surface/60">
   <Container class="grid gap-12 py-20 sm:py-24 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
-    <div>
+    <div data-reveal="left">
       <Eyebrow>{conversion.eyebrow}</Eyebrow>
       <h2 class="mt-4 font-display text-[2rem] leading-[1.1] font-bold tracking-tight text-balance sm:text-[2.6rem]">
         {conversion.title}
@@ -35,6 +35,6 @@ const directContact = getDirectContact(await getPageName(Astro.url.pathname));
         </a>
       </p>
     </div>
-    <ContactForm compact />
+    <ContactForm compact reveal="right" />
   </Container>
 </div>

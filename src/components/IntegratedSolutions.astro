@@ -20,11 +20,15 @@ const { onHome = false } = Astro.props;
   <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
     <div>
       <SectionHeading
+        data-reveal="left"
         eyebrow={content.eyebrow}
         title={content.title}
         description={content.description}
       />
-      <div class="mt-8 flex max-w-2xl gap-4 rounded-2xl border border-stroke/70 bg-midnight/50 p-5">
+      <div
+        data-reveal="left"
+        class="mt-8 flex max-w-2xl gap-4 rounded-2xl border border-stroke/70 bg-midnight/50 p-5"
+      >
         <Icon name="quote" class="mt-0.5 size-5 text-lavender" />
         <p class="leading-relaxed text-ice">
           <span class="mb-1 block font-mono text-xs tracking-widest text-lavender uppercase">
@@ -33,7 +37,9 @@ const { onHome = false } = Astro.props;
           {content.example}
         </p>
       </div>
-      <p class="mt-6 max-w-2xl text-sm leading-relaxed text-muted">{content.scopeNote}</p>
+      <p data-reveal="left" class="mt-6 max-w-2xl text-sm leading-relaxed text-muted">
+        {content.scopeNote}
+      </p>
     </div>
 
     <!--
@@ -42,8 +48,14 @@ const { onHome = false } = Astro.props;
       fica estreito em relação à letra (menos de 15rem, com letra muito ampliada) eles quebram em
       vez de invadir o bloco vizinho.
     -->
-    <div class="@container relative overflow-hidden rounded-3xl border border-stroke/70 bg-[radial-gradient(28rem_18rem_at_50%_100%,color-mix(in_oklab,var(--color-violet)_24%,transparent),transparent_70%)] p-5 sm:p-8">
-      <ul class="grid grid-cols-3 gap-3 wrap-normal @max-[15rem]:wrap-break-word sm:gap-4">
+    <div
+      data-reveal="right"
+      class="@container relative overflow-hidden rounded-3xl border border-stroke/70 bg-[radial-gradient(28rem_18rem_at_50%_100%,color-mix(in_oklab,var(--color-violet)_24%,transparent),transparent_70%)] p-5 sm:p-8"
+    >
+      <ul
+        data-reveal-group="up"
+        class="grid grid-cols-3 gap-3 wrap-normal @max-[15rem]:wrap-break-word sm:gap-4"
+      >
         {content.diagram.nodes.map((node) => (
           <li class="flex flex-col items-center">
             <div class="surface-card flex w-full flex-col items-center gap-3 rounded-2xl border border-stroke/80 px-2 py-5 text-center">
@@ -59,14 +71,18 @@ const { onHome = false } = Astro.props;
         <span class="bg-brand-gradient absolute top-0 right-[calc((100%-2rem)/6)] left-[calc((100%-2rem)/6)] h-px" />
         <span class="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 bg-violet" />
       </div>
-      <p class="border-brand-gradient mx-auto flex max-w-sm items-center justify-center gap-2.5 rounded-full px-5 py-3 text-center font-mono text-xs tracking-widest text-ice uppercase shadow-[0_0_40px_-12px_var(--color-violet)] [--fill:var(--color-deep-black)]">
+      <p
+        data-reveal="up"
+        data-reveal-order="2"
+        class="border-brand-gradient mx-auto flex max-w-sm items-center justify-center gap-2.5 rounded-full px-5 py-3 text-center font-mono text-xs tracking-widest text-ice uppercase shadow-[0_0_40px_-12px_var(--color-violet)] [--fill:var(--color-deep-black)]"
+      >
         <Icon name={content.diagram.hubIcon} class="size-4 text-cyan" />
         {content.diagram.hub}
       </p>
     </div>
   </div>
 
-  <ul class="mt-16 grid gap-5 md:grid-cols-3">
+  <ul data-reveal-group="up" class="mt-16 grid gap-5 md:grid-cols-3">
     {content.benefits.map((benefit) => (
       <li class="flex gap-4 rounded-2xl border border-surface bg-midnight/30 p-5">
         <IconBadge icon={benefit.icon} size="sm" />

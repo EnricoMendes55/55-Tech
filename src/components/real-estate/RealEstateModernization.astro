@@ -15,7 +15,7 @@ const audit = await getAuditOffer();
 
 <Section id={content.anchor} spacing="loose">
   <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-    <div>
+    <div data-reveal="left">
       <SectionHeading
         eyebrow={content.eyebrow}
         title={content.title}
@@ -35,7 +35,7 @@ const audit = await getAuditOffer();
 
     <!-- Duas colunas só com espaço real para elas (letra ampliada: ver architecture.md). -->
     <div class="@container">
-      <ol class="grid grid-cols-1 gap-4 sm:@min-[34rem]:grid-cols-2">
+      <ol data-reveal-group="up" class="grid grid-cols-1 gap-4 sm:@min-[34rem]:grid-cols-2">
         {content.points.map((point) => (
           <Card as="li" class="flex flex-col gap-4 p-6">
             {point.icon && <IconBadge icon={point.icon} />}

@@ -41,8 +41,16 @@ const situations = guide.situations.map((item) => ({ ...item, ...resolve(item.ta
 <Section id={guide.anchor} tone="band" class="@container">
   <div class="grid grid-cols-1 gap-12 lg:@min-[60rem]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:@min-[60rem]:gap-16">
     <div class="lg:@min-[60rem]:sticky lg:@min-[60rem]:top-28 lg:@min-[60rem]:self-start">
-      <SectionHeading eyebrow={guide.eyebrow} title={guide.title} description={guide.description} />
-      <p class="mt-8 rounded-2xl border border-stroke/70 bg-deep-black/40 p-5 text-muted">
+      <SectionHeading
+        data-reveal="left"
+        eyebrow={guide.eyebrow}
+        title={guide.title}
+        description={guide.description}
+      />
+      <p
+        data-reveal="left"
+        class="mt-8 rounded-2xl border border-stroke/70 bg-deep-black/40 p-5 text-muted"
+      >
         {guide.closing.lead}{' '}
         <a
           href={getQuoteHref(undefined, { onHome })}
@@ -55,7 +63,7 @@ const situations = guide.situations.map((item) => ({ ...item, ...resolve(item.ta
       </p>
     </div>
 
-    <ul class="divide-y divide-surface border-y border-surface">
+    <ul data-reveal-group="right" class="divide-y divide-surface border-y border-surface">
       {situations.map((item) => (
         <li>
           <a

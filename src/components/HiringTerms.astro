@@ -11,12 +11,13 @@ import { url } from '../utils/url';
 
 <Section id="contratacao" spacing="loose">
   <SectionHeading
+    data-reveal="left"
     eyebrow={hiring.eyebrow}
     title={hiring.title}
     description={hiring.description}
     layout="split"
   />
-  <ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+  <ul data-reveal-group="up" class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
     {hiring.terms.map((term) => (
       <Card as="li" class="flex gap-4 p-6">
         <IconBadge icon={term.icon} />

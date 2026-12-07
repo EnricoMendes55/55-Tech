@@ -14,7 +14,7 @@ interface Props {
 const { headingTag: Heading = 'h4', class: className } = Astro.props;
 ---
 
-<ul class:list={['grid gap-5 md:grid-cols-3', className]}>
+<ul data-reveal-group="up" class:list={['grid gap-5 md:grid-cols-3', className]}>
   {workFormats.map((format) => (
     <Card as="li" class="flex flex-col gap-5 p-6">
       {format.icon && <IconBadge icon={format.icon} />}

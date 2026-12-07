@@ -23,8 +23,8 @@ const { eyebrow = faq.eyebrow, title = faq.title, items = faq.items } = Astro.pr
   spacing="loose"
   class="grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16"
 >
-  <SectionHeading eyebrow={eyebrow} title={title} />
-  <div class="space-y-3">
+  <SectionHeading data-reveal="left" eyebrow={eyebrow} title={title} />
+  <div data-reveal-group="up" class="space-y-3">
     {items.map((item) => (
       <details class="group surface-card rounded-2xl border border-stroke/70 transition open:border-lavender">
         <summary class="flex cursor-pointer list-none items-start justify-between gap-4 p-5 font-display text-lg font-bold sm:px-6 [&::-webkit-details-marker]:hidden">

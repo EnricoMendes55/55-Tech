@@ -10,6 +10,7 @@ import { realEstateIssues as content } from '../../data/realEstate';
 
 <Section id={content.anchor} tone="band">
   <SectionHeading
+    data-reveal="left"
     eyebrow={content.eyebrow}
     title={content.title}
     description={content.description}
@@ -18,7 +19,10 @@ import { realEstateIssues as content } from '../../data/realEstate';
 
   <!-- Colunas pela largura disponível em rem (letra ampliada: ver architecture.md). -->
   <div class="@container mt-12">
-    <ul class="grid grid-cols-1 gap-4 sm:@min-[34rem]:grid-cols-2 lg:@min-[58rem]:grid-cols-3">
+    <ul
+      data-reveal-group="up"
+      class="grid grid-cols-1 gap-4 sm:@min-[34rem]:grid-cols-2 lg:@min-[58rem]:grid-cols-3"
+    >
       {content.items.map((item) => (
         <Card as="li" class="p-6">
           <span class="flex size-10 items-center justify-center rounded-full bg-pink/10 text-pink">

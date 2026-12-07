@@ -21,6 +21,7 @@ function serviceHref(id: string): string {
 
 <Section id={content.anchor} spacing="loose">
   <SectionHeading
+    data-reveal="left"
     eyebrow={content.eyebrow}
     title={content.title}
     description={content.description}
@@ -28,7 +29,10 @@ function serviceHref(id: string): string {
 
   <!-- Colunas pela largura disponível em rem (letra ampliada: ver architecture.md). -->
   <div class="@container mt-12">
-    <ul class="grid grid-cols-1 gap-4 sm:@min-[34rem]:grid-cols-2 lg:@min-[58rem]:grid-cols-3">
+    <ul
+      data-reveal-group="up"
+      class="grid grid-cols-1 gap-4 sm:@min-[34rem]:grid-cols-2 lg:@min-[58rem]:grid-cols-3"
+    >
       {content.items.map((item) => (
         <Card as="li" class="flex flex-col p-6">
           {item.icon && <IconBadge icon={item.icon} />}
@@ -48,7 +52,10 @@ function serviceHref(id: string): string {
     </ul>
   </div>
 
-  <p class="mt-12 flex max-w-3xl gap-3 rounded-2xl border border-stroke/70 bg-midnight/40 p-5 text-sm leading-relaxed text-muted sm:p-6">
+  <p
+    data-reveal="up"
+    class="mt-12 flex max-w-3xl gap-3 rounded-2xl border border-stroke/70 bg-midnight/40 p-5 text-sm leading-relaxed text-muted sm:p-6"
+  >
     <Icon name="shield-check" class="mt-0.5 size-5 text-cyan" />
     <span class="min-w-0">{content.note}</span>
   </p>

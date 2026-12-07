@@ -23,15 +23,21 @@ const offers = hero.tags.map((tag, index) => ({ label: tag, icon: hero.tagIcons[
 
     <div class="mt-14 grid grid-cols-1 items-end gap-12 sm:mt-20 lg:@min-[60rem]:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:@min-[60rem]:gap-16">
       <div>
-        <Eyebrow>{hero.eyebrow}</Eyebrow>
-        <h1 class="mt-5 max-w-4xl font-display text-4xl leading-[1.06] font-bold tracking-tight text-balance sm:text-5xl lg:text-[3.6rem]">
+        <Eyebrow data-enter="left">{hero.eyebrow}</Eyebrow>
+        <h1
+          data-enter="left"
+          class="[--enter-i:1] mt-5 max-w-4xl font-display text-4xl leading-[1.06] font-bold tracking-tight text-balance sm:text-5xl lg:text-[3.6rem]"
+        >
           {hero.titleStart} <span class="text-brand-gradient">{hero.titleHighlight}</span>
         </h1>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ice/85 sm:text-xl sm:leading-relaxed">
+        <p
+          data-enter="left"
+          class="[--enter-i:2] mt-6 max-w-2xl text-lg leading-relaxed text-ice/85 sm:text-xl sm:leading-relaxed"
+        >
           {hero.description}
         </p>
 
-        <div class="mt-10 flex flex-wrap gap-3 sm:gap-4">
+        <div data-enter="left" class="[--enter-i:3] mt-10 flex flex-wrap gap-3 sm:gap-4">
           <Button
             href="#contato"
             event={quoteRequest.event}
@@ -58,7 +64,10 @@ const offers = hero.tags.map((tag, index) => ({ label: tag, icon: hero.tagIcons[
       </div>
 
       <!-- Ofertas num painel de vidro sobre a foto. -->
-      <ul class="grid gap-3 rounded-3xl border border-ice/15 bg-deep-black/55 p-5 backdrop-blur-md sm:p-6">
+      <ul
+        data-enter="right"
+        class="[--enter-i:1] grid gap-3 rounded-3xl border border-ice/15 bg-deep-black/55 p-5 backdrop-blur-md sm:p-6"
+      >
         {offers.map((offer) => (
           <li class="flex items-center gap-3.5 font-medium text-ice">
             <IconBadge icon={offer.icon} size="sm" />

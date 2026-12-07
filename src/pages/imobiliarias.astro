@@ -50,7 +50,12 @@ const serviceJsonLd = {
   <RealEstateSolutions />
 
   <Section id={process.anchor} tone="alt" spacing="loose">
-    <SectionHeading eyebrow={process.eyebrow} title={process.title} layout="split" />
+    <SectionHeading
+      data-reveal="left"
+      eyebrow={process.eyebrow}
+      title={process.title}
+      layout="split"
+    />
     <ProcessSteps items={process.steps} class="mt-14" />
     <p class="mt-12 max-w-3xl text-muted">
       {process.conditions}{' '}

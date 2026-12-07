@@ -1,5 +1,5 @@
 // Entradas dos elementos ao chegarem na tela, lidas de atributos nos componentes:
-//   data-reveal="left|right|up|scale|mask"   o próprio elemento entra;
+//   data-reveal="left|right|up"              o próprio elemento entra (desliza e ganha opacidade);
 //   data-reveal-group="up|left|right|..."    os filhos entram em sequência (escalonados);
 //   data-reveal-items=":scope > ul > li"     (opcional) quais filhos do grupo, por seletor.
 //
@@ -8,7 +8,7 @@
 // de esconder, `revealAll` mostra tudo de uma vez.
 import { revealTokens as t } from './config';
 
-type Kind = 'left' | 'right' | 'up' | 'scale' | 'mask';
+type Kind = 'left' | 'right' | 'up';
 
 interface Target {
   el: HTMLElement;
@@ -33,20 +33,6 @@ function frames(kind: Kind, mobile: boolean): Keyframe[] {
       return [
         { opacity: 0, transform: `translate3d(${side}px, 0, 0)` },
         { opacity: 1, transform: 'none' },
-      ];
-    case 'scale':
-      return [
-        { opacity: 0, transform: `translate3d(0, ${up / 2}px, 0) scale(0.94)` },
-        { opacity: 1, transform: 'none' },
-      ];
-    case 'mask':
-      return [
-        {
-          opacity: 0,
-          clipPath: 'inset(0 100% 0 0)',
-          transform: `translate3d(${-side / 3}px, 0, 0)`,
-        },
-        { opacity: 1, clipPath: 'inset(0 0% 0 0)', transform: 'none' },
       ];
     default:
       return [

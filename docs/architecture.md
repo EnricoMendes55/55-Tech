@@ -9,7 +9,6 @@
 | Tailwind CSS 4 (`@tailwindcss/vite`)            | Estilo por classes utilitárias, com os tokens da marca em `src/styles/global.css`.      |
 | `@astrojs/sitemap`                              | Gera `sitemap-index.xml` no build.                                                      |
 | Fontsource (Space Grotesk, Manrope, Space Mono) | Fontes servidas pelo próprio site, sem depender do Google Fonts.                        |
-| Lenis (MIT)                                     | Rolagem suave no computador (Fase 5.3); carregado só com mouse ou trackpad.             |
 | Prettier + plugins Astro e Tailwind             | Formatação automática; o plugin do Tailwind ordena as classes.                          |
 | Cloudflare Workers (só arquivos estáticos)      | Hospedagem em https://55techsolutions.com/, publicada a cada push na `main`.            |
 | Wrangler (`wrangler.jsonc`)                     | Configuração da hospedagem e servidor local idêntico ao da Cloudflare.                  |
@@ -55,7 +54,7 @@ src/
     BaseLayout.astro    <head> (SEO, Open Graph, JSON-LD), Header, Footer e banner
   components/
     layout/             Estrutura: Container, Section, PageHero, Breadcrumbs, Prose, as partes do
-                        rodapé (FooterCta, FooterColumns), BrandIntro (abertura da marca) e
+                        rodapé (FooterCta, FooterColumns), BrandIntro e BrandIntroScript (abertura da marca) e
                         MotionScript (carrega a camada de movimento)
     ui/                 Peças genéricas: Button, Card, Eyebrow, SectionHeading, Icon, IconBadge,
                         HeroBackdrop, CampaignBackdrop
@@ -82,8 +81,7 @@ src/
     quoteMessage.ts     buildQuoteMessage(): texto do pedido de orçamento para o WhatsApp
     needCounter.ts      Contador de caracteres do campo de necessidade (build e navegador)
     motion/             Camada de movimento (Fase 5.3): config.ts (chaves e valores), index.ts
-                        (decide o que ligar), reveal.ts (entradas na rolagem), parallax.ts
-                        (profundidade) e smoothScroll.ts (Lenis)
+                        (inicia e trata falhas) e reveal.ts (entradas na rolagem)
   utils/
     url.ts              url() prefixa links internos; getCurrentState() calcula o aria-current
     contact.ts          Pedido de orçamento (quoteRequest, getQuoteHref) e contato direto
@@ -190,10 +188,9 @@ src/
   ou `solucao-integrada`) deixa o assunto já selecionado; só vale um valor que corresponda
   exatamente a uma opção (`data-slug`), e qualquer outro mantém "Selecione uma opção".
 - `ConsentBanner.astro` + `scripts/analytics.ts`: banner de consentimento e carregamento do GA4.
-- `layout/BrandIntro.astro`: script em linha (no início do `<body>`) que decide se mostra a
-  abertura da marca e a encerra por interação; ver "Movimento".
-- `layout/MotionScript.astro` + `scripts/motion/`: entradas na rolagem, profundidade e rolagem
-  suave; ver "Movimento".
+- `layout/BrandIntroScript.astro`: script em linha no `<head>` que decide se mostra a abertura
+  da marca (`layout/BrandIntro.astro`, só a marcação) e a encerra por interação; ver "Movimento".
+- `layout/MotionScript.astro` + `scripts/motion/`: entradas na rolagem; ver "Movimento".
 
 ## Decisões
 
@@ -308,8 +305,10 @@ dispositivos, campanha para imobiliárias, rodapé com área de conversão e for
 
 ## Movimento (Fase 5.3, em desenvolvimento)
 
-Linguagem "precisão tecnológica": cada elemento vem de uma direção curta, desacelera longamente
-(curva `--ease-out-expo`) e se encaixa; a luz acende depois que a forma chega. Nada fica em loop.
+Linguagem "slide & fade" em cascata: cada elemento começa transparente e um pouco deslocado (pelo
+lado ou de baixo) e desliza até a posição original enquanto ganha opacidade, com a curva
+`cubic-bezier(0.22, 1, 0.36, 1)`. Só `transform` e `opacity`; nada fica em loop. Menos efeitos,
+bem executados: sem máscaras, desfoque animado, parallax ou rolagem suave por script.
 Ajustes e manutenção em `maintenance.md` ("Movimento").
 
 **Peças**
@@ -317,15 +316,19 @@ Ajustes e manutenção em `maintenance.md` ("Movimento").
 | Peça                               | O que faz                                                                                        |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------ |
 | `layout/BrandIntro.astro`          | Abertura da marca: logo oficial completa sobre o deep black, só na 1ª página da sessão           |
+| `layout/BrandIntroScript.astro`    | Script mínimo no `<head>`: decide se mostra a abertura, liga a logo e encerra por interação      |
 | `styles/motion.css`                | Tokens (tempos, curvas, distâncias), entradas do topo (`data-enter`) e a coreografia da abertura |
-| `scripts/motion/` (`MotionScript`) | Entradas na rolagem (`data-reveal`), profundidade (`data-parallax`) e rolagem suave (Lenis)      |
+| `scripts/motion/` (`MotionScript`) | Entradas na rolagem (`data-reveal`, `data-reveal-group`)                                         |
 
 **Decisões**
 
-- **Sem GSAP:** Web Animations API, IntersectionObserver e CSS fazem as entradas no compositor
-  do navegador, sem biblioteca. Só o Lenis (MIT, cerca de 6 KB comprimidos) foi adicionado, e
-  só é baixado no computador. Se um efeito futuro exigir o GSAP, ele entra por trás dos mesmos
-  atributos `data-*`, sem mudar os componentes.
+- **Sem bibliotecas:** CSS, Web Animations API e IntersectionObserver fazem as entradas no
+  compositor do navegador. Nenhuma dependência nova. Se um efeito futuro exigir o GSAP, ele
+  entra por trás dos mesmos atributos `data-*`, sem mudar os componentes.
+- **Rolagem nativa (revisão do Bloco A):** o Lenis e o parallax foram removidos. Medido no
+  Chrome, o Lenis atrasava a resposta da roda em cerca de 350 ms e passava a rolagem para a
+  thread principal (3 a 4 vezes mais trabalho por quadro); o parallax recalculava estilos a cada
+  quadro. Com a rolagem nativa, ela é feita pelo compositor e continua fluida com a página ocupada.
 - **Conteúdo visível por padrão:** o HTML e o CSS mostram tudo; o script esconde só o que está
   abaixo da tela ao iniciar. Se falhar, nada fica invisível (erros revelam tudo de uma vez). Um
   elemento que recebe foco pelo teclado aparece na hora.
@@ -333,23 +336,22 @@ Ajustes e manutenção em `maintenance.md` ("Movimento").
   porcentagem. Só aparece com JavaScript, sem movimento reduzido nem economia de dados, sem
   âncora no endereço e fora do voltar/avançar; é pulada se a logo não estiver pronta em 200 ms.
   Qualquer tecla, clique, toque ou roda encerra. A saída é uma animação CSS com uma trava de
-  1,1 s: mesmo que o script pare, a camada some sozinha. O topo é pintado por baixo da camada
-  com opacidade total e só se desloca, para não atrasar o LCP.
+  1,1 s: mesmo que o script pare, a camada some sozinha e o topo é liberado (animação
+  `intro-release` no `<html>` + consulta `@container style`). A logo sai antes de o topo entrar:
+  as duas coisas nunca aparecem juntas. A decisão fica no `<head>` (um script no meio do `<body>`
+  fazia o navegador pintar a página aos pedaços). A logo só é baixada nas visitas com abertura.
+- **Compositor:** cada elemento animado tem uma única animação, só de `transform` e `opacity`
+  (nada de `visibility` ou variáveis nas mesmas animações), para o navegador rodá-las fora da
+  thread principal. Preenchimento `backwards`: ao terminar, o elemento volta exatamente ao CSS
+  original (sem camada ou `transform` residual).
 - **Logo:** sempre o arquivo oficial (`assets/brand/logo-complete.png`), como uma única
   imagem. AVIF de qualidade 92 (cerca de 32 KB; diferença média de 1,6 em 255 nos pixels da
-  marca), com o PNG original sem recompressão para navegadores sem AVIF. Os efeitos (máscara,
-  opacidade, escala, reflexo e brilho) são externos e temporários; `mix-blend-mode: lighten`
+  marca), com o PNG original sem recompressão para navegadores sem AVIF. Os efeitos (opacidade,
+  escala de 0,96 a 1 e a linha de luz abaixo) são externos e temporários; `mix-blend-mode: lighten`
   funde o fundo quase preto do arquivo ao deep black sem alterar a marca.
-- **Rolagem suave:** o Lenis só liga com tela de 1024 px ou mais, mouse ou trackpad e sem
-  movimento reduzido; toque e teclado ficam nativos. Ele usa a rolagem nativa da página, então
-  `position: sticky`, Ctrl+F, foco e posição salva continuam funcionando. As âncoras ficam com
-  o navegador (`scroll-behavior: smooth` e `scroll-padding-top`), que atualiza o endereço e o
-  foco; o Lenis acompanha. O laço de animação do Lenis só roda durante a rolagem.
-- **Camadas sem conflito:** entradas animam `transform` e `opacity`; o parallax usa a
-  propriedade `translate`; os brilhos usam `scale`. Depois de entrar, o elemento volta ao CSS
-  (o hover dos cards funciona normalmente).
-- **Movimento reduzido:** sem abertura, rolagem suave, entradas ou profundidade, inclusive se a
-  preferência mudar durante a visita.
+- **Celular:** deslocamentos menores (20–24 px pelos lados, 12 px de baixo) e cascata de 60 ms.
+- **Movimento reduzido:** sem abertura nem entradas, inclusive se a preferência mudar durante a
+  visita.
 - **Privacidade e 404:** `motion="minimal"` no `BaseLayout`, sem abertura e sem script.
 
 ## Estrutura-alvo (roteiro multipágina)

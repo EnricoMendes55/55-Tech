@@ -2,6 +2,7 @@
 // Pop-up "Idioma e moeda", aberto por qualquer botão com data-open-preferences (cabeçalho e menu).
 // É um <dialog> nativo: prende o foco, fecha com Esc e devolve o foco ao botão. O idioma é um link
 // para a mesma página no outro idioma; a moeda usa os mesmos botões do seletor dos preços.
+import Flag from './ui/Flag.astro';
 import Icon from './ui/Icon.astro';
 import { currencies } from '../data/pricing';
 import { useContent } from '../i18n/content';
@@ -55,7 +56,7 @@ const optionClass =
             'aria-[current]:border-cyan aria-[current]:bg-surface aria-[current]:text-ice',
           ]}
         >
-          <span class="font-display text-lg font-bold">{locales[code].short}</span>
+          <Flag locale={code} class="mb-1 w-10" />
           <span>{locales[code].name}</span>
         </a>
       </li>

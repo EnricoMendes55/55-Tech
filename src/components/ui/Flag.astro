@@ -1,0 +1,27 @@
+---
+// Bandeira que representa cada idioma no seletor (Brasil, Estados Unidos e Espanha), em versão
+// simplificada para tamanho de ícone. Desenhos em src/assets/flags (SVG, porque o Windows não
+// mostra emoji de bandeira). Decorativa: o nome do idioma vai no texto ou no aria-label.
+import Brazil from '../../assets/flags/br.svg';
+import Spain from '../../assets/flags/es.svg';
+import UnitedStates from '../../assets/flags/us.svg';
+import type { Locale } from '../../i18n/locales';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const Drawing = { pt: Brazil, en: UnitedStates, es: Spain }[locale];
+---
+
+<span
+  class:list={[
+    'block aspect-3/2 shrink-0 overflow-hidden rounded-[3px] ring-1 ring-ice/20',
+    className,
+  ]}
+  aria-hidden="true"
+>
+  <Drawing width="100%" height="100%" class="block" />
+</span>

@@ -400,6 +400,7 @@ O site existe em português (raiz), inglês (`/en/`) e espanhol (`/es/`), sempre
   mostra a de `<html data-currency>`. Padrão: real em português, dólar em inglês e espanhol. A
   escolha do visitante fica no `localStorage` (`currency-choice`), aplicada por um script inline
   antes da pintura.
-- **Seletor.** `PreferencesButton` abre `PreferencesDialog` (um `<dialog>` nativo). O botão fica no
+- **Seletor.** `PreferencesButton` (engrenagem) abre `PreferencesDialog` (um `<dialog>` nativo,
+  com as bandeiras de `src/assets/flags/` nos idiomas). O botão fica no
   cabeçalho a partir de 768 px e no menu abaixo disso. Sem JavaScript, o botão e o seletor de
   moeda somem; os links de idioma continuam no rodapé.

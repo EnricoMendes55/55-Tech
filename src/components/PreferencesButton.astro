@@ -1,39 +1,30 @@
 ---
-// Botão que abre o pop-up de idioma e moeda: globo, idioma atual e, com espaço, a moeda.
+// Botão de engrenagem que abre o pop-up de idioma e moeda.
 import Icon from './ui/Icon.astro';
-import { currencies } from '../data/pricing';
 import { useContent } from '../i18n/content';
-import { locales, type Currency } from '../i18n/locales';
 
 interface Props {
   class?: string;
-  /** true no menu do celular: mostra o texto "Idioma e moeda" por extenso. */
+  /** true no menu do celular: engrenagem e o texto "Idioma e moeda". */
   full?: boolean;
 }
 
 const { class: className, full = false } = Astro.props;
-const { locale, t } = useContent(Astro.url);
-const { short } = locales[locale];
-const codes = Object.keys(currencies) as Currency[];
+const { title } = useContent(Astro.url).t.ui.preferences;
 ---
 
 <button
   type="button"
   data-open-preferences
   aria-haspopup="dialog"
-  aria-label={`${t.ui.preferences.title} (${short})`}
+  aria-label={title}
+  title={full ? undefined : title}
   class:list={[
-    'needs-js items-center justify-center gap-2 rounded-full border border-stroke px-3.5 py-2.5 text-sm font-bold whitespace-nowrap text-ice transition hover:border-lavender hover:text-cyan',
+    'needs-js shrink-0 items-center justify-center gap-2 rounded-full border border-stroke text-sm font-bold whitespace-nowrap text-ice transition hover:border-lavender hover:text-cyan',
+    full ? 'px-3.5' : 'size-11',
     className,
   ]}
 >
-  <Icon name="globe" class="size-4" />
-  {full && <span>{t.ui.preferences.title}</span>}
-  <span>{short}</span>
-  <span class:list={[!full && 'hidden xl:inline']} aria-hidden="true">
-    ·{' '}
-    {codes.map((code) => (
-      <span data-price={code}>{currencies[code].symbol}</span>
-    ))}
-  </span>
+  <Icon name="settings" class="size-5" />
+  {full && <span>{title}</span>}
 </button>

@@ -9,15 +9,14 @@ interface LocaleInfo {
   ogLocale: string;
   /** Nome do idioma no próprio idioma. */
   name: string;
-  short: string;
   /** Moeda mostrada a quem ainda não escolheu. */
   currency: Currency;
 }
 
 export const locales: Record<Locale, LocaleInfo> = {
-  pt: { lang: 'pt-BR', ogLocale: 'pt_BR', name: 'Português', short: 'PT', currency: 'BRL' },
-  en: { lang: 'en', ogLocale: 'en_US', name: 'English', short: 'EN', currency: 'USD' },
-  es: { lang: 'es', ogLocale: 'es_ES', name: 'Español', short: 'ES', currency: 'USD' },
+  pt: { lang: 'pt-BR', ogLocale: 'pt_BR', name: 'Português', currency: 'BRL' },
+  en: { lang: 'en', ogLocale: 'en_US', name: 'English', currency: 'USD' },
+  es: { lang: 'es', ogLocale: 'es_ES', name: 'Español', currency: 'USD' },
 };
 
 export const localeCodes = Object.keys(locales) as Locale[];

@@ -1,91 +1,26 @@
 ---
-// Abertura da marca (Fase 5.3): na primeira página da sessão, a logo oficial completa aparece
-// sobre o deep black e a camada se dissolve enquanto o topo da página se monta. Não é um
-// carregamento: não espera nada, não mostra porcentagem e dura no máximo ~1,1 s.
+// Abertura da marca (Fase 5.3): na primeira página da sessão, a logo oficial completa se revela
+// sobre o fundo escuro, com uma linha discreta embaixo; as duas saem e a camada se dissolve
+// enquanto o topo da página entra. Não é um carregamento: não espera nada, não mostra porcentagem
+// e dura no máximo ~1,1 s.
 //
 // Logo: SEMPRE o arquivo oficial (src/assets/brand/logo-complete.png, cópia sem edição do original
-// da identidade), como uma única imagem. Nunca recriar em CSS, SVG ou texto. Os efeitos (máscara,
-// opacidade, escala, reflexo e brilho) são externos e temporários. AVIF de alta qualidade, com o
+// da identidade), como uma única imagem. Nunca recriar em CSS, SVG ou texto. Os efeitos
+// (opacidade e escala) são externos e temporários. AVIF de alta qualidade, com o
 // PNG original para navegadores sem AVIF.
 //
-// Quando NÃO aparece: sem JavaScript, com movimento reduzido, com economia de dados, ao abrir um
-// link com âncora (#), no voltar/avançar, depois da primeira página da aba (sessionStorage) e se a
-// logo não estiver pronta em 200 ms. Qualquer tecla, clique, toque ou roda encerra na hora. A saída
-// é uma animação CSS: mesmo que o script pare no meio, a camada some sozinha.
-// Estilos e tempos em src/styles/motion.css; para desligar, remover <BrandIntro /> do BaseLayout.
+// A decisão (mostrar ou não, pular, encerrar) fica em BrandIntroScript.astro, no <head>; aqui fica
+// só a camada, escondida pelo CSS até o <html> receber a classe `intro`. A logo não tem endereço no
+// HTML (data-src): o script só a liga nas visitas com abertura, e as outras não pagam os 32 KB.
+// Estilos e tempos em src/styles/motion.css; para desligar, remover <BrandIntro /> e
+// <BrandIntroScript /> do BaseLayout.
 import { getImage } from 'astro:assets';
 import logo from '../../assets/brand/logo-complete.png';
 
 const logoAvif = await getImage({ src: logo, format: 'avif', quality: 92 });
-
-// Só no ambiente local (npm run dev): ?intro=1 repete a abertura e ?intro=0 a pula, para avaliação.
-// Não entra no build de produção.
-const devOverride = import.meta.env.DEV
-  ? `const force = new URLSearchParams(location.search).get('intro');
-    if (force === '1') show = true;
-    if (force === '0') show = false;`
-  : '';
-
-const script = `(() => {
-  const root = document.documentElement;
-  const intro = document.querySelector('[data-brand-intro]');
-  if (!intro) return;
-  let show = false;
-  try {
-    const key = 'brand-intro-seen';
-    const nav = performance.getEntriesByType('navigation')[0];
-    show =
-      !sessionStorage.getItem(key) &&
-      !location.hash &&
-      (!nav || nav.type !== 'back_forward') &&
-      matchMedia('(prefers-reduced-motion: no-preference)').matches &&
-      !(navigator.connection && navigator.connection.saveData);
-    sessionStorage.setItem(key, '1');
-  } catch {
-    show = false;
-  }
-  ${devOverride}
-  if (!show) {
-    intro.remove();
-    return;
-  }
-  const source = intro.querySelector('source');
-  const img = intro.querySelector('img');
-  if (source) source.srcset = source.dataset.srcset;
-  img.fetchPriority = 'high';
-  img.src = img.dataset.src;
-  root.classList.add('intro');
-
-  const events = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
-  const release = () => events.forEach((type) => removeEventListener(type, skip, true));
-  function skip() {
-    // A saída parte da opacidade atual (a camada pode já estar se dissolvendo), sem "voltar".
-    intro.style.setProperty('--skip-from', getComputedStyle(intro).opacity);
-    root.classList.add('intro-skip');
-    release();
-  }
-  events.forEach((type) => addEventListener(type, skip, { capture: true, passive: true }));
-  // A logo tem 200 ms para ficar pronta (medidos no relógio, não só no temporizador, que atrasa
-  // com o processador ocupado); depois disso, a abertura é pulada e o total nunca passa de ~1,1 s.
-  const start = performance.now();
-  const ready = () => (performance.now() - start <= 200 ? root.classList.add('intro-go') : skip());
-  setTimeout(() => root.classList.contains('intro-go') || skip(), 200);
-  img.decode().then(ready, skip);
-  intro.addEventListener('animationend', (event) => {
-    if (event.target !== intro) return;
-    release();
-    intro.remove();
-  });
-})();`;
 ---
 
-<div
-  class="brand-intro"
-  data-brand-intro
-  aria-hidden="true"
-  style={`--intro-logo: url('${logoAvif.src}')`}
->
-  <div class="brand-intro-glow"></div>
+<div class="brand-intro" data-brand-intro aria-hidden="true">
   <div class="brand-intro-mark">
     <picture>
       <source type="image/avif" data-srcset={logoAvif.src} />
@@ -98,8 +33,6 @@ const script = `(() => {
         decoding="async"
       />
     </picture>
-    <span class="brand-intro-sheen"></span>
+    <span class="brand-intro-line"></span>
   </div>
-  <span class="brand-intro-line"></span>
 </div>
-<script is:inline set:html={script} />

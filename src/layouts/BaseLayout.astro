@@ -10,6 +10,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import BrandIntro from '../components/layout/BrandIntro.astro';
+import BrandIntroScript from '../components/layout/BrandIntroScript.astro';
 import MotionScript from '../components/layout/MotionScript.astro';
 import { coverage, site } from '../data/site';
 import { getWhatsAppUrl, instagramUrl } from '../utils/contact';
@@ -34,9 +35,9 @@ interface Props {
   /** true quando a página termina numa seção que continua no rodapé (Contato da Home). */
   joinFooter?: boolean;
   /**
-   * Movimento (Fase 5.3). "full" (padrão): abertura da marca na primeira página da sessão,
-   * entradas na rolagem, profundidade e rolagem suave. "minimal": página simples e imediata, sem
-   * abertura nem script de movimento (Privacidade e 404).
+   * Movimento (Fase 5.3). "full" (padrão): abertura da marca na primeira página da sessão e
+   * entradas na rolagem. "minimal": página simples e imediata, sem abertura nem script de
+   * movimento (Privacidade e 404).
    */
   motion?: 'full' | 'minimal';
 }
@@ -109,6 +110,7 @@ const jsonLd = {
     {structuredData.map((data) => (
       <script type="application/ld+json" set:html={JSON.stringify(data)} />
     ))}
+    {motion === 'full' && <BrandIntroScript />}
   </head>
   <body class="antialiased">
     {motion === 'full' && <BrandIntro />}

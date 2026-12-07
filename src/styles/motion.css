@@ -1,35 +1,32 @@
 /*
-  Movimento (Fase 5.3) — linguagem "precisão tecnológica": cada elemento vem de uma direção curta,
-  desacelera longamente e se encaixa; a luz acende depois que a forma chega. Nada fica em loop.
-  Os valores dos scripts (entradas na rolagem, parallax, rolagem suave) ficam em
-  src/scripts/motion/config.ts. Regras de manutenção em docs/maintenance.md.
+  Movimento (Fase 5.3) — "slide & fade" em cascata: cada elemento começa transparente e um pouco
+  deslocado (pelo lado ou de baixo) e desliza até a posição original enquanto ganha opacidade.
+  Só transform e opacity (o layout nunca muda); nada fica em loop. Os mesmos valores das entradas
+  na rolagem ficam em src/scripts/motion/config.ts. Manutenção em docs/maintenance.md.
 */
 
 :root {
-  --motion-fast: 200ms;
-  --motion-base: 650ms;
-  --motion-slow: 1000ms;
-  /* Arranca rápido e desacelera longamente: o "encaixe". */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  /* Distâncias das entradas do topo (no celular, metade). */
-  --motion-side: 56px;
-  --motion-rise: 28px;
-  --motion-stagger: 90ms;
+  --motion-duration: 600ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Deslocamentos: textos pelos lados, imagens um pouco mais, e de baixo para cima. */
+  --motion-side: 32px;
+  --motion-side-media: 40px;
+  --motion-rise: 16px;
+  --motion-stagger: 80ms;
   /*
-    Abertura: duração total depois que a logo está pronta, e o momento em que o topo começa a se
-    montar (a camada ainda está se dissolvendo: as duas coisas formam um só movimento).
+    Abertura: duração total depois que a logo está pronta, e o momento em que o topo começa a
+    entrar. A logo termina de sair antes disso: ela nunca aparece sobre o conteúdo.
   */
   --intro-total: 880ms;
-  --intro-handoff: 500ms;
+  --intro-handoff: 640ms;
 }
 
 @media (max-width: 63.99rem) {
   :root {
-    --motion-side: 24px;
-    --motion-rise: 16px;
-    --motion-stagger: 70ms;
+    --motion-side: 20px;
+    --motion-side-media: 24px;
+    --motion-rise: 12px;
+    --motion-stagger: 60ms;
   }
 }
 
@@ -39,20 +36,17 @@
 }
 
 /*
-  Entradas do topo, no carregamento: data-enter="left|right|up|mask" e a ordem em --enter-i
-  (ex.: class="[--enter-i:2]"). São só CSS: começam com a primeira pintura, sem esperar script.
-  data-enter-stagger escalona os filhos diretos, até 4 (ex.: os dois botões do hero), a partir da
-  posição --stagger-start. data-enter-glow: brilho de fundo que se expande uma vez.
-  data-enter-soft: começa semivisível em vez de transparente (título e botões nunca somem).
-  Com a abertura (html.intro), as entradas só deslocam, sem transparência: o conteúdo já está
-  pintado por baixo da camada, que se dissolve enquanto ele se encaixa.
-  Preenchimento "backwards": ao terminar, a animação sai de cena e o elemento volta exatamente ao
-  estilo original (sem transform residual, camada própria ou contexto de empilhamento).
+  Entradas do topo, no carregamento: data-enter="left|right|up" e a ordem na cascata em --enter-i
+  (ex.: class="[--enter-i:2]"). São só CSS: começam com a primeira pintura, sem esperar script,
+  e terminam mesmo que o JavaScript falhe. data-enter-stagger escalona os filhos diretos (até 4)
+  a partir da posição --stagger-start.
+  Preenchimento "backwards": durante o atraso o elemento espera transparente; ao terminar, a
+  animação sai de cena e o elemento volta exatamente ao estilo original.
 */
 @media (prefers-reduced-motion: no-preference) {
   [data-enter],
   [data-enter-stagger] > * {
-    animation: var(--enter-name, enter-up) var(--motion-slow) var(--ease-out-expo) backwards;
+    animation: var(--enter-name, enter-up) var(--motion-duration) var(--motion-ease) backwards;
     animation-delay: calc(var(--enter-base, 0ms) + var(--enter-i, 0) * var(--motion-stagger));
   }
   [data-enter='left'],
@@ -61,9 +55,6 @@
   }
   [data-enter='right'] {
     --enter-name: enter-right;
-  }
-  [data-enter='mask'] {
-    --enter-name: enter-mask;
   }
   [data-enter-stagger] > :first-child {
     --enter-i: var(--stagger-start, 0);
@@ -77,137 +68,82 @@
   [data-enter-stagger] > :nth-child(n + 4) {
     --enter-i: calc(var(--stagger-start, 0) + 3);
   }
-  [data-enter-soft] {
-    --enter-from: 0.35;
-  }
-  [data-enter-glow] {
-    animation: glow-bloom 1800ms var(--ease-out-quart) var(--enter-base, 0ms) backwards;
-  }
 
+  /* Com a abertura, o topo entra quando a logo já saiu e a camada começa a se dissolver. */
   html.intro [data-enter],
-  html.intro [data-enter-stagger] > *,
-  html.intro [data-enter-glow] {
+  html.intro [data-enter-stagger] > * {
     --enter-base: var(--intro-handoff);
-    --enter-from: 1;
   }
-  /* Até a logo ficar pronta, o topo espera (pausado) junto com a abertura. */
-  html.intro:not(.intro-go) :is([data-enter], [data-enter-stagger] > *, [data-enter-glow]) {
+  /*
+    Até a logo ficar pronta (html.intro-go), o topo espera pausado junto com a abertura. Trava de
+    segurança: se o script parar antes disso, uma animação no próprio <html> libera o topo em 1,1 s,
+    no mesmo instante em que a camada some (troca --intro-hold para running e zera a espera).
+    Ela fica no <html>, e não nos elementos, para cada elemento ter uma única animação de
+    transform e opacity: assim o navegador a roda no compositor, fluida mesmo com a página ainda
+    carregando. A liberação passa por uma consulta de estilo (@container style): o navegador não
+    aplica uma variável animada direto em animation-play-state (Chrome, Edge, Safari 18+ e
+    Firefox 151+; nos demais, vale só a trava do script).
+  */
+  html.intro:not(.intro-go) {
+    animation: intro-release 1ms linear 1100ms forwards;
+  }
+  html.intro:not(.intro-go) :is([data-enter], [data-enter-stagger] > *) {
     animation-play-state: paused;
   }
-  /* Abertura encerrada por toque, clique, tecla ou roda: o topo aparece pronto. */
-  html.intro-skip :is([data-enter], [data-enter-stagger] > *, [data-enter-glow]) {
+  @container style(--intro-hold: running) {
+    html.intro:not(.intro-go) :is([data-enter], [data-enter-stagger] > *) {
+      animation-play-state: running;
+    }
+  }
+  /*
+    Abertura encerrada por toque, clique, tecla, roda ou logo atrasada: o topo aparece pronto, sem
+    esperar. Seletor tão específico quanto o da pausa acima, e depois dele, para sempre vencer
+    (mesmo quando o pulo acontece antes de a logo ficar pronta).
+  */
+  html.intro.intro-skip :is([data-enter], [data-enter-stagger] > *) {
     animation: none;
   }
 }
 
 @keyframes enter-left {
   from {
-    opacity: var(--enter-from, 0);
+    opacity: 0;
     transform: translate3d(calc(var(--motion-side) * -1), 0, 0);
   }
 }
 
 @keyframes enter-right {
   from {
-    opacity: var(--enter-from, 0);
-    transform: translate3d(var(--motion-side), 0, 0) scale(0.965);
+    opacity: 0;
+    transform: translate3d(var(--motion-side-media), 0, 0);
   }
 }
 
 @keyframes enter-up {
   from {
-    opacity: var(--enter-from, 0);
+    opacity: 0;
     transform: translate3d(0, var(--motion-rise), 0);
   }
 }
 
-@keyframes enter-mask {
-  from {
-    clip-path: inset(0 100% 0 0);
-    transform: translate3d(calc(var(--motion-side) * -0.3), 0, 0);
-  }
+@keyframes intro-release {
   to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-/* Brilhos de fundo do topo: expandem uma vez, depois ficam parados. */
-@keyframes glow-bloom {
-  from {
-    opacity: 0;
-    scale: 0.8;
-  }
-}
-
-/* Cabeçalho, só na abertura: desce junto com o topo e uma linha de luz percorre a borda. */
-@keyframes header-drop {
-  from {
-    transform: translate3d(0, -100%, 0);
-  }
-}
-
-@keyframes header-line {
-  0% {
-    opacity: 1;
-    scale: 0 1;
-  }
-  55% {
-    opacity: 1;
-    scale: 1 1;
-  }
-  100% {
-    opacity: 0;
-    scale: 1 1;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html.intro [data-site-header] {
-    animation: header-drop 800ms var(--ease-out-expo) var(--intro-handoff) backwards;
-  }
-  html.intro [data-site-header]::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 1px;
-    background: var(--gradient-brand);
-    opacity: 0;
-    pointer-events: none;
-    animation: header-line 1400ms var(--ease-out-quart) calc(var(--intro-handoff) + 120ms) backwards;
-  }
-  html.intro:not(.intro-go) [data-site-header],
-  html.intro:not(.intro-go) [data-site-header]::after {
-    animation-play-state: paused;
-  }
-  html.intro-skip [data-site-header],
-  html.intro-skip [data-site-header]::after {
-    animation: none;
+    --intro-hold: running;
+    --intro-handoff: 0ms;
   }
 }
 
 /*
-  Rolagem suave (Lenis): regras do lenis.css que se aplicam a este site. O Lenis usa
-  scrollTo({ behavior: 'instant' }) a cada quadro, então o scroll-behavior: smooth das âncoras
-  (global.css) pode continuar.
-*/
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-stopped {
-  overflow: clip;
-}
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
-
-/*
-  Abertura da marca (src/components/layout/BrandIntro.astro). Tempos relativos ao momento em que a
-  logo está pronta (html.intro-go), dentro de --intro-total. Antes disso, só o fundo e o brilho.
-  A logo oficial é uma única imagem: máscara, opacidade, deslocamento, escala, reflexo e brilho
-  são externos e temporários. `mix-blend-mode: lighten` funde o fundo quase preto do arquivo ao
-  deep black sem alterar a marca.
+  Abertura da marca (src/components/layout/BrandIntro.astro): fundo escuro, a logo oficial
+  centralizada se revela, uma linha discreta se abre embaixo, as duas saem e a camada se dissolve
+  enquanto o topo entra. Tempos relativos ao momento em que a logo está pronta (html.intro-go),
+  dentro de --intro-total:
+    0–350 ms    a logo aparece (opacidade e escala 0,96 → 1) e a linha se abre;
+    350–510 ms  a logo fica parada;
+    510–640 ms  logo e linha saem;
+    640–880 ms  a camada se dissolve e o topo entra (--intro-handoff).
+  A logo oficial é uma única imagem: opacidade e escala são externas e temporárias.
+  `mix-blend-mode: lighten` funde o fundo quase preto do arquivo ao deep black sem alterar a marca.
 */
 .brand-intro {
   display: none;
@@ -220,26 +156,16 @@ html.intro .brand-intro {
   z-index: 60;
   display: grid;
   place-items: center;
-  overflow: hidden;
   isolation: isolate;
   background: var(--color-deep-black);
-  /* Trava de segurança: se o script parar antes de a logo ficar pronta, a camada some em 1,1 s. */
+  /*
+    Trava de segurança: se o script parar antes de a logo ficar pronta, a camada some em 1,1 s
+    (intro-failsafe). A dissolução (intro-out) anima só a opacidade, para rodar no compositor; a
+    trava só troca a visibilidade, sem disputar a mesma propriedade.
+  */
   animation:
     intro-out var(--intro-total) linear both,
     intro-failsafe 1ms linear 1100ms forwards;
-}
-
-.brand-intro-glow {
-  position: absolute;
-  width: calc(var(--intro-size) * 2.6);
-  aspect-ratio: 1;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--color-violet) 24%, transparent),
-    color-mix(in oklab, var(--color-violet) 6%, transparent) 55%,
-    transparent
-  );
-  animation: intro-glow 900ms var(--ease-out-quart) both;
 }
 
 .brand-intro-mark {
@@ -255,73 +181,48 @@ html.intro .brand-intro {
   animation: intro-logo var(--intro-total) linear both;
 }
 
-/* Reflexo de luz que atravessa a logo uma vez, recortado pelo próprio desenho da logo. */
-.brand-intro-sheen {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-      100deg,
-      transparent 42%,
-      color-mix(in oklab, var(--color-ice) 75%, transparent) 50%,
-      transparent 58%
-    )
-    0 0 / 300% 100% no-repeat;
-  mask-image: var(--intro-logo);
-  mask-size: 100% 100%;
-  mask-mode: luminance;
-  mix-blend-mode: overlay;
-  opacity: 0;
-  animation: intro-sheen var(--intro-total) linear both;
-}
-
-/* Linha de luz: ritmo, não porcentagem. Nasce no centro, abre e atravessa a tela na saída. */
+/* Linha de luz discreta: ritmo, não porcentagem. */
 .brand-intro-line {
   position: absolute;
-  top: calc(50% + var(--intro-size) * 0.27);
-  left: 50%;
-  width: calc(var(--intro-size) * 0.52);
+  top: 78%;
+  left: 24%;
+  width: 52%;
   height: 2px;
-  margin-left: calc(var(--intro-size) * -0.26);
   border-radius: 2px;
   background: var(--gradient-brand);
-  box-shadow:
-    0 0 12px color-mix(in oklab, var(--color-violet) 70%, transparent),
-    0 0 28px color-mix(in oklab, var(--color-cyan) 35%, transparent);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--color-violet) 55%, transparent);
   animation: intro-line var(--intro-total) linear both;
 }
 
 html.intro:not(.intro-go) .brand-intro {
   animation-play-state: paused, running;
 }
-html.intro:not(.intro-go) :is(.brand-intro-logo, .brand-intro-sheen, .brand-intro-line) {
+html.intro:not(.intro-go) :is(.brand-intro-logo, .brand-intro-line) {
   animation-play-state: paused;
 }
 
 /*
-  Encerrada por interação (ou logo indisponível): some em 160 ms, sem prender o visitante.
-  Seletor tão específico quanto o da pausa acima, e depois dele, para sempre vencer.
+  Encerrada por interação (ou logo indisponível): some em 160 ms a partir da opacidade atual, sem
+  prender o visitante. Seletor tão específico quanto o da pausa acima, e depois dele, para vencer.
 */
 html.intro.intro-skip .brand-intro {
   pointer-events: none;
-  animation: intro-skip 160ms var(--ease-out-quart) forwards;
+  animation: intro-skip 160ms var(--motion-ease) forwards;
 }
 
 @keyframes intro-out {
   0%,
-  56% {
+  72.7% {
     opacity: 1;
-    visibility: visible;
-    animation-timing-function: var(--ease-in-out);
+    animation-timing-function: var(--motion-ease);
   }
   100% {
     opacity: 0;
-    visibility: hidden;
   }
 }
 
 @keyframes intro-failsafe {
   to {
-    opacity: 0;
     visibility: hidden;
   }
 }
@@ -332,82 +233,44 @@ html.intro.intro-skip .brand-intro {
   }
   to {
     opacity: 0;
-    visibility: hidden;
   }
 }
 
-@keyframes intro-glow {
-  from {
-    opacity: 0;
-    scale: 0.8;
-  }
-}
-
-/* A logo sai (sobe e apaga) antes de a camada terminar de dissolver: sem "fantasma" sobre o topo. */
 @keyframes intro-logo {
   0% {
     opacity: 0;
-    clip-path: inset(0 100% 0 0);
-    transform: translate3d(0, 10px, 0) scale(0.97);
-    animation-timing-function: var(--ease-out-expo);
+    transform: scale(0.96);
+    animation-timing-function: var(--motion-ease);
   }
-  45% {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-    transform: none;
-  }
+  39.8%,
   58% {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
     transform: none;
-    animation-timing-function: var(--ease-in-out);
+    animation-timing-function: ease-in;
   }
-  82%,
+  72.7%,
   100% {
     opacity: 0;
-    clip-path: inset(0 0 0 0);
-    transform: translate3d(0, -14px, 0) scale(1.02);
-  }
-}
-
-@keyframes intro-sheen {
-  0%,
-  22% {
-    opacity: 0;
-    background-position: 100% 0;
-    animation-timing-function: var(--ease-in-out);
-  }
-  36% {
-    opacity: 1;
-  }
-  62%,
-  100% {
-    opacity: 0;
-    background-position: 0 0;
+    transform: none;
   }
 }
 
 @keyframes intro-line {
   0%,
-  12% {
+  9% {
     opacity: 0;
     transform: scaleX(0);
-    animation-timing-function: var(--ease-out-expo);
+    animation-timing-function: var(--motion-ease);
   }
-  20% {
-    opacity: 1;
-  }
-  45% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
+  45%,
   58% {
     opacity: 1;
-    transform: scaleX(1);
-    animation-timing-function: var(--ease-in-out);
+    transform: none;
+    animation-timing-function: ease-in;
   }
+  72.7%,
   100% {
     opacity: 0;
-    transform: scaleX(3.4);
+    transform: none;
   }
 }

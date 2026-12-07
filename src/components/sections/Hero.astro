@@ -4,6 +4,10 @@
 // A composição é uma imagem gerada a partir de tools/hero/hero-mockup.html (ver
 // docs/maintenance.md): uma só imagem otimizada em vez de centenas de elementos no primeiro
 // carregamento. É o maior elemento do topo no computador, por isso carrega com prioridade.
+// Movimento (Fase 5.3, src/styles/motion.css): a composição se monta na chegada, com o texto pela
+// esquerda e os dispositivos pela direita (data-enter, ordem em --enter-i); título e botões nunca
+// começam invisíveis (data-enter-soft). Na rolagem, no computador, os dispositivos ganham
+// profundidade (data-parallax). Só atributos: o layout é o mesmo da Fase 5.2.
 import { Picture } from 'astro:assets';
 import heroDevices from '../../assets/hero/hero-devices.png';
 import Button from '../ui/Button.astro';
@@ -36,15 +40,26 @@ const quoteHref = getQuoteHref(undefined, { onHome: true });
   <Container class="@container relative pt-10 pb-12 sm:pt-16 sm:pb-14 lg:pt-12 lg:pb-16">
     <div class="grid grid-cols-1 items-center gap-10 lg:@min-[56rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:@min-[56rem]:gap-6 xl:@min-[56rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.32fr)]">
       <div>
-        <Eyebrow>{hero.eyebrow}</Eyebrow>
-        <h1 class="mt-5 max-w-[18ch] font-display text-[2.5rem] leading-[1.05] font-bold tracking-tight text-balance @max-[17rem]:text-[2rem] sm:text-[3.4rem] lg:text-[2.9rem] xl:text-[3.6rem]">
+        <Eyebrow data-enter="mask">{hero.eyebrow}</Eyebrow>
+        <h1
+          data-enter="left"
+          data-enter-soft
+          class="[--enter-i:1] mt-5 max-w-[18ch] font-display text-[2.5rem] leading-[1.05] font-bold tracking-tight text-balance @max-[17rem]:text-[2rem] sm:text-[3.4rem] lg:text-[2.9rem] xl:text-[3.6rem]"
+        >
           {hero.titleStart} <span class="text-brand-gradient">{hero.titleHighlight}</span>
         </h1>
-        <p class="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-muted sm:mt-6 sm:text-xl sm:leading-relaxed">
+        <p
+          data-enter="left"
+          class="[--enter-i:2] mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-muted sm:mt-6 sm:text-xl sm:leading-relaxed"
+        >
           {hero.description}
         </p>
 
-        <div class="mt-9 flex flex-wrap gap-3 sm:gap-4">
+        <div
+          data-enter-stagger="left"
+          data-enter-soft
+          class="[--stagger-start:3] mt-9 flex flex-wrap gap-3 sm:gap-4"
+        >
           <Button
             href={quoteHref}
             event={quoteRequest.event}
@@ -61,7 +76,10 @@ const quoteHref = getQuoteHref(undefined, { onHome: true });
         </div>
       </div>
 
-      <figure class="-mx-3 max-w-xl sm:mx-auto sm:w-full lg:@min-[56rem]:-mr-4 lg:@min-[56rem]:max-w-none xl:@min-[56rem]:mr-0 xl:@min-[56rem]:w-[calc(100%+1.5rem)] min-[88rem]:@min-[56rem]:w-[calc(100%+4rem)]">
+      <figure
+        data-enter="right"
+        class="[--enter-i:1] -mx-3 max-w-xl sm:mx-auto sm:w-full lg:@min-[56rem]:-mr-4 lg:@min-[56rem]:max-w-none xl:@min-[56rem]:mr-0 xl:@min-[56rem]:w-[calc(100%+1.5rem)] min-[88rem]:@min-[56rem]:w-[calc(100%+4rem)]"
+      >
         <Picture
           src={heroDevices}
           alt={hero.mockup.alt}
@@ -72,12 +90,16 @@ const quoteHref = getQuoteHref(undefined, { onHome: true });
           loading="eager"
           fetchpriority="high"
           class="h-auto w-full"
+          data-parallax="-0.06"
         />
         <figcaption class="-mt-1 text-center text-xs text-muted">{hero.mockup.caption}</figcaption>
       </figure>
     </div>
 
-    <ul class="mt-10 grid grid-cols-1 gap-x-8 gap-y-3 rounded-2xl border border-surface bg-midnight/50 px-4 py-4 backdrop-blur-sm sm:mt-12 sm:gap-y-4 sm:px-7 sm:py-5 md:@min-[46rem]:grid-cols-3">
+    <ul
+      data-enter-stagger="up"
+      class="[--stagger-start:5] mt-10 grid grid-cols-1 gap-x-8 gap-y-3 rounded-2xl border border-surface bg-midnight/50 px-4 py-4 backdrop-blur-sm sm:mt-12 sm:gap-y-4 sm:px-7 sm:py-5 md:@min-[46rem]:grid-cols-3"
+    >
       {hero.highlights.map((item) => (
         <li class="flex items-center gap-3 text-sm leading-snug text-ice sm:text-[0.9375rem]">
           <span class="flex size-9 shrink-0 items-center justify-center rounded-xl border border-stroke/70 bg-deep-black/60 text-cyan sm:size-10">

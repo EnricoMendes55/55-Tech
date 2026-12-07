@@ -1,12 +1,18 @@
 ---
 // Etiqueta curta em fonte mono, acima de títulos ("Serviços", "Diagnóstico inicial").
-interface Props {
+// Atributos extras (ex.: data-enter, da camada de movimento) passam direto para o elemento.
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'p'> {
   class?: string;
 }
 
-const { class: className } = Astro.props;
+const { class: className, ...rest } = Astro.props;
 ---
 
-<p class:list={['font-mono text-[0.8125rem] uppercase tracking-[0.2em] text-cyan', className]}>
+<p
+  class:list={['font-mono text-[0.8125rem] uppercase tracking-[0.2em] text-cyan', className]}
+  {...rest}
+>
   <slot />
 </p>

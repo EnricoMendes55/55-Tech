@@ -1,10 +1,12 @@
 ---
+import type { HTMLAttributes } from 'astro/types';
 import Eyebrow from './Eyebrow.astro';
 
 // Cabeçalho das seções: etiqueta mono (eyebrow), título e descrição opcional.
 // `layout="split"`: no computador, título à esquerda e descrição à direita (seções largas).
 // `size="lg"`: título maior, para as seções de destaque.
-interface Props {
+// Atributos extras (ex.: data-reveal, da camada de movimento) passam para o elemento externo.
+interface Props extends HTMLAttributes<'div'> {
   eyebrow: string;
   title: string;
   description?: string;
@@ -23,6 +25,7 @@ const {
   size = 'md',
   headingTag: Heading = 'h2',
   class: className,
+  ...rest
 } = Astro.props;
 
 const titleSize =
@@ -31,7 +34,7 @@ const titleSize =
     : 'text-3xl leading-tight sm:text-4xl lg:text-[2.6rem]';
 ---
 
-<div class:list={['@container', layout === 'split' ? 'w-full' : 'max-w-3xl', className]}>
+<div class:list={['@container', layout === 'split' ? 'w-full' : 'max-w-3xl', className]} {...rest}>
   <div
     class:list={[
       layout === 'split' &&

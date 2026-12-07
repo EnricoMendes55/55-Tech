@@ -11,12 +11,23 @@ interface Props {
 }
 
 const { variant = 'page' } = Astro.props;
+// Movimento (Fase 5.3), só no hero da Home: os brilhos se expandem uma vez na chegada
+// (data-enter-glow) e se deslocam mais devagar que a página na rolagem (data-parallax).
+const home = variant === 'home';
 ---
 
 <div class:list={['backdrop pointer-events-none absolute inset-0', variant]} aria-hidden="true">
-  <div class="glow glow-cyan"></div>
-  <div class="glow glow-pink"></div>
-  {variant === 'home' && <div class="glow glow-violet" />}
+  <div
+    class="glow glow-cyan"
+    data-enter-glow={home ? '' : undefined}
+    data-parallax={home ? '0.22' : undefined}
+  ></div>
+  <div
+    class="glow glow-pink"
+    data-enter-glow={home ? '' : undefined}
+    data-parallax={home ? '0.14' : undefined}
+  ></div>
+  {home && <div class="glow glow-violet" data-enter-glow data-parallax="0.1" />}
 </div>
 
 <style>

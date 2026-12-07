@@ -8,10 +8,12 @@ import Button from '../ui/Button.astro';
 import CampaignBackdrop from '../ui/CampaignBackdrop.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import IconBadge from '../ui/IconBadge.astro';
-import { realEstateHero as hero, realEstateWhatsAppMessage } from '../../data/realEstate';
-import { getContactWithMessage, quoteRequest } from '../../utils/contact';
+import { useContent } from '../../i18n/content';
+import { getContactWithMessage, quoteEvent } from '../../utils/contact';
 
-const contact = getContactWithMessage(realEstateWhatsAppMessage);
+const { locale, t } = useContent(Astro.url);
+const { realEstateHero: hero, realEstateWhatsAppMessage } = t.realEstate;
+const contact = getContactWithMessage(locale, realEstateWhatsAppMessage);
 const offers = hero.tags.map((tag, index) => ({ label: tag, icon: hero.tagIcons[index] }));
 ---
 
@@ -40,7 +42,7 @@ const offers = hero.tags.map((tag, index) => ({ label: tag, icon: hero.tagIcons[
         <div data-enter="left" class="[--enter-i:3] mt-10 flex flex-wrap gap-3 sm:gap-4">
           <Button
             href="#contato"
-            event={quoteRequest.event}
+            event={quoteEvent}
             size="lg"
             icon="arrow-right"
             iconPosition="end"

@@ -6,12 +6,11 @@
 // precisa?". Mesma lógica, mesma validação e a mesma mensagem (campos ausentes não entram nela).
 // Qual página tem qual formulário é decidido no BaseLayout (prop `footerForm`), nunca aqui.
 import Card from './ui/Card.astro';
-import { contactForm as text, quoteMessage } from '../data/contactForm';
-import { site } from '../data/site';
+import { useContent } from '../i18n/content';
 import { integratedSolutionSlug } from '../utils/contact';
 import { getPageName } from '../utils/pages';
-import { getAuditOffer, getServices } from '../utils/services';
-import { counterText } from '../scripts/needCounter';
+import { getAuditOffer, getServices, serviceKey } from '../utils/services';
+import { counterText, type CounterText } from '../scripts/needCounter';
 
 interface Props {
   compact?: boolean;
@@ -20,19 +19,33 @@ interface Props {
 }
 
 const { compact = false, reveal } = Astro.props;
-const services = await getServices();
-const audit = await getAuditOffer();
+const { locale, t } = useContent(Astro.url);
+const { site, contactForm: text, quoteMessage } = t;
+const services = await getServices(locale);
+const audit = await getAuditOffer(locale);
 const { openings } = quoteMessage;
+
+// Textos que o script do navegador precisa, só no idioma da página.
+const counter: CounterText = {
+  ...text.counter,
+  tooLong: text.errors.tooLong,
+  limit: text.needLimit,
+  separator: locale === 'en' ? ',' : '.',
+};
+const clientText = {
+  counter,
+  message: { fields: quoteMessage.fields, origin: quoteMessage.origin, page: quoteMessage.page },
+};
 
 // `slug` é o valor aceito em ?servico= para deixar a opção selecionada (ver o script abaixo).
 // `opening` é a primeira linha da mensagem quando a opção é escolhida.
 const interests: { label: string; slug?: string; opening: string }[] = [
   ...services.map((entry) => ({
     label: entry.data.title,
-    slug: entry.id,
+    slug: serviceKey(entry),
     opening: openings.default,
   })),
-  { label: audit.data.title, slug: audit.id, opening: openings.audit },
+  { label: audit.data.title, slug: serviceKey(audit), opening: openings.audit },
   { label: text.integratedSolution, slug: integratedSolutionSlug, opening: openings.default },
   { label: text.unsure, opening: openings.unsure },
 ];
@@ -53,6 +66,7 @@ const fieldClass =
     data-page={pageName}
     data-error-required={text.errors.required}
     data-error-select={text.errors.select}
+    data-text={JSON.stringify(clientText)}
   >
     <div class="grid gap-5 sm:grid-cols-2">
       <label class={labelClass}>
@@ -95,7 +109,7 @@ const fieldClass =
       leitores de tela, atualizada quando a pessoa para de digitar, para não falar a cada tecla.
     */}
     <p id="need-counter" class="mt-2 text-right text-xs text-muted">
-      {counterText('')}
+      {counterText('', counter)}
     </p>
     <p id="need-counter-live" class="sr-only" aria-live="polite"></p>
     {!compact && (
@@ -138,16 +152,20 @@ const fieldClass =
 )}
 
 <script>
-  import { getWhatsAppUrl } from '../utils/contact';
+  import { getWhatsAppUrl } from '../utils/whatsapp';
   import { trackEvent } from '../scripts/analytics';
-  import { buildQuoteMessage } from '../scripts/quoteMessage';
-  import { counterText, isOverLimit, tooLongError } from '../scripts/needCounter';
+  import { buildQuoteMessage, type QuoteMessageText } from '../scripts/quoteMessage';
+  import { counterText, isOverLimit, tooLongError, type CounterText } from '../scripts/needCounter';
 
   const form = document.querySelector<HTMLFormElement>('#contact-form');
 
   if (form) {
     const select = form.elements.namedItem('interest') as HTMLSelectElement;
     const { page, errorRequired = '', errorSelect = '' } = form.dataset;
+    const text = JSON.parse(form.dataset.text ?? '{}') as {
+      counter: CounterText;
+      message: QuoteMessageText;
+    };
 
     // ?servico=landing-pages deixa o assunto já selecionado. Só vale um valor que corresponda
     // exatamente a uma opção existente; qualquer outro mantém "Selecione uma opção". O valor
@@ -182,15 +200,15 @@ const fieldClass =
     const counterLive = document.querySelector<HTMLElement>('#need-counter-live');
     let announce: number | undefined;
     const updateCounter = () => {
-      const over = isOverLimit(need.value);
+      const over = isOverLimit(need.value, text.counter);
       if (counter) {
-        counter.textContent = counterText(need.value);
+        counter.textContent = counterText(need.value, text.counter);
         counter.classList.toggle('font-bold', over);
         counter.classList.toggle('text-ice', over);
       }
       clearTimeout(announce);
       announce = window.setTimeout(() => {
-        if (counterLive) counterLive.textContent = counterText(need.value);
+        if (counterLive) counterLive.textContent = counterText(need.value, text.counter);
       }, 1000);
     };
     need.addEventListener('input', updateCounter);
@@ -209,7 +227,9 @@ const fieldClass =
         const field = form.elements.namedItem(name) as HTMLInputElement;
         setError(field, value(name) ? '' : error);
       }
-      if (value('need') && isOverLimit(need.value)) setError(need, tooLongError);
+      if (value('need') && isOverLimit(need.value, text.counter)) {
+        setError(need, tooLongError(text.counter));
+      }
       // Mostra o primeiro erro no próprio campo e leva o foco até ele. Nada do que foi
       // digitado é apagado.
       if (!form.reportValidity()) return;
@@ -223,7 +243,7 @@ const fieldClass =
         website: value('website'),
         need: value('need'),
         page,
-      });
+      }, text.message);
 
       window.open(getWhatsAppUrl(message), '_blank', 'noopener');
       trackEvent('contact_form_submit', { interest: value('interest') });

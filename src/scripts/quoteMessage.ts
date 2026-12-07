@@ -1,6 +1,11 @@
 // Monta o texto do pedido de orçamento que o formulário leva ao WhatsApp. Só formata texto:
-// não envia nada a lugar nenhum.
-import { quoteMessage } from '../data/contactForm';
+// não envia nada a lugar nenhum. Os rótulos chegam prontos, no idioma da página.
+
+export interface QuoteMessageText {
+  fields: Record<'name' | 'company' | 'service' | 'deadline' | 'website' | 'need' | 'currency', string>;
+  origin: string;
+  page: string;
+}
 
 export interface QuoteRequestData {
   /** Primeira linha, conforme o serviço (ver `quoteMessage.openings`). */
@@ -11,14 +16,16 @@ export interface QuoteRequestData {
   deadline: string;
   website: string;
   need: string;
+  /** Moeda escolhida, quando diferente de real. */
+  currency?: string;
   /** Nome da página onde está o formulário (ex.: "Contato"). */
   page?: string;
 }
 
-export function buildQuoteMessage(request: QuoteRequestData): string {
-  const { fields, origin } = quoteMessage;
-  const line = (label: string, value: string) => (value ? `${label}: ${value}` : '');
-  const source = request.page ? `${origin} · página: ${request.page}` : origin;
+export function buildQuoteMessage(request: QuoteRequestData, text: QuoteMessageText): string {
+  const { fields, origin } = text;
+  const line = (label: string, value = '') => (value ? `${label}: ${value}` : '');
+  const source = request.page ? `${origin} · ${text.page.replace('{page}', request.page)}` : origin;
 
   return [
     request.opening,
@@ -27,6 +34,7 @@ export function buildQuoteMessage(request: QuoteRequestData): string {
     line(fields.service, request.service),
     line(fields.deadline, request.deadline),
     line(fields.website, request.website),
+    line(fields.currency, request.currency),
     line(fields.need, request.need),
     `(${source})`,
   ]

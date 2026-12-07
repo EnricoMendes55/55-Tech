@@ -1,0 +1,70 @@
+---
+// Oferta especializada para imobiliárias. Só monta o layout e as seções; os textos ficam em
+// src/data/realEstate.ts (e nas traduções). A ordem prioriza a modernização e a demonstração (estratégia comercial).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import Faq from '../components/Faq.astro';
+import RealEstateHero from '../components/real-estate/RealEstateHero.astro';
+import RealEstateModernization from '../components/real-estate/RealEstateModernization.astro';
+import RealEstateShowcase from '../components/real-estate/RealEstateShowcase.astro';
+import RealEstateIssues from '../components/real-estate/RealEstateIssues.astro';
+import RealEstateSolutions from '../components/real-estate/RealEstateSolutions.astro';
+import RealEstateContact from '../components/real-estate/RealEstateContact.astro';
+import { useContent } from '../i18n/content';
+import { link } from '../utils/url';
+
+const { locale, t } = useContent(Astro.url);
+const { coverage, site } = t;
+const { realEstateFaq, realEstateProcess: process, realEstateSeo: seo } = t.realEstate;
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: seo.serviceName,
+  serviceType: seo.serviceType,
+  description: seo.description,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  audience: { '@type': 'BusinessAudience', audienceType: seo.audience },
+  areaServed: { '@type': 'Country', name: coverage.country },
+  provider: {
+    '@type': 'Organization',
+    name: site.name,
+    url: new URL(link('/', locale), Astro.site).href,
+  },
+};
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  ogImage={seo.ogImage}
+  structuredData={[serviceJsonLd]}
+>
+  <RealEstateHero />
+  <RealEstateModernization />
+  <RealEstateShowcase />
+  <RealEstateIssues />
+  <RealEstateSolutions />
+
+  <Section id={process.anchor} tone="alt" spacing="loose">
+    <SectionHeading
+      data-reveal="left"
+      eyebrow={process.eyebrow}
+      title={process.title}
+      layout="split"
+    />
+    <ProcessSteps items={process.steps} class="mt-14" />
+    <p class="mt-12 max-w-3xl text-muted">
+      {process.conditions}{' '}
+      <a href={link('/servicos/#contratacao', locale)} class="font-bold text-cyan hover:underline">
+        {process.conditionsLinkLabel}
+      </a>
+    </p>
+  </Section>
+
+  <Faq eyebrow={realEstateFaq.eyebrow} title={realEstateFaq.title} items={realEstateFaq.items} />
+
+  <RealEstateContact />
+</BaseLayout>

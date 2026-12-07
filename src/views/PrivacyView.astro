@@ -1,0 +1,90 @@
+---
+// Política de privacidade. Os textos ficam em src/data/pages.ts (privacyPage) e nas traduções.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/layout/Container.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import { useContent } from '../i18n/content';
+import { getDirectContact, instagramUrl } from '../utils/contact';
+
+const { locale, t } = useContent(Astro.url);
+const { site } = t;
+const page = t.pages.privacyPage;
+const whatsApp = site.whatsapp ? getDirectContact(locale, page.talk.pageName) : undefined;
+const titleClass = 'font-display text-xl font-bold text-ice';
+---
+
+<BaseLayout title={page.seoTitle} description={page.seoDescription} motion="minimal">
+  <PageHero eyebrow={page.eyebrow} title={page.title} variant="simple" width="reading" />
+  <Container as="article" width="reading" class="py-14 sm:py-16">
+    <div class="space-y-8 leading-relaxed text-muted">
+      <section>
+        <h2 class={titleClass}>{page.collectsTitle}</h2>
+        <p class="mt-3">{page.collects}</p>
+      </section>
+
+      <section>
+        <h2 class={titleClass}>{page.formTitle}</h2>
+        <p class="mt-3">{page.form}</p>
+      </section>
+
+      <section>
+        <h2 class={titleClass}>{page.statsTitle}</h2>
+        {/* Acompanha src/data/site.ts: cada ferramenta só é descrita quando está ligada. */}
+        {site.cloudflareAnalyticsToken && <p class="mt-3">{page.cloudflare}</p>}
+        {/* Acompanha o rodapé: o controle "Preferências de cookies" só existe com ga4Id preenchido. */}
+        {site.ga4Id ? (
+          <p class="mt-3">{page.google}</p>
+        ) : (
+          !site.cloudflareAnalyticsToken && <p class="mt-3">{page.noStats}</p>
+        )}
+      </section>
+
+      <section>
+        <h2 class={titleClass}>{page.hostingTitle}</h2>
+        <p class="mt-3">{page.hosting}</p>
+      </section>
+
+      <section>
+        <h2 class={titleClass}>{page.questionsTitle}</h2>
+        <p class="mt-3">
+          {/* Os {' '} garantem os espaços: o Astro descarta quebras de linha junto de expressões. */}
+          {page.talk.lead}{' '}
+          {site.email && (
+            <>
+              {page.talk.email}{' '}
+              <a href={`mailto:${site.email}`} class="text-ice underline underline-offset-4">
+                {site.email}
+              </a>
+              {whatsApp ? ', ' : ` ${page.talk.or} `}
+            </>
+          )}
+          {whatsApp && (
+            <>
+              {page.talk.byWhatsApp}{' '}
+              <a
+                href={whatsApp.href}
+                class="text-ice underline underline-offset-4"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-event={whatsApp.event}
+              >
+                WhatsApp
+              </a>{' '}
+              {page.talk.or}{' '}
+            </>
+          )}
+          {page.talk.instagram}{' '}
+          <a
+            href={instagramUrl}
+            class="text-ice underline underline-offset-4"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @{site.instagram}
+          </a>
+          .
+        </p>
+      </section>
+    </div>
+  </Container>
+</BaseLayout>

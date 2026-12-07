@@ -6,11 +6,13 @@ import Container from './Container.astro';
 import ContactForm from '../ContactForm.astro';
 import TrustList from '../TrustList.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
-import { conversion } from '../../data/conversion';
-import { directContactLead, getDirectContact } from '../../utils/contact';
+import { useContent } from '../../i18n/content';
+import { getDirectContact } from '../../utils/contact';
 import { getPageName } from '../../utils/pages';
 
-const directContact = getDirectContact(await getPageName(Astro.url.pathname));
+const { locale, t } = useContent(Astro.url);
+const { conversion, ui } = t;
+const directContact = getDirectContact(locale, await getPageName(Astro.url.pathname));
 ---
 
 <div class="bg-spotlight border-t border-surface/60">
@@ -23,7 +25,7 @@ const directContact = getDirectContact(await getPageName(Astro.url.pathname));
       <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">{conversion.description}</p>
       <TrustList class="mt-8" />
       <p class="mt-8 text-muted">
-        {directContactLead}{' '}
+        {ui.contact.lead}{' '}
         <a
           href={directContact.href}
           data-event={directContact.event}

@@ -4,10 +4,10 @@
 import Button from './ui/Button.astro';
 import Icon from './ui/Icon.astro';
 import Container from './layout/Container.astro';
-import { navigation } from '../data/site';
-import { getDirectContact, getQuoteHref, quoteRequest } from '../utils/contact';
+import { useContent } from '../i18n/content';
+import { getDirectContact, getQuoteHref, quoteEvent } from '../utils/contact';
 import { getPageName } from '../utils/pages';
-import { getCurrentState, url } from '../utils/url';
+import { getCurrentState, link } from '../utils/url';
 
 interface Props {
   /** Classes do botão de destaque, compartilhadas com o cabeçalho. */
@@ -15,25 +15,27 @@ interface Props {
 }
 
 const { featuredClass } = Astro.props;
+const { locale, t } = useContent(Astro.url);
+const { navigation, ui } = t;
 const currentPath = Astro.url.pathname;
-const quoteHref = getQuoteHref();
-const directContact = getDirectContact(await getPageName(currentPath));
+const quoteHref = getQuoteHref(locale);
+const directContact = getDirectContact(locale, await getPageName(currentPath));
 const links = navigation.filter((item) => !item.featured);
 const featured = navigation.find((item) => item.featured);
 ---
 
 <nav
   id="mobile-menu"
-  aria-label="Principal (celular)"
+  aria-label={ui.mobileNav}
   class="hidden border-t border-surface/60 lg:@min-[62rem]:hidden"
 >
   <Container as="ul" class="py-3">
     {links.map((item) => (
       <li>
         <a
-          href={url(item.path)}
+          href={link(item.path, locale)}
           data-event={item.event}
-          aria-current={getCurrentState(item.path, currentPath)}
+          aria-current={getCurrentState(item.path, currentPath, locale)}
           class="block py-3 text-lg font-medium text-ice aria-[current]:text-cyan"
         >
           {item.label}
@@ -43,9 +45,9 @@ const featured = navigation.find((item) => item.featured);
     {featured && (
       <li class="py-2">
         <a
-          href={url(featured.path)}
+          href={link(featured.path, locale)}
           data-event={featured.event}
-          aria-current={getCurrentState(featured.path, currentPath)}
+          aria-current={getCurrentState(featured.path, currentPath, locale)}
           class:list={[featuredClass, 'flex w-full py-3 text-center']}
         >
           <Icon name="house" class="size-4" />
@@ -54,8 +56,8 @@ const featured = navigation.find((item) => item.featured);
       </li>
     )}
     <li class="mt-2 flex flex-col items-start gap-1 border-t border-surface/60 pt-4">
-      <Button href={quoteHref} event={quoteRequest.event} icon="message-circle" wrap>
-        {quoteRequest.label}
+      <Button href={quoteHref} event={quoteEvent} icon="message-circle" wrap>
+        {ui.quote.label}
       </Button>
       <a
         href={directContact.href}

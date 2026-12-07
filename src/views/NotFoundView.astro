@@ -1,0 +1,41 @@
+---
+// Página 404 (noindex): composição centralizada com brilho e caminhos para o início, os serviços e
+// o contato. Sem formulário: o rodapé fica só com as colunas institucionais.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Container from '../components/layout/Container.astro';
+import HeroBackdrop from '../components/ui/HeroBackdrop.astro';
+import IconBadge from '../components/ui/IconBadge.astro';
+import { useContent } from '../i18n/content';
+import { link } from '../utils/url';
+
+const { locale, t } = useContent(Astro.url);
+const page = t.pages.notFoundPage;
+---
+
+<BaseLayout title={page.seoTitle} noIndex motion="minimal">
+  <section class="relative overflow-hidden">
+    <HeroBackdrop variant="page" />
+    <Container class="relative flex flex-col items-center py-24 text-center sm:py-32">
+      <IconBadge icon="compass" size="xl" />
+      <p class="text-brand-gradient mt-8 font-display text-7xl font-bold sm:text-8xl">404</p>
+      <h1 class="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+        {page.title}
+      </h1>
+      <p class="mt-4 max-w-md text-lg text-muted">
+        {page.description}
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4">
+        <Button href={link('/', locale)} icon="house" wrap>
+          {page.home}
+        </Button>
+        <Button href={link('/servicos/', locale)} variant="secondary" wrap>
+          {page.services}
+        </Button>
+        <Button href={link('/contato/', locale)} variant="secondary" wrap>
+          {page.contact}
+        </Button>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

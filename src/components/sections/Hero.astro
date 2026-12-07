@@ -15,11 +15,13 @@ import Eyebrow from '../ui/Eyebrow.astro';
 import Icon from '../ui/Icon.astro';
 import Container from '../layout/Container.astro';
 import HeroBackdrop from '../ui/HeroBackdrop.astro';
-import { homeHero as hero } from '../../data/home';
-import { getQuoteHref, quoteRequest } from '../../utils/contact';
+import { useContent } from '../../i18n/content';
+import { getQuoteHref, quoteEvent } from '../../utils/contact';
 
 // O hero só existe na home: o orçamento leva ao formulário da própria página (#contato).
-const quoteHref = getQuoteHref(undefined, { onHome: true });
+const { locale, t } = useContent(Astro.url);
+const { homeHero: hero, ui } = t;
+const quoteHref = getQuoteHref(locale, undefined, { onHome: true });
 ---
 
 <section class="relative overflow-hidden">
@@ -57,13 +59,13 @@ const quoteHref = getQuoteHref(undefined, { onHome: true });
         <div data-enter="left" class="[--enter-i:3] mt-9 flex flex-wrap gap-3 sm:gap-4">
           <Button
             href={quoteHref}
-            event={quoteRequest.event}
+            event={quoteEvent}
             size="lg"
             icon="arrow-right"
             iconPosition="end"
             wrap
           >
-            {quoteRequest.label}
+            {ui.quote.label}
           </Button>
           <Button href={`#${hero.solutionsCta.anchor}`} variant="secondary" size="lg" wrap>
             {hero.solutionsCta.label}

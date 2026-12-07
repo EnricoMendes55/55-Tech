@@ -6,11 +6,13 @@ import Card from '../ui/Card.astro';
 import Icon from '../ui/Icon.astro';
 import IconBadge from '../ui/IconBadge.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { realEstateModernization as content } from '../../data/realEstate';
+import { useContent } from '../../i18n/content';
 import { getAuditOffer, servicePath } from '../../utils/services';
-import { url } from '../../utils/url';
+import { link } from '../../utils/url';
 
-const audit = await getAuditOffer();
+const { locale, t } = useContent(Astro.url);
+const { realEstateModernization: content } = t.realEstate;
+const audit = await getAuditOffer(locale);
 ---
 
 <Section id={content.anchor} spacing="loose">
@@ -27,7 +29,7 @@ const audit = await getAuditOffer();
       </p>
       <p class="mt-6 text-muted">
         {content.auditLink.lead}{' '}
-        <a href={url(servicePath(audit))} class="font-bold text-cyan hover:underline">
+        <a href={link(servicePath(audit), locale)} class="font-bold text-cyan hover:underline">
           {content.auditLink.label}
         </a>
       </p>

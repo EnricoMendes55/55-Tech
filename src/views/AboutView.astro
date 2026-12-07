@@ -1,0 +1,90 @@
+---
+// /quem-somos/: apresentação (com uma das frases em destaque), diferenciais, equipe e processo.
+// O rodapé traz a área de conversão com o formulário compacto (footerForm).
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-55.png';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/layout/Container.astro';
+import Section from '../components/layout/Section.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Differentiators from '../components/Differentiators.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import TeamSection from '../components/TeamSection.astro';
+import { useContent } from '../i18n/content';
+import { link } from '../utils/url';
+
+const { locale, t } = useContent(Astro.url);
+const page = t.pages.aboutPage;
+const { process } = t.pages.homeSections;
+---
+
+<BaseLayout footerForm title={page.seoTitle} description={page.seoDescription}>
+  <PageHero
+    breadcrumbs={[{ label: page.breadcrumb }]}
+    eyebrow={page.eyebrow}
+    title={page.title}
+    description={page.description}
+  >
+    <div
+      slot="aside"
+      data-enter="right"
+      class="[--enter-i:1] relative mx-auto hidden w-full max-w-sm lg:block"
+      aria-hidden="true"
+    >
+      <div class="absolute inset-[-15%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-violet)_34%,transparent),transparent)]"></div>
+      <Image src={logo} alt="" width={448} class="relative h-auto w-full" />
+    </div>
+  </PageHero>
+
+  <Container class="py-16 sm:py-24">
+    <div class="grid gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
+      <div data-reveal="left">
+        <h2 class="font-display text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+          {page.storyTitle}
+        </h2>
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-muted">
+          {page.intro.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <blockquote class="border-brand-gradient my-10 flex gap-4 rounded-2xl p-6 [--fill:var(--color-deep-black)] sm:p-8">
+          <Icon name="quote" class="mt-1 size-6 text-lavender" />
+          <p class="font-display text-xl leading-snug font-bold text-ice sm:text-2xl">
+            {page.quote}
+          </p>
+        </blockquote>
+        <div class="space-y-4 text-lg leading-relaxed text-muted">
+          {page.closing.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <p class="mt-8">
+          <a
+            href={link('/servicos/', locale)}
+            class="inline-block py-1 font-bold text-cyan hover:underline"
+          >
+            {page.servicesLink}
+          </a>
+        </p>
+      </div>
+
+      <div>
+        <h2 data-reveal="right" class="font-display text-2xl font-bold">
+          {page.guideTitle}
+        </h2>
+        <Differentiators class="mt-6" />
+      </div>
+    </div>
+  </Container>
+
+  <TeamSection />
+
+  <Section tone="alt" spacing="loose">
+    <SectionHeading
+      data-reveal="left"
+      eyebrow={process.eyebrow}
+      title={process.title}
+      description={process.description}
+      layout="split"
+    />
+    <ProcessSteps class="mt-14" />
+  </Section>
+</BaseLayout>

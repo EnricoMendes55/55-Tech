@@ -3,7 +3,7 @@
 // em /servicos/.
 import Card from './ui/Card.astro';
 import IconBadge from './ui/IconBadge.astro';
-import { workFormats } from '../data/process';
+import { useContent } from '../i18n/content';
 
 interface Props {
   /** Nível dos títulos, conforme a hierarquia da página. */
@@ -12,6 +12,7 @@ interface Props {
 }
 
 const { headingTag: Heading = 'h4', class: className } = Astro.props;
+const { workFormats } = useContent(Astro.url).t;
 ---
 
 <ul data-reveal-group="up" class:list={['grid gap-5 md:grid-cols-3', className]}>

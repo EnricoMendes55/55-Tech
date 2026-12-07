@@ -1,7 +1,8 @@
 ---
 // Trilha de navegação ("Início › Serviços › ...") com os dados estruturados BreadcrumbList.
 // O último item é a página atual e não leva link.
-import { url } from '../../utils/url';
+import { useContent } from '../../i18n/content';
+import { link } from '../../utils/url';
 
 interface Crumb {
   label: string;
@@ -14,7 +15,8 @@ interface Props {
 }
 
 const { items } = Astro.props;
-const trail = [{ label: 'Início', path: '/' }, ...items];
+const { locale, t } = useContent(Astro.url);
+const trail = [{ label: t.ui.breadcrumbHome, path: '/' }, ...items];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -23,13 +25,13 @@ const jsonLd = {
     '@type': 'ListItem',
     position: index + 1,
     name: crumb.label,
-    // Astro.url.pathname já inclui o base path; os demais itens passam por url().
-    item: new URL(crumb.path ? url(crumb.path) : Astro.url.pathname, Astro.site).href,
+    // Astro.url.pathname já inclui o base path; os demais itens passam por link().
+    item: new URL(crumb.path ? link(crumb.path, locale) : Astro.url.pathname, Astro.site).href,
   })),
 };
 ---
 
-<nav aria-label="Trilha de navegação">
+<nav aria-label={t.ui.breadcrumbNav}>
   <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-muted">
     {trail.map((crumb, index) => {
       const isLast = index === trail.length - 1;
@@ -41,7 +43,7 @@ const jsonLd = {
             </span>
           ) : (
             <>
-              <a href={url(crumb.path)} class="inline-block py-1 transition hover:text-ice">
+              <a href={link(crumb.path ?? '/', locale)} class="inline-block py-1 transition hover:text-ice">
                 {crumb.label}
               </a>
               <span aria-hidden="true">›</span>

@@ -2,20 +2,24 @@
 // Banner de consentimento. Só aparece quando existe um ID do GA4 em src/data/site.ts
 // e o visitante ainda não escolheu. Sem ID, o site não rastreia nada e o banner nunca é exibido.
 import Card from './ui/Card.astro';
-import { url } from '../utils/url';
+import { useContent } from '../i18n/content';
+import { link } from '../utils/url';
+
+const { locale, t } = useContent(Astro.url);
+const { consent } = t.ui;
 ---
 
 <Card
   id="consent-banner"
   role="region"
-  aria-label="Consentimento de cookies"
+  aria-label={consent.label}
   hidden
   class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl p-5 shadow-2xl"
 >
   <p class="text-sm leading-relaxed text-muted">
-    Usamos o Google Analytics para entender como o site é usado. Ele só é ativado se você aceitar.
-    <a href={url('/privacidade/')} class="text-ice underline underline-offset-4">
-      Saiba mais
+    {consent.text}
+    <a href={link('/privacidade/', locale)} class="text-ice underline underline-offset-4">
+      {consent.more}
     </a>
     .
   </p>
@@ -26,14 +30,14 @@ import { url } from '../utils/url';
       data-consent="aceito"
       class="rounded-full bg-ice px-5 py-2 text-sm font-bold text-deep-black"
     >
-      Aceitar
+      {consent.accept}
     </button>
     <button
       type="button"
       data-consent="recusado"
       class="rounded-full border border-stroke px-5 py-2 text-sm font-bold text-ice"
     >
-      Recusar
+      {consent.reject}
     </button>
   </div>
 </Card>

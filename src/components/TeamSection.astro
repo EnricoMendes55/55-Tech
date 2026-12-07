@@ -5,7 +5,9 @@ import Section from './layout/Section.astro';
 import Card from './ui/Card.astro';
 import SectionHeading from './ui/SectionHeading.astro';
 import TeamAvatar from './TeamAvatar.astro';
-import { team, teamSection } from '../data/team';
+import { useContent } from '../i18n/content';
+
+const { team, teamSection } = useContent(Astro.url).t;
 ---
 
 <Section id={teamSection.anchor} tone="spotlight">

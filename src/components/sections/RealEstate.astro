@@ -12,13 +12,12 @@ import Eyebrow from '../ui/Eyebrow.astro';
 import Icon from '../ui/Icon.astro';
 import DemoDesktop from '../real-estate/demo/DemoDesktop.astro';
 import DemoPhone from '../real-estate/demo/DemoPhone.astro';
-import {
-  demoDisclaimer,
-  realEstateHome as content,
-  realEstatePath,
-  realEstateShowcase,
-} from '../../data/realEstate';
-import { url } from '../../utils/url';
+import { realEstatePath } from '../../data/realEstate';
+import { useContent } from '../../i18n/content';
+import { link } from '../../utils/url';
+
+const { locale, t } = useContent(Astro.url);
+const { demoDisclaimer, realEstateHome: content, realEstateShowcase } = t.realEstate;
 ---
 
 <section id={content.anchor} class="relative isolate overflow-hidden bg-deep-violet">
@@ -47,7 +46,7 @@ import { url } from '../../utils/url';
         ))}
       </ul>
       <Button
-        href={url(realEstatePath)}
+        href={link(realEstatePath, locale)}
         event={content.ctaEvent}
         size="lg"
         icon="arrow-right"

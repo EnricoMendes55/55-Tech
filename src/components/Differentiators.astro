@@ -3,13 +3,14 @@
 // Textos em src/data/about.ts.
 import Card from './ui/Card.astro';
 import IconBadge from './ui/IconBadge.astro';
-import { differentiators } from '../data/about';
+import { useContent } from '../i18n/content';
 
 interface Props {
   class?: string;
 }
 
 const { class: className } = Astro.props;
+const { differentiators } = useContent(Astro.url).t;
 ---
 
 <div class:list={['@container', className]}>

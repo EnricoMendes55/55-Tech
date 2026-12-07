@@ -2,13 +2,14 @@
 // Itens de confiança ao lado dos formulários (Contato da Home e área de conversão do rodapé).
 // Textos em src/data/conversion.ts.
 import IconBadge from './ui/IconBadge.astro';
-import { trustItems } from '../data/conversion';
+import { useContent } from '../i18n/content';
 
 interface Props {
   class?: string;
 }
 
 const { class: className } = Astro.props;
+const { trustItems } = useContent(Astro.url).t;
 ---
 
 <ul class:list={['grid gap-3', className]}>

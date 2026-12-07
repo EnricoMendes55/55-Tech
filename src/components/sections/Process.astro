@@ -4,14 +4,17 @@ import Section from '../layout/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import ProcessSteps from '../ProcessSteps.astro';
 import WorkFormats from '../WorkFormats.astro';
+import { useContent } from '../../i18n/content';
+
+const { process } = useContent(Astro.url).t.pages.homeSections;
 ---
 
 <Section id="processo" tone="spotlight" spacing="loose">
   <SectionHeading
     data-reveal="left"
-    eyebrow="Processo"
-    title="Como funciona, da primeira conversa à entrega."
-    description="Um caminho simples, com escopo combinado antes de começar e sem surpresas no meio."
+    eyebrow={process.eyebrow}
+    title={process.title}
+    description={process.description}
     layout="split"
   />
 
@@ -19,7 +22,7 @@ import WorkFormats from '../WorkFormats.astro';
 
   <div class="mt-20 rounded-3xl border border-surface bg-midnight/30 p-6 sm:p-8">
     <h3 data-reveal="left" class="font-display text-2xl font-bold">
-      Formatos de trabalho
+      {process.formatsTitle}
     </h3>
     <WorkFormats class="mt-6" />
   </div>

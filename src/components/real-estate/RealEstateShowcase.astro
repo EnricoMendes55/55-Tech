@@ -7,7 +7,9 @@ import Icon from '../ui/Icon.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import DemoDesktop from './demo/DemoDesktop.astro';
 import DemoPhone from './demo/DemoPhone.astro';
-import { demoDisclaimer, realEstateShowcase as content } from '../../data/realEstate';
+import { useContent } from '../../i18n/content';
+
+const { demoDisclaimer, realEstateShowcase: content } = useContent(Astro.url).t.realEstate;
 ---
 
 <Section id={content.anchor} tone="spotlight" spacing="loose">

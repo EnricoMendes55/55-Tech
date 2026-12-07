@@ -2,9 +2,10 @@
 // Composição decorativa do topo de /servicos/: os ícones dos seis serviços em selos, sobre um
 // painel com brilho. Só decoração (aria-hidden): os serviços em si vêm logo abaixo, em cards.
 import IconBadge from './ui/IconBadge.astro';
+import { useContent } from '../i18n/content';
 import { getServices } from '../utils/services';
 
-const services = await getServices();
+const services = await getServices(useContent(Astro.url).locale);
 ---
 
 <div

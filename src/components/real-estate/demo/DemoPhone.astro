@@ -4,7 +4,7 @@
 // Quem usa define a largura e mostra o aviso de demonstração.
 import { Image } from 'astro:assets';
 import living from '../../../assets/real-estate/interior-living.jpg';
-import { demoContent as demo } from '../../../data/realEstate';
+import { useContent } from '../../../i18n/content';
 
 interface Props {
   /** Nome acessível da imagem. Sem ele, a composição fica oculta (parte de uma imagem maior). */
@@ -12,6 +12,7 @@ interface Props {
 }
 
 const { label } = Astro.props;
+const { demoContent: demo } = useContent(Astro.url).t.realEstate;
 ---
 
 <div

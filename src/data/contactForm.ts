@@ -59,7 +59,11 @@ export const quoteMessage = {
     deadline: 'Prazo desejado',
     website: 'Site atual',
     need: 'Necessidade e objetivo',
+    /** Só entra na mensagem quando o visitante vê os valores em dólar ou euro. */
+    currency: 'Moeda',
   },
-  /** Última linha, entre parênteses; recebe " · página: {nome}" quando a página tem nome. */
+  /** Completa a última linha quando a página tem nome. */
+  page: 'página: {page}',
+  /** Última linha, entre parênteses; recebe " · {page}" quando a página tem nome. */
   origin: 'Enviado pelo formulário do site',
 };

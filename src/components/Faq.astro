@@ -7,7 +7,8 @@
 import Section from './layout/Section.astro';
 import Icon from './ui/Icon.astro';
 import SectionHeading from './ui/SectionHeading.astro';
-import { faq, type FaqItem } from '../data/faq';
+import type { FaqItem } from '../data/faq';
+import { useContent } from '../i18n/content';
 
 interface Props {
   eyebrow?: string;
@@ -15,6 +16,7 @@ interface Props {
   items?: FaqItem[];
 }
 
+const { faq } = useContent(Astro.url).t;
 const { eyebrow = faq.eyebrow, title = faq.title, items = faq.items } = Astro.props;
 ---
 

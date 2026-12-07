@@ -6,16 +6,20 @@
 import Section from '../layout/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import ServiceGrid from '../ServiceGrid.astro';
-import { guide } from '../../data/guide';
-import { url } from '../../utils/url';
+import { useContent } from '../../i18n/content';
+import { link } from '../../utils/url';
+
+const { locale, t } = useContent(Astro.url);
+const { guide } = t;
+const { services: text } = t.pages.homeSections;
 ---
 
 <Section id="servicos" spacing="loose" class="pt-16 sm:pt-20">
   <SectionHeading
     data-reveal="left"
-    eyebrow="Serviços"
-    title="Soluções digitais completas, do logotipo ao aplicativo."
-    description="Contrate um serviço específico ou combine vários em um projeto integrado. Cada um parte de um problema concreto da sua empresa."
+    eyebrow={text.eyebrow}
+    title={text.title}
+    description={text.description}
     layout="split"
     size="lg"
   />
@@ -31,7 +35,7 @@ import { url } from '../../utils/url';
   {/* Atalho para o guia "Por onde começar" (ficava no hero até a Fase 5.2). */}
   <p class="mt-10 text-lg text-muted">
     {guide.heroLink.lead}{' '}
-    <a href={url(`/#${guide.anchor}`)} class="font-bold text-cyan hover:underline">
+    <a href={link(`/#${guide.anchor}`, locale)} class="font-bold text-cyan hover:underline">
       {guide.heroLink.label}
     </a>
   </p>

@@ -6,7 +6,8 @@ import Card from './ui/Card.astro';
 import Icon from './ui/Icon.astro';
 import IconBadge from './ui/IconBadge.astro';
 import { servicePath, type ServiceEntry } from '../utils/services';
-import { url } from '../utils/url';
+import { useContent } from '../i18n/content';
+import { link } from '../utils/url';
 
 interface Props {
   service: ServiceEntry;
@@ -17,6 +18,8 @@ interface Props {
 
 const { service, headingTag: Heading = 'h3', showGoal = true } = Astro.props;
 const { number, title, summary, goal, icon } = service.data;
+const { locale, t } = useContent(Astro.url);
+const { cards } = t.ui;
 ---
 
 <Card as="article" interactive class="group relative flex h-full flex-col p-7">
@@ -25,7 +28,7 @@ const { number, title, summary, goal, icon } = service.data;
     <p class="font-mono text-sm text-lavender">{number}</p>
   </div>
   <Heading class="mt-6 font-display text-xl font-bold tracking-tight sm:text-[1.375rem]">
-    <a href={url(servicePath(service))} class="after:absolute after:inset-0 after:rounded-2xl">
+    <a href={link(servicePath(service), locale)} class="after:absolute after:inset-0 after:rounded-2xl">
       {title}
     </a>
   </Heading>
@@ -33,13 +36,13 @@ const { number, title, summary, goal, icon } = service.data;
   {showGoal && (
     <p class="mt-6 border-t border-surface pt-5 text-sm leading-relaxed text-ice">
       <span class="mb-1 block font-mono text-xs tracking-widest text-lavender uppercase">
-        Objetivo
+        {cards.goal}
       </span>
       {goal}
     </p>
   )}
   <p class="mt-auto flex items-center gap-1.5 pt-6 text-sm font-bold text-cyan" aria-hidden="true">
-    Saiba mais
+    {cards.more}
     <Icon
       name="arrow-right"
       class="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"

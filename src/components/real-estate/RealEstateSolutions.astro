@@ -6,16 +6,18 @@ import Card from '../ui/Card.astro';
 import Icon from '../ui/Icon.astro';
 import IconBadge from '../ui/IconBadge.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { realEstateSolutions as content } from '../../data/realEstate';
-import { getServices, servicePath } from '../../utils/services';
-import { url } from '../../utils/url';
+import { useContent } from '../../i18n/content';
+import { getServices, serviceKey, servicePath } from '../../utils/services';
+import { link } from '../../utils/url';
 
-const services = await getServices();
+const { locale, t } = useContent(Astro.url);
+const { realEstateSolutions: content } = t.realEstate;
+const services = await getServices(locale);
 
 function serviceHref(id: string): string {
-  const entry = services.find((service) => service.id === id);
+  const entry = services.find((service) => serviceKey(service) === id);
   if (!entry) throw new Error(`realEstate.ts: serviço "${id}" não existe.`);
-  return url(servicePath(entry));
+  return link(servicePath(entry), locale);
 }
 ---
 

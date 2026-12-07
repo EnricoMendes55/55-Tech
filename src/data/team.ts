@@ -30,7 +30,7 @@ export const teamPreview = {
   linkLabel: 'Conheça a equipe →',
 };
 
-const members: TeamMember[] = [
+export const members: TeamMember[] = [
   {
     name: 'Enrico Mendes',
     initials: 'EM',
@@ -56,4 +56,5 @@ const members: TeamMember[] = [
 ];
 
 /** Quem aparece no site. */
-export const team = members.filter((member) => member.visible !== false);
+export const visibleMembers = <T extends TeamMember>(list: T[]) =>
+  list.filter((member) => member.visible !== false);

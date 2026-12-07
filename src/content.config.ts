@@ -9,7 +9,7 @@ const iconNames = Object.keys(icons) as [IconName, ...IconName[]];
 // Um arquivo Markdown por serviço em src/content/services/. O nome do arquivo vira a URL:
 // sites-profissionais.md → /servicos/sites-profissionais/ (URL pública: não renomear sem redirecionamento).
 const services = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/services' }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
   schema: z
     .object({
       /** 'service' = um dos serviços principais; 'audit' = a oferta de entrada (Auditoria Digital 55). */

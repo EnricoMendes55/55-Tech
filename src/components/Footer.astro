@@ -8,9 +8,9 @@ import Container from './layout/Container.astro';
 import FooterColumns from './layout/FooterColumns.astro';
 import FooterCta from './layout/FooterCta.astro';
 import Icon from './ui/Icon.astro';
-import { coverage, site } from '../data/site';
+import { useContent } from '../i18n/content';
 import { instagramUrl } from '../utils/contact';
-import { url } from '../utils/url';
+import { link } from '../utils/url';
 
 interface Props {
   showForm?: boolean;
@@ -19,6 +19,8 @@ interface Props {
 
 const { showForm = false, joined = false } = Astro.props;
 const year = new Date().getFullYear();
+const { locale, t } = useContent(Astro.url);
+const { coverage, site, ui } = t;
 ---
 
 <footer
@@ -37,7 +39,7 @@ const year = new Date().getFullYear();
       class="grid gap-x-10 gap-y-12 py-16 sm:grid-cols-2 sm:py-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)]"
     >
       <div class="sm:col-span-2 lg:col-span-1">
-        <a href={url('/')} class="-ml-2 inline-block" aria-label="55 Tech, página inicial">
+        <a href={link('/', locale)} class="-ml-2 inline-block" aria-label={ui.homeLink}>
           {/* O PNG tem um halo transparente: a parte visível é menor que a altura da imagem. */}
           <Image src={logo} alt="" width={400} class="h-[4.5rem] w-auto sm:h-20" />
         </a>
@@ -54,7 +56,7 @@ const year = new Date().getFullYear();
           data-event="instagram_click"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Instagram da ${site.name} (@${site.instagram})`}
+          aria-label={ui.instagramLabel.replace('{name}', site.name).replace('{user}', site.instagram)}
           class="mt-6 inline-flex size-11 items-center justify-center rounded-full border border-stroke text-ice transition hover:border-lavender hover:text-cyan"
         >
           <Icon name="instagram" class="size-5" />
@@ -68,11 +70,11 @@ const year = new Date().getFullYear();
   <div class="border-t border-surface/70">
     <Container class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 text-sm text-muted">
       <p>
-        © {year} {site.name}. Todos os direitos reservados.
+        © {year} {site.name}. {ui.rights}
       </p>
       {site.ga4Id && (
         <button type="button" data-open-consent class="py-1 transition hover:text-ice">
-          Preferências de cookies
+          {ui.cookiePreferences}
         </button>
       )}
     </Container>

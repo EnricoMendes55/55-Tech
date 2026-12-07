@@ -7,6 +7,9 @@ import SectionHeading from '../ui/SectionHeading.astro';
 import ContactChannels from '../ContactChannels.astro';
 import ContactForm from '../ContactForm.astro';
 import TrustList from '../TrustList.astro';
+import { useContent } from '../../i18n/content';
+
+const { contact } = useContent(Astro.url).t.pages.homeSections;
 ---
 
 <Section
@@ -17,9 +20,9 @@ import TrustList from '../TrustList.astro';
 >
   <div data-reveal="left">
     <SectionHeading
-      eyebrow="Contato"
-      title="Vamos conversar sobre o seu projeto?"
-      description="Conte o que você precisa e qual é o seu objetivo. A primeira conversa é sem compromisso."
+      eyebrow={contact.eyebrow}
+      title={contact.title}
+      description={contact.description}
       size="lg"
     />
     <TrustList class="mt-8" />

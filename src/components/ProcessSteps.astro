@@ -5,7 +5,8 @@
 //   linha em gradiente, a partir de lg com contêiner de 58rem;
 // - timeline: sempre vertical (ex.: "O que acontece em seguida", em /contato/).
 import Icon from './ui/Icon.astro';
-import { steps, type Step } from '../data/process';
+import type { Step } from '../data/process';
+import { useContent } from '../i18n/content';
 
 interface Props {
   /** Outra lista de etapas (ex.: `afterRequestSteps`, em /contato/). */
@@ -14,7 +15,7 @@ interface Props {
   class?: string;
 }
 
-const { items = steps, layout = 'stepper', class: className } = Astro.props;
+const { items = useContent(Astro.url).t.steps, layout = 'stepper', class: className } = Astro.props;
 const horizontal = layout === 'stepper';
 
 // Classes completas (o Tailwind só gera as que aparecem escritas no código).

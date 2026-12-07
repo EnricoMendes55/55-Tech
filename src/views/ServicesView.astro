@@ -1,0 +1,68 @@
+---
+// /servicos/: os serviços, o guia "Por onde começar", Soluções integradas, os formatos de trabalho
+// e a contratação. O rodapé traz a área de conversão com o formulário compacto (footerForm).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Button from '../components/ui/Button.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
+import ServiceIconMosaic from '../components/ServiceIconMosaic.astro';
+import StartGuide from '../components/StartGuide.astro';
+import IntegratedSolutions from '../components/IntegratedSolutions.astro';
+import WorkFormats from '../components/WorkFormats.astro';
+import HiringTerms from '../components/HiringTerms.astro';
+import { useContent } from '../i18n/content';
+import { getQuoteHref, quoteEvent } from '../utils/contact';
+
+const { locale, t } = useContent(Astro.url);
+const { guide, ui } = t;
+const page = t.pages.servicesPage;
+---
+
+<BaseLayout footerForm title={page.seoTitle} description={page.seoDescription}>
+  <PageHero
+    breadcrumbs={[{ label: page.eyebrow }]}
+    eyebrow={page.eyebrow}
+    title={page.title}
+    description={page.description}
+  >
+    <Button
+      href={getQuoteHref(locale)}
+      event={quoteEvent}
+      size="lg"
+      icon="arrow-right"
+      iconPosition="end"
+      wrap
+    >
+      {ui.quote.label}
+    </Button>
+    <Button href={`#${guide.anchor}`} variant="secondary" size="lg" wrap>
+      {guide.eyebrow}
+    </Button>
+    <ServiceIconMosaic slot="aside" />
+  </PageHero>
+
+  <Section spacing="compact">
+    <div data-reveal-group="up" data-reveal-items=":scope > ul > li, :scope > aside">
+      <ServiceGrid headingTag="h2" />
+    </div>
+  </Section>
+
+  <StartGuide />
+
+  <IntegratedSolutions />
+
+  <Section tone="alt">
+    <SectionHeading
+      data-reveal="left"
+      eyebrow={page.formats.eyebrow}
+      title={page.formats.title}
+      description={page.formats.description}
+      layout="split"
+    />
+    <WorkFormats headingTag="h3" class="mt-12" />
+  </Section>
+
+  <HiringTerms />
+</BaseLayout>

@@ -5,11 +5,13 @@ import Section from '../layout/Section.astro';
 import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import ContactForm from '../ContactForm.astro';
-import { site } from '../../data/site';
-import { realEstateContact as content, realEstateWhatsAppMessage } from '../../data/realEstate';
+import { useContent } from '../../i18n/content';
 import { getContactWithMessage, instagramUrl } from '../../utils/contact';
 
-const contact = getContactWithMessage(realEstateWhatsAppMessage);
+const { locale, t } = useContent(Astro.url);
+const { site } = t;
+const { realEstateContact: content, realEstateWhatsAppMessage } = t.realEstate;
+const contact = getContactWithMessage(locale, realEstateWhatsAppMessage);
 ---
 
 <Section

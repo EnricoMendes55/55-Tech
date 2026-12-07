@@ -1,5 +1,9 @@
-// Todo link interno passa por aqui. Hoje o site fica na raiz do domínio (sem `base`); se um dia
+// Todo link interno passa por aqui: `link()` para páginas (traduz o endereço para o idioma) e
+// `url()` para arquivos. Hoje o site fica na raiz do domínio (sem `base`); se um dia
 // for publicado numa subpasta, basta definir `base` no astro.config.mjs, sem mexer nos componentes.
+import type { Locale } from '../i18n/locales';
+import { localizePath } from '../i18n/routes';
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export function url(path = '/'): string {
@@ -9,6 +13,11 @@ export function url(path = '/'): string {
 /** Caminho da página aberta sem o base path (ex.: com base '/docs', '/docs/contato/' → '/contato/'). */
 export function withoutBase(pathname: string): string {
   return (pathname.startsWith(base) ? pathname.slice(base.length) : pathname) || '/';
+}
+
+/** Link para uma página: caminho português + idioma → endereço público. */
+export function link(path: string, locale: Locale): string {
+  return url(localizePath(path, locale));
 }
 
 const withoutTrailingSlash = (path: string) => path.replace(/\/+$/, '') || '/';
@@ -22,9 +31,10 @@ const withoutTrailingSlash = (path: string) => path.replace(/\/+$/, '') || '/';
 export function getCurrentState(
   path: string,
   currentPathname: string,
+  locale: Locale,
 ): 'page' | 'true' | undefined {
   if (path.includes('#')) return undefined;
-  const target = withoutTrailingSlash(url(path));
+  const target = withoutTrailingSlash(link(path, locale));
   const current = withoutTrailingSlash(currentPathname);
   if (target === current) return 'page';
   if (path !== '/' && current.startsWith(`${target}/`)) return 'true';

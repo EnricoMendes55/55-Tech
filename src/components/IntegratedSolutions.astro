@@ -5,8 +5,8 @@ import Section from './layout/Section.astro';
 import Icon from './ui/Icon.astro';
 import IconBadge from './ui/IconBadge.astro';
 import SectionHeading from './ui/SectionHeading.astro';
-import { integratedSolutions as content } from '../data/solutions';
-import { getQuoteHref, integratedSolutionSlug, quoteRequest } from '../utils/contact';
+import { useContent } from '../i18n/content';
+import { getQuoteHref, integratedSolutionSlug, quoteEvent } from '../utils/contact';
 
 interface Props {
   /** true na home: o orçamento leva ao formulário da própria página (#contato). */
@@ -14,6 +14,8 @@ interface Props {
 }
 
 const { onHome = false } = Astro.props;
+const { locale, t } = useContent(Astro.url);
+const { integratedSolutions: content, ui } = t;
 ---
 
 <Section id="solucoes-integradas" spacing="loose">
@@ -32,7 +34,7 @@ const { onHome = false } = Astro.props;
         <Icon name="quote" class="mt-0.5 size-5 text-lavender" />
         <p class="leading-relaxed text-ice">
           <span class="mb-1 block font-mono text-xs tracking-widest text-lavender uppercase">
-            Exemplo
+            {ui.cards.example}
           </span>
           {content.example}
         </p>
@@ -96,8 +98,8 @@ const { onHome = false } = Astro.props;
 
   <p class="mt-10">
     <a
-      href={getQuoteHref(integratedSolutionSlug, { onHome })}
-      data-event={quoteRequest.event}
+      href={getQuoteHref(locale, integratedSolutionSlug, { onHome })}
+      data-event={quoteEvent}
       class="inline-block py-1 font-bold text-cyan hover:underline"
     >
       {content.quoteLinkLabel}

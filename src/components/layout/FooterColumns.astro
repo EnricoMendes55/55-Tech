@@ -3,38 +3,32 @@
 // Atendimento (WhatsApp oficial com o número formatado, Instagram e dias de atendimento).
 // Só canais e dados reais (src/data/site.ts): nada de e-mail, endereço ou telefone inventados.
 import Icon from '../ui/Icon.astro';
-import { site } from '../../data/site';
+import { useContent } from '../../i18n/content';
 import { formatWhatsApp, getDirectContact, instagramUrl } from '../../utils/contact';
 import { getPageName } from '../../utils/pages';
 import { getAuditOffer, getServices, servicePath } from '../../utils/services';
-import { getCurrentState, url } from '../../utils/url';
+import { getCurrentState, link } from '../../utils/url';
 
+const { locale, t } = useContent(Astro.url);
+const { site, ui } = t;
 const currentPath = Astro.url.pathname;
-const services = [...(await getServices()), await getAuditOffer()];
-const directContact = getDirectContact(await getPageName(currentPath));
-
-const institutional = [
-  { label: 'Quem somos', path: '/quem-somos/' },
-  { label: 'Nosso processo', path: '/#processo' },
-  { label: 'Para imobiliárias', path: '/imobiliarias/', event: 'real_estate_nav_click' },
-  { label: 'Contato', path: '/contato/' },
-  { label: 'Política de privacidade', path: '/privacidade/' },
-];
+const services = [...(await getServices(locale)), await getAuditOffer(locale)];
+const directContact = getDirectContact(locale, await getPageName(currentPath));
 
 const titleClass = 'font-mono text-xs tracking-[0.2em] text-lavender uppercase';
 const linkClass =
   'inline-block py-1 text-ice/80 transition hover:text-ice aria-[current]:text-cyan';
 ---
 
-<nav aria-label="Rodapé" class="contents">
+<nav aria-label={ui.footerNav} class="contents">
   <div>
-    <h2 class={titleClass}>Soluções</h2>
+    <h2 class={titleClass}>{ui.footerSolutions}</h2>
     <ul class="mt-4 space-y-1.5">
       {services.map((service) => (
         <li>
           <a
-            href={url(servicePath(service))}
-            aria-current={getCurrentState(servicePath(service), currentPath)}
+            href={link(servicePath(service), locale)}
+            aria-current={getCurrentState(servicePath(service), currentPath, locale)}
             class={linkClass}
           >
             {service.data.title}
@@ -45,14 +39,14 @@ const linkClass =
   </div>
 
   <div>
-    <h2 class={titleClass}>Institucional</h2>
+    <h2 class={titleClass}>{ui.footerInstitutional}</h2>
     <ul class="mt-4 space-y-1.5">
-      {institutional.map((item) => (
+      {ui.institutional.map((item) => (
         <li>
           <a
-            href={url(item.path)}
+            href={link(item.path, locale)}
             data-event={item.event}
-            aria-current={getCurrentState(item.path, currentPath)}
+            aria-current={getCurrentState(item.path, currentPath, locale)}
             class={linkClass}
           >
             {item.label}
@@ -64,7 +58,7 @@ const linkClass =
 </nav>
 
 <div>
-  <h2 class={titleClass}>Atendimento</h2>
+  <h2 class={titleClass}>{ui.footerSupport}</h2>
   <ul class="mt-4 space-y-4">
     {site.whatsapp && (
       <li>
@@ -79,7 +73,7 @@ const linkClass =
           <span>
             <span class="block text-sm text-muted">WhatsApp</span>
             <span class="font-display text-lg font-bold text-ice group-hover:text-cyan">
-              {formatWhatsApp()}
+              {formatWhatsApp(locale)}
             </span>
           </span>
         </a>

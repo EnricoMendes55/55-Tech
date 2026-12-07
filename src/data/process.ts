@@ -1,7 +1,6 @@
 // Etapas da contratação e da entrega, os passos depois do pedido de orçamento e os formatos de
 // trabalho. Os ícones são nomes de src/components/ui/icons.ts.
 import type { IconName } from '../components/ui/icons';
-import { showBusinessPartner } from './team';
 
 export interface Step {
   title: string;
@@ -56,12 +55,8 @@ export const afterRequestSteps: Step[] = [
   {
     title: 'Proposta personalizada',
     icon: 'file-text',
-    description: [
+    description:
       'Quando houver alinhamento, preparamos uma proposta com escopo, etapas, prazo, investimento e condições de pagamento.',
-      showBusinessPartner && 'A negociação é conduzida pelo Dr. Michel, de Negócios.',
-    ]
-      .filter(Boolean)
-      .join(' '),
   },
   {
     title: 'O projeto começa',
@@ -70,6 +65,12 @@ export const afterRequestSteps: Step[] = [
       'O trabalho começa com a proposta aprovada, o contrato formalizado, a entrada confirmada e os materiais necessários disponíveis. A partir daí, seguimos em etapas e entregas.',
   },
 ];
+
+/**
+ * Completa a etapa "Proposta personalizada" quando o Sócio de Negócios está visível
+ * (`showBusinessPartner`, em team.ts).
+ */
+export const negotiationNote = 'A negociação é conduzida pelo Dr. Michel, de Negócios.';
 
 export const workFormats: Step[] = [
   {

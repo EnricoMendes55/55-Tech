@@ -1,0 +1,61 @@
+---
+// /contato/: topo com o formulário completo ao lado (âncora pública #formulario), o que acontece
+// depois da solicitação (linha do tempo) e as perguntas frequentes. Sem área de conversão no
+// rodapé: a página já tem o formulário completo.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import ContactChannels from '../components/ContactChannels.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import TrustList from '../components/TrustList.astro';
+import Faq from '../components/Faq.astro';
+import { useContent } from '../i18n/content';
+import { link } from '../utils/url';
+
+const { locale, t } = useContent(Astro.url);
+const { afterRequestSteps, hiring } = t;
+const page = t.pages.contactPage;
+---
+
+<BaseLayout title={page.seoTitle} description={page.seoDescription}>
+  <PageHero
+    breadcrumbs={[{ label: page.eyebrow }]}
+    eyebrow={page.eyebrow}
+    title={page.title}
+    description={page.description}
+  >
+    <div class="w-full">
+      <TrustList />
+      <ContactChannels class="mt-10 border-t border-surface pt-8" />
+    </div>
+    {/* Âncora pública dos botões "Solicitar orçamento" (/contato/#formulario). */}
+    <div slot="aside" id="formulario" data-enter="right" class="[--enter-i:1] lg:self-start">
+      <ContactForm />
+    </div>
+  </PageHero>
+
+  <Section tone="alt">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div data-reveal="left">
+        <SectionHeading
+          eyebrow={page.next.eyebrow}
+          title={page.next.title}
+          description={page.next.description}
+        />
+        <p class="mt-8">
+          <a
+            href={link('/servicos/#contratacao', locale)}
+            class="inline-block py-1 font-bold text-cyan hover:underline"
+          >
+            {hiring.linkLabel}
+          </a>
+        </p>
+      </div>
+      <ProcessSteps items={afterRequestSteps} layout="timeline" />
+    </div>
+  </Section>
+
+  <Faq />
+</BaseLayout>

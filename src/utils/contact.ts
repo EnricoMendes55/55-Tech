@@ -1,18 +1,24 @@
+// Contatos e pedido de orçamento, já no idioma da página. Usado no build, nunca no navegador.
+import { getContent } from '../i18n/content';
+import type { Locale } from '../i18n/locales';
 import { site } from '../data/site';
-import { url } from './url';
+import { link } from './url';
+import { getWhatsAppUrl } from './whatsapp';
+
+export { getWhatsAppUrl };
 
 export const instagramUrl = `https://www.instagram.com/${site.instagram}/`;
 
-/** Número do WhatsApp para exibir: '5548996232174' → '(48) 99623-2174'. */
-export function formatWhatsApp(digits: string = site.whatsapp): string {
+/**
+ * Número do WhatsApp para exibir: '5548996232174' → '(48) 99623-2174' em português e
+ * '+55 48 99623-2174' nos outros idiomas.
+ */
+export function formatWhatsApp(locale: Locale, digits: string = site.whatsapp): string {
   const local = digits.replace(/^55/, '');
   const match = local.match(/^(\d{2})(\d{4,5})(\d{4})$/);
-  return match ? `(${match[1]}) ${match[2]}-${match[3]}` : digits;
-}
-
-export function getWhatsAppUrl(message?: string): string {
-  const text = message ? `?text=${encodeURIComponent(message)}` : '';
-  return `https://wa.me/${site.whatsapp}${text}`;
+  if (!match) return digits;
+  const [, area, start, end] = match;
+  return locale === 'pt' ? `(${area}) ${start}-${end}` : `+55 ${area} ${start}-${end}`;
 }
 
 export interface DirectContact {
@@ -23,16 +29,17 @@ export interface DirectContact {
   event: string;
 }
 
-const instagramContact: DirectContact = {
-  label: 'Falar no Instagram',
+const instagramContact = (locale: Locale): DirectContact => ({
+  label: getContent(locale).ui.contact.instagram,
   channel: 'Instagram',
   href: instagramUrl,
   event: 'instagram_click',
-};
+});
 
-function whatsAppContact(message: string): DirectContact {
+function whatsAppContact(locale: Locale, message: string): DirectContact {
+  if (!site.whatsapp) return instagramContact(locale);
   return {
-    label: 'Falar no WhatsApp',
+    label: getContent(locale).ui.contact.whatsApp,
     channel: 'WhatsApp',
     href: getWhatsAppUrl(message),
     event: 'whatsapp_click',
@@ -43,48 +50,37 @@ function whatsAppContact(message: string): DirectContact {
  * Contato direto (alternativa ao pedido de orçamento): WhatsApp quando houver número, Instagram
  * enquanto não houver. A mensagem pronta cita a página de origem, quando ela tiver nome.
  */
-export function getDirectContact(pageName?: string): DirectContact {
-  if (!site.whatsapp) return instagramContact;
-  const origin = pageName ? ` (página: ${pageName})` : '';
-  return whatsAppContact(`Olá! Vim pelo site da 55 Tech${origin} e gostaria de conversar.`);
+export function getDirectContact(locale: Locale, pageName?: string): DirectContact {
+  const { contact } = getContent(locale).ui;
+  const origin = pageName ? contact.pageOrigin.replace('{page}', pageName) : '';
+  return whatsAppContact(locale, contact.generalMessage.replace('{origin}', origin));
 }
 
-/** Frase antes do contato direto, ao lado do formulário ("Prefere conversar direto?"). */
-export const directContactLead = 'Prefere conversar direto?';
-
 /** Contato direto com a mensagem do WhatsApp já citando o assunto (ex.: o nome do serviço). */
-export function getContactAbout(subject: string): DirectContact {
-  if (!site.whatsapp) return instagramContact;
-  return whatsAppContact(`Olá! Vim pelo site da 55 Tech e quero conversar sobre ${subject}.`);
+export function getContactAbout(locale: Locale, subject: string): DirectContact {
+  const { contact } = getContent(locale).ui;
+  return whatsAppContact(locale, contact.aboutMessage.replace('{subject}', subject));
 }
 
 /** Contato direto com uma mensagem pronta própria (ex.: a da página para imobiliárias). */
-export function getContactWithMessage(message: string): DirectContact {
-  if (!site.whatsapp) return instagramContact;
-  return whatsAppContact(message);
+export function getContactWithMessage(locale: Locale, message: string): DirectContact {
+  return whatsAppContact(locale, message);
 }
 
-/** Ação principal do site: pedir um orçamento pelo formulário de contato. */
-export const quoteRequest = {
-  label: 'Solicitar orçamento',
-  /** Rótulo visível no cabeçalho em telas estreitas; o nome acessível continua `label`. */
-  shortLabel: 'Orçamento',
-  event: 'quote_request_click',
-  /** Rótulo do mesmo pedido quando o assunto é a Auditoria Digital 55. */
-  auditLabel: 'Solicitar a Auditoria',
-};
+/** Evento de analytics da ação principal do site: pedir um orçamento pelo formulário. */
+export const quoteEvent = 'quote_request_click';
 
 /** Valor de `?servico=` que seleciona "Mais de um serviço (solução integrada)" no formulário. */
 export const integratedSolutionSlug = 'solucao-integrada';
 
 /**
- * Link para o formulário de orçamento. `serviceId` (nome do arquivo do serviço ou
+ * Link para o formulário de orçamento. `serviceId` (nome do arquivo do serviço em português ou
  * `integratedSolutionSlug`) chega como `?servico=` e deixa o assunto já selecionado.
  * Na home, o formulário é a seção #contato da própria página. Sem WhatsApp não há formulário,
  * então o link leva à página de contato, que mostra os outros canais.
  */
-export function getQuoteHref(serviceId?: string, { onHome = false } = {}): string {
-  if (!site.whatsapp) return url('/contato/');
+export function getQuoteHref(locale: Locale, serviceId?: string, { onHome = false } = {}): string {
+  if (!site.whatsapp) return link('/contato/', locale);
   const query = serviceId ? `?servico=${serviceId}` : '';
-  return onHome ? url(`/${query}#contato`) : url(`/contato/${query}#formulario`);
+  return link(onHome ? `/${query}#contato` : `/contato/${query}#formulario`, locale);
 }

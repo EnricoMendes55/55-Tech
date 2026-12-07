@@ -5,7 +5,9 @@ import Section from '../layout/Section.astro';
 import Card from '../ui/Card.astro';
 import Icon from '../ui/Icon.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { realEstateIssues as content } from '../../data/realEstate';
+import { useContent } from '../../i18n/content';
+
+const { realEstateIssues: content } = useContent(Astro.url).t.realEstate;
 ---
 
 <Section id={content.anchor} tone="band">

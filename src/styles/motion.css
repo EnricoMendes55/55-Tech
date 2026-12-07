@@ -46,11 +46,13 @@
   data-enter-soft: começa semivisível em vez de transparente (título e botões nunca somem).
   Com a abertura (html.intro), as entradas só deslocam, sem transparência: o conteúdo já está
   pintado por baixo da camada, que se dissolve enquanto ele se encaixa.
+  Preenchimento "backwards": ao terminar, a animação sai de cena e o elemento volta exatamente ao
+  estilo original (sem transform residual, camada própria ou contexto de empilhamento).
 */
 @media (prefers-reduced-motion: no-preference) {
   [data-enter],
   [data-enter-stagger] > * {
-    animation: var(--enter-name, enter-up) var(--motion-slow) var(--ease-out-expo) both;
+    animation: var(--enter-name, enter-up) var(--motion-slow) var(--ease-out-expo) backwards;
     animation-delay: calc(var(--enter-base, 0ms) + var(--enter-i, 0) * var(--motion-stagger));
   }
   [data-enter='left'],
@@ -79,7 +81,7 @@
     --enter-from: 0.35;
   }
   [data-enter-glow] {
-    animation: glow-bloom 1800ms var(--ease-out-quart) var(--enter-base, 0ms) both;
+    animation: glow-bloom 1800ms var(--ease-out-quart) var(--enter-base, 0ms) backwards;
   }
 
   html.intro [data-enter],
@@ -161,7 +163,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html.intro [data-site-header] {
-    animation: header-drop 800ms var(--ease-out-expo) var(--intro-handoff) both;
+    animation: header-drop 800ms var(--ease-out-expo) var(--intro-handoff) backwards;
   }
   html.intro [data-site-header]::after {
     content: '';
@@ -172,7 +174,7 @@
     background: var(--gradient-brand);
     opacity: 0;
     pointer-events: none;
-    animation: header-line 1400ms var(--ease-out-quart) calc(var(--intro-handoff) + 120ms) both;
+    animation: header-line 1400ms var(--ease-out-quart) calc(var(--intro-handoff) + 120ms) backwards;
   }
   html.intro:not(.intro-go) [data-site-header],
   html.intro:not(.intro-go) [data-site-header]::after {

@@ -192,6 +192,34 @@ O evento só é enviado se o GA4 estiver ativo e o visitante tiver aceitado.
 
 **Trocar as logos** — substitua os arquivos em `src/assets/` mantendo os nomes.
 Um SVG ou PNG transparente exportado do arquivo de design dá mais nitidez que os recortes atuais.
+A logo completa da abertura (`src/assets/brand/logo-complete.png`) é uma cópia sem edição do
+arquivo oficial da identidade (`55 Tech logo.png`, 725 × 724 px). Ao trocar, use de novo o
+arquivo original aprovado, nunca uma recriação; uma versão maior (por exemplo, 1450 px) deixa a
+abertura mais nítida em telas de alta densidade.
+
+**Movimento (Fase 5.3)** — linguagem "precisão tecnológica": entradas curtas pelos lados ou de
+baixo, desaceleração longa e encaixe; nada em loop. Visão geral em `architecture.md` ("Movimento").
+
+- **Desligar:** em `src/scripts/motion/config.ts`, `enabled: false` desliga tudo o que é feito
+  por script; `smoothScroll`, `reveals` e `parallax` desligam cada recurso. A abertura sai
+  removendo `<BrandIntro />` do `BaseLayout`. As entradas do topo são CSS: remover os atributos
+  `data-enter` do componente.
+- **Ajustar:** tempos, curvas e distâncias do CSS (topo e abertura) em `src/styles/motion.css`
+  (`:root`); os dos scripts (entradas na rolagem, rolagem suave) em `config.ts`.
+- **Animar uma seção nova:** só atributos no componente, sem script novo.
+  - `data-reveal="left|right|up|scale|mask"`: o elemento entra ao chegar na tela.
+  - `data-reveal-group="up"`: os filhos entram em sequência, linha por linha da grade; para
+    escolher os itens, `data-reveal-items=":scope > ul > li"`.
+  - `data-parallax="0.08"`: profundidade na rolagem, só no computador (negativo = mais rápido).
+    Usar em imagens e decoração, nunca em texto, botão ou campo.
+  - `data-enter="left|right|up|mask"` (ordem em `[--enter-i:N]`) e `data-enter-stagger`: entradas
+    no carregamento, só para o que aparece no topo da página. `data-enter-soft` em títulos e
+    botões, que nunca começam invisíveis.
+- **Regras:** o conteúdo é visível por padrão (o script só esconde o que está abaixo da tela);
+  formulários nunca se movem depois de aparecer; Privacidade e 404 usam `motion="minimal"`.
+- **Rever a abertura localmente:** `npm run dev` e abrir http://localhost:4321/?intro=1
+  (`?intro=0` pula). Esse controle só existe no ambiente local e não vai para o build. No site
+  publicado, ela aparece de novo numa aba nova.
 
 ## Padrões de nomes
 

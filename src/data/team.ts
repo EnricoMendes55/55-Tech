@@ -7,7 +7,15 @@ interface TeamMember {
   initials: string;
   role: string;
   description: string;
+  /** false: os dados ficam guardados, mas a pessoa não aparece no site. */
+  visible?: boolean;
 }
+
+/**
+ * Sócio de Negócios (Dr. Michel): fora do site, com os dados guardados. Para voltar a exibir, troque
+ * para true: ele reaparece na Home, em /quem-somos/ e na etapa de proposta de /contato/.
+ */
+export const showBusinessPartner = false;
 
 export const teamSection = {
   /** Âncora pública da seção em /quem-somos/ (link "Conheça a equipe" da home). */
@@ -22,7 +30,7 @@ export const teamPreview = {
   linkLabel: 'Conheça a equipe →',
 };
 
-export const team: TeamMember[] = [
+const members: TeamMember[] = [
   {
     name: 'Enrico Mendes',
     initials: 'EM',
@@ -34,6 +42,7 @@ export const team: TeamMember[] = [
     name: 'Dr. Michel Balvedi',
     initials: 'MB',
     role: 'Sócio · Negócios',
+    visible: showBusinessPartner,
     description:
       'Responsável pelo desenvolvimento de negócios, networking, relacionamento comercial, prospecção e vendas.',
   },
@@ -45,3 +54,6 @@ export const team: TeamMember[] = [
       'Responsável pelo atendimento administrativo, relacionamento com clientes, acompanhamento e suporte.',
   },
 ];
+
+/** Quem aparece no site. */
+export const team = members.filter((member) => member.visible !== false);

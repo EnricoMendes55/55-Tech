@@ -81,6 +81,10 @@ Sobre da home (só nome e cargo, com o link "Conheça a equipe →", em `teamPre
 equipe citados nas etapas de `/contato/` ficam em `src/data/process.ts`: ao mudar um nome ou
 cargo, confira os dois arquivos.
 
+Para esconder alguém sem apagar os dados, use `visible` no cadastro. O Sócio de Negócios está fora
+do site: `showBusinessPartner = true`, em `team.ts`, traz de volta o card, a prévia da Home e a
+frase sobre a negociação em `/contato/`.
+
 **Itens do menu** — `navigation` em `src/data/site.ts`. Cada item tem `label` e `path`:
 âncora da página inicial (`'/#servicos'`) ou página (`'/servicos/'`). O caminho é URL pública;
 mudar quebra links já compartilhados. Header e rodapé leem a mesma lista. `featured: true` (no

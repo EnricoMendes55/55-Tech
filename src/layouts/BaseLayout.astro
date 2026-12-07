@@ -9,6 +9,8 @@ import monoFont from '@fontsource/space-mono/files/space-mono-latin-400-normal.w
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import BrandIntro from '../components/layout/BrandIntro.astro';
+import MotionScript from '../components/layout/MotionScript.astro';
 import { coverage, site } from '../data/site';
 import { getWhatsAppUrl, instagramUrl } from '../utils/contact';
 import { url } from '../utils/url';
@@ -31,6 +33,12 @@ interface Props {
   footerForm?: boolean;
   /** true quando a página termina numa seção que continua no rodapé (Contato da Home). */
   joinFooter?: boolean;
+  /**
+   * Movimento (Fase 5.3). "full" (padrão): abertura da marca na primeira página da sessão,
+   * entradas na rolagem, profundidade e rolagem suave. "minimal": página simples e imediata, sem
+   * abertura nem script de movimento (Privacidade e 404).
+   */
+  motion?: 'full' | 'minimal';
 }
 
 const {
@@ -41,6 +49,7 @@ const {
   ogImage: ogImagePath = '/og.png',
   footerForm = false,
   joinFooter = false,
+  motion = 'full',
 } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
@@ -102,6 +111,7 @@ const jsonLd = {
     ))}
   </head>
   <body class="antialiased">
+    {motion === 'full' && <BrandIntro />}
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ice focus:px-4 focus:py-2 focus:text-deep-black"
@@ -114,6 +124,7 @@ const jsonLd = {
     </main>
     <Footer showForm={footerForm} joined={joinFooter} />
     <ConsentBanner />
+    {motion === 'full' && <MotionScript />}
     {/* Estatísticas agregadas, sem cookies: só com o token preenchido em src/data/site.ts. */}
     {site.cloudflareAnalyticsToken && (
       <script

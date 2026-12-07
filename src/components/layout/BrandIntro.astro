@@ -10,7 +10,7 @@
 //
 // Quando NÃO aparece: sem JavaScript, com movimento reduzido, com economia de dados, ao abrir um
 // link com âncora (#), no voltar/avançar, depois da primeira página da aba (sessionStorage) e se a
-// logo não estiver pronta em 250 ms. Qualquer tecla, clique, toque ou roda encerra na hora. A saída
+// logo não estiver pronta em 200 ms. Qualquer tecla, clique, toque ou roda encerra na hora. A saída
 // é uma animação CSS: mesmo que o script pare no meio, a camada some sozinha.
 // Estilos e tempos em src/styles/motion.css; para desligar, remover <BrandIntro /> do BaseLayout.
 import { getImage } from 'astro:assets';
@@ -59,12 +59,18 @@ const script = `(() => {
   const events = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
   const release = () => events.forEach((type) => removeEventListener(type, skip, true));
   function skip() {
+    // A saída parte da opacidade atual (a camada pode já estar se dissolvendo), sem "voltar".
+    intro.style.setProperty('--skip-from', getComputedStyle(intro).opacity);
     root.classList.add('intro-skip');
     release();
   }
   events.forEach((type) => addEventListener(type, skip, { capture: true, passive: true }));
-  setTimeout(() => root.classList.contains('intro-go') || skip(), 250);
-  img.decode().then(() => root.classList.add('intro-go'), skip);
+  // A logo tem 200 ms para ficar pronta (medidos no relógio, não só no temporizador, que atrasa
+  // com o processador ocupado); depois disso, a abertura é pulada e o total nunca passa de ~1,1 s.
+  const start = performance.now();
+  const ready = () => (performance.now() - start <= 200 ? root.classList.add('intro-go') : skip());
+  setTimeout(() => root.classList.contains('intro-go') || skip(), 200);
+  img.decode().then(ready, skip);
   intro.addEventListener('animationend', (event) => {
     if (event.target !== intro) return;
     release();

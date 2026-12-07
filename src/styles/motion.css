@@ -21,8 +21,8 @@
     Abertura: duração total depois que a logo está pronta, e o momento em que o topo começa a se
     montar (a camada ainda está se dissolvendo: as duas coisas formam um só movimento).
   */
-  --intro-total: 960ms;
-  --intro-handoff: 540ms;
+  --intro-total: 880ms;
+  --intro-handoff: 500ms;
 }
 
 @media (max-width: 63.99rem) {
@@ -221,10 +221,10 @@ html.intro .brand-intro {
   overflow: hidden;
   isolation: isolate;
   background: var(--color-deep-black);
-  /* Trava de segurança: se o script parar antes de a logo ficar pronta, a camada some em 1,2 s. */
+  /* Trava de segurança: se o script parar antes de a logo ficar pronta, a camada some em 1,1 s. */
   animation:
     intro-out var(--intro-total) linear both,
-    intro-failsafe 1ms linear 1200ms forwards;
+    intro-failsafe 1ms linear 1100ms forwards;
 }
 
 .brand-intro-glow {
@@ -296,12 +296,12 @@ html.intro:not(.intro-go) :is(.brand-intro-logo, .brand-intro-sheen, .brand-intr
 }
 
 /*
-  Encerrada por interação (ou logo indisponível): some em 220 ms, sem prender o visitante.
+  Encerrada por interação (ou logo indisponível): some em 160 ms, sem prender o visitante.
   Seletor tão específico quanto o da pausa acima, e depois dele, para sempre vencer.
 */
 html.intro.intro-skip .brand-intro {
   pointer-events: none;
-  animation: intro-skip 220ms var(--ease-out-quart) forwards;
+  animation: intro-skip 160ms var(--ease-out-quart) forwards;
 }
 
 @keyframes intro-out {
@@ -325,6 +325,9 @@ html.intro.intro-skip .brand-intro {
 }
 
 @keyframes intro-skip {
+  from {
+    opacity: var(--skip-from, 1);
+  }
   to {
     opacity: 0;
     visibility: hidden;

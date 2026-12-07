@@ -57,6 +57,9 @@ function frames(kind: Kind, mobile: boolean): Keyframe[] {
 }
 
 function play(targets: Target[], mobile: boolean) {
+  // Primeiro todos voltam a ser visíveis pelo CSS; a animação (aplicada na mesma tarefa, antes da
+  // próxima pintura) é que os traz do estado inicial. Se ela falhar, ficam simplesmente visíveis.
+  targets.forEach(({ el }) => el.classList.remove(PENDING));
   for (const { el, kind, delay } of targets) {
     // fill "backwards": segura o estado inicial durante o atraso e, ao terminar, devolve o controle
     // ao CSS (o hover dos cards volta a funcionar normalmente).
@@ -66,7 +69,6 @@ function play(targets: Target[], mobile: boolean) {
       delay,
       fill: 'backwards',
     });
-    el.classList.remove(PENDING);
   }
 }
 

@@ -331,9 +331,9 @@ Ajustes e manutenção em `maintenance.md` ("Movimento").
   elemento que recebe foco pelo teclado aparece na hora.
 - **Abertura sem espera:** dura no máximo cerca de 1,1 s, não espera carregamento nem mostra
   porcentagem. Só aparece com JavaScript, sem movimento reduzido nem economia de dados, sem
-  âncora no endereço e fora do voltar/avançar; é pulada se a logo não estiver pronta em 250 ms.
+  âncora no endereço e fora do voltar/avançar; é pulada se a logo não estiver pronta em 200 ms.
   Qualquer tecla, clique, toque ou roda encerra. A saída é uma animação CSS com uma trava de
-  1,2 s: mesmo que o script pare, a camada some sozinha. O topo é pintado por baixo da camada
+  1,1 s: mesmo que o script pare, a camada some sozinha. O topo é pintado por baixo da camada
   com opacidade total e só se desloca, para não atrasar o LCP.
 - **Logo:** sempre o arquivo oficial (`assets/brand/logo-complete.png`), como uma única
   imagem. AVIF de qualidade 92 (cerca de 32 KB; diferença média de 1,6 em 255 nos pixels da

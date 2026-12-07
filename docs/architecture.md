@@ -303,7 +303,7 @@ dispositivos, campanha para imobiliárias, rodapé com área de conversão e for
 - Composição própria da seção de imobiliárias para o celular.
 - Pendências anteriores à fase: HSTS e estatísticas de acesso (ver `deployment.md`).
 
-## Movimento (Fase 5.3, em desenvolvimento)
+## Movimento (Fase 5.3, publicada em 07/12/2026)
 
 Linguagem "slide & fade" em cascata: cada elemento começa transparente e um pouco deslocado (pelo
 lado ou de baixo) e desliza até a posição original enquanto ganha opacidade, com a curva

@@ -69,6 +69,18 @@ Painel → Workers & Pages → `55-tech` → Deployments → na versão desejada
 É imediato e vale para as 100 versões mais recentes. Depois, corrija o problema na `main` com um
 novo commit (de preferência `git revert`), para que o próximo push não publique o erro de novo.
 
+### Versões publicadas
+
+| Data       | Versão                              | Commit na `main` | Versão na Cloudflare |
+| ---------- | ----------------------------------- | ---------------- | -------------------- |
+| 06/12/2026 | Fase 5.1 (oferta para imobiliárias) | `770b69f`        | —                    |
+| 07/12/2026 | Fase 5.2 (evolução visual)          | `c250500`        | `f33eb065`           |
+
+Para voltar à versão anterior à Fase 5.2: rollback no painel para a versão publicada a partir do
+`770b69f` e, na `main`, `git revert --no-commit 770b69f..c250500` seguido de um commit (ou um novo commit que
+restaure o conteúdo do `770b69f`). Commits só de documentação, como o registro desta tabela,
+também disparam um build, que publica o mesmo site.
+
 ## Domínio, HTTPS e redirecionamentos (painel da Cloudflare)
 
 - `55techsolutions.com`: Custom Domain do Worker (a Cloudflare cria o registro DNS e o

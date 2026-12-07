@@ -273,6 +273,28 @@ src/
   grades com várias colunas ou cabeçalhos novos, siga o mesmo padrão e confira com a letra do
   navegador em 200% (no Chrome: Configurações › Aparência › Tamanho da fonte › Personalizar).
 
+## Evolução visual (Fase 5.2, publicada em 07/12/2026)
+
+Novo sistema visual (ícones, selos, superfícies, tons de seção), hero com a composição de
+dispositivos, campanha para imobiliárias, rodapé com área de conversão e formulário compacto e
+`PageHero` nas páginas internas. Textos comerciais, URLs, âncoras e metadados não mudaram.
+
+**Limitações aceitas na aprovação:**
+
+- O maior elemento do topo passou a ser uma imagem (o mockup na Home e a foto de campanha em
+  `/imobiliarias/`): o LCP no celular subiu (produção: cerca de 1,4 s; Lighthouse 98–100).
+- No celular, a demonstração da seção de imobiliárias da Home fica pequena (ilustrativa, com o
+  aviso legível).
+- Em 1024 px, os botões do hero ficam um embaixo do outro.
+- No celular, as colunas do rodapé ficam empilhadas e o rodapé é longo.
+- CSS comprimido cerca de 3,4 KB maior e HTML da Home cerca de 7 KB maior que antes.
+
+**Melhorias futuras possíveis (sem compromisso, cada uma com aprovação):**
+
+- Colunas "Soluções" e "Institucional" lado a lado no rodapé do celular.
+- Composição própria da seção de imobiliárias para o celular.
+- Pendências anteriores à fase: HSTS e estatísticas de acesso (ver `deployment.md`).
+
 ## Estrutura-alvo (roteiro multipágina)
 
 Planejada para as próximas fases, sujeita a aprovação a cada etapa:

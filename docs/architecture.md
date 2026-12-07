@@ -349,6 +349,19 @@ Ajustes e manutenção em `maintenance.md` ("Movimento").
   marca), com o PNG original sem recompressão para navegadores sem AVIF. Os efeitos (opacidade,
   escala de 0,96 a 1 e a linha de luz abaixo) são externos e temporários; `mix-blend-mode: lighten`
   funde o fundo quase preto do arquivo ao deep black sem alterar a marca.
+- **Entradas na rolagem (Bloco B):** em duas colunas, o texto vem da esquerda e o elemento
+  visual da direita; grades e listas sobem. O que chega à tela junto entra em cascata (até 4
+  passos). Só é escondido o que está totalmente abaixo da tela ao iniciar; a seção de um link com
+  âncora e o fim da página que nunca chegaria ao ponto de entrada ficam sempre visíveis. Focar um
+  campo termina a entrada na hora. `main` e `footer` usam `overflow-x: clip` para os
+  deslocamentos laterais não criarem rolagem.
+- **Topo das páginas internas:** a mesma cascata do hero da Home (`PageHero` e o topo de
+  `/imobiliarias/`). Quando a abertura da marca aparece numa página interna, o `PageHero` já fica
+  pronto por baixo dela, para o título não esperar para ser desenhado.
+- **Custo conhecido:** onde o título ou a imagem principal começam transparentes, o LCP medido
+  pelo Chrome só os registra ao fim da animação (cerca de 0,7 a 0,8 s numa navegação sem
+  abertura). Se isso passar a importar, a saída é o título só deslizar, sem fade.
+- **Sem transições entre páginas** (View Transitions): competiriam com a entrada do topo.
 - **Celular:** deslocamentos menores (20–24 px pelos lados, 12 px de baixo) e cascata de 60 ms.
 - **Movimento reduzido:** sem abertura nem entradas, inclusive se a preferência mudar durante a
   visita.

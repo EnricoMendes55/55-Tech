@@ -210,11 +210,16 @@ com opacidade, e para exatamente no lugar; nada em loop. Visão geral em `archit
   12–20 px) e a duração entre 400 e 650 ms.
 - **Animar uma seção nova:** só atributos no componente, sem script novo.
   - `data-reveal="left|right|up"`: o elemento entra ao chegar na tela.
-  - `data-reveal-group="up"`: os filhos entram em sequência, linha por linha da grade; para
+  - `data-reveal-group="up"`: os filhos entram em sequência conforme chegam à tela; para
     escolher os itens, `data-reveal-items=":scope > ul > li"`.
+  - `data-reveal-order="2"`: espera mais dois passos da cascata (para entrar por último).
+  - Não coloque o atributo em um elemento fixo ao rolar (`sticky`): use um filho dele.
+  - Componentes que recebem a entrada por prop: `ContactForm` (`reveal="right"`), `Button` e
+    `Prose` (`data-reveal`).
   - `data-enter="left|right|up"` (ordem em `[--enter-i:N]`) e `data-enter-stagger="up"`
     (filhos em sequência, a partir de `[--stagger-start:N]`): entradas no carregamento, só para
-    o que aparece no topo da página.
+    o que aparece no topo da página. No `PageHero`, o elemento do slot `aside` leva
+    `data-enter="right"` no componente que o fornece.
   - Anime só `transform` e `opacity`, uma animação por elemento. Nada de desfoque animado,
     máscaras, parallax ou animações contínuas.
 - **Regras:** o conteúdo é visível por padrão (o script só esconde o que está abaixo da tela);

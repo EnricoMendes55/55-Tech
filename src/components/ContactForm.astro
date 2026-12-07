@@ -15,9 +15,11 @@ import { counterText } from '../scripts/needCounter';
 
 interface Props {
   compact?: boolean;
+  /** Entrada na rolagem (camada de movimento). */
+  reveal?: 'right' | 'up';
 }
 
-const { compact = false } = Astro.props;
+const { compact = false, reveal } = Astro.props;
 const services = await getServices();
 const audit = await getAuditOffer();
 const { openings } = quoteMessage;
@@ -47,6 +49,7 @@ const fieldClass =
     id="contact-form"
     class="p-6 shadow-[0_30px_80px_-40px_var(--color-violet)] sm:p-8"
     novalidate
+    data-reveal={reveal}
     data-page={pageName}
     data-error-required={text.errors.required}
     data-error-select={text.errors.select}

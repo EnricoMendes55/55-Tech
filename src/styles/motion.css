@@ -36,6 +36,15 @@
 }
 
 /*
+  Entradas pelos lados: o deslocamento temporário nunca cria rolagem lateral. `clip` (e não
+  `hidden`) não cria área de rolagem, então os elementos fixos ao rolar (sticky) continuam valendo.
+*/
+main,
+footer {
+  overflow-x: clip;
+}
+
+/*
   Entradas do topo, no carregamento: data-enter="left|right|up" e a ordem na cascata em --enter-i
   (ex.: class="[--enter-i:2]"). São só CSS: começam com a primeira pintura, sem esperar script,
   e terminam mesmo que o JavaScript falhe. data-enter-stagger escalona os filhos diretos (até 4)
@@ -101,6 +110,14 @@
     (mesmo quando o pulo acontece antes de a logo ficar pronta).
   */
   html.intro.intro-skip :is([data-enter], [data-enter-stagger] > *) {
+    animation: none;
+  }
+  /*
+    Páginas internas que abrem a sessão: o topo (PageHero) fica pronto por baixo da abertura, e a
+    dissolução da camada já o revela. Assim o título não espera para ser desenhado (carregamento
+    principal, LCP). Nas navegações seguintes, a entrada normal.
+  */
+  html.intro [data-page-hero] [data-enter] {
     animation: none;
   }
 }

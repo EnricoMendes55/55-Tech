@@ -19,9 +19,9 @@ export const revealTokens = {
   easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
   distanceSide: [32, 20],
   distanceUp: [16, 12],
-  /** Intervalo entre os itens de um grupo (ms) e máximo de itens escalonados no celular. */
+  /** Intervalo da cascata (ms) e quantos passos ela tem no máximo. */
   stagger: [80, 60],
-  mobileMaxStagger: 4,
+  maxStagger: 4,
   /** O elemento entra quando o topo dele passa desta fração da altura da tela. */
   viewportTrigger: 0.88,
 } as const;

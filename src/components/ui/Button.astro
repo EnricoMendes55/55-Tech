@@ -21,6 +21,8 @@ interface Props {
    */
   wrap?: boolean;
   class?: string;
+  /** Entrada na rolagem (camada de movimento). */
+  'data-reveal'?: 'left' | 'right' | 'up';
 }
 
 const {
@@ -34,6 +36,7 @@ const {
   ariaLabel,
   wrap = false,
   class: className,
+  'data-reveal': reveal,
 } = Astro.props;
 
 const variants = {
@@ -51,6 +54,7 @@ const sizes = {
 <a
   href={href}
   data-event={event}
+  data-reveal={reveal}
   aria-label={ariaLabel}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}

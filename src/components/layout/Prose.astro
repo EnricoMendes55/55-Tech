@@ -1,14 +1,16 @@
 ---
 // Estilo do texto longo vindo de Markdown (páginas de serviço, futuramente artigos e cases).
 // O HTML do Markdown não recebe classes, por isso os estilos ficam aqui, com os tokens da marca.
-interface Props {
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
   class?: string;
 }
 
-const { class: className } = Astro.props;
+const { class: className, ...attrs } = Astro.props;
 ---
 
-<div class:list={['prose-content', className]}>
+<div class:list={['prose-content', className]} {...attrs}>
   <slot />
 </div>
 

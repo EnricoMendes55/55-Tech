@@ -1,0 +1,36 @@
+---
+// Seletor "Exibir valores em": R$, US$ e €. Vale para o site inteiro (scripts/currency.ts).
+// Sem JavaScript fica oculto: os preços aparecem na moeda padrão do idioma.
+import { currencies } from '../data/pricing';
+import { useContent } from '../i18n/content';
+import type { Currency } from '../i18n/locales';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const { price } = useContent(Astro.url).t.ui;
+const codes = Object.keys(currencies) as Currency[];
+---
+
+<div
+  role="group"
+  aria-label={price.switchLabel}
+  class:list={['currency-switch flex flex-wrap items-center justify-between gap-3', className]}
+>
+  <span class="text-muted" aria-hidden="true">{price.switchLabel}</span>
+  <span class="inline-flex gap-1 rounded-full border border-stroke bg-deep-black/60 p-1">
+    {codes.map((code) => (
+      <button
+        type="button"
+        data-set-currency={code}
+        aria-pressed="false"
+        class="min-w-14 rounded-full px-4 py-2 text-sm font-bold text-muted transition hover:text-ice aria-pressed:bg-surface aria-pressed:text-ice"
+      >
+        {currencies[code].symbol}
+        <span class="sr-only"> ({price.names[code]})</span>
+      </button>
+    ))}
+  </span>
+</div>

@@ -12,6 +12,8 @@ import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import ServiceCard from '../components/ServiceCard.astro';
+import CurrencySwitch from '../components/CurrencySwitch.astro';
+import Price from '../components/Price.astro';
 import ServiceEmblem from '../components/ServiceEmblem.astro';
 import { useContent } from '../i18n/content';
 import { getContactAbout, getQuoteHref, quoteEvent } from '../utils/contact';
@@ -140,6 +142,10 @@ const serviceJsonLd = {
               </p>
             </div>
           )}
+          <div class="mt-5 border-t border-surface pt-5">
+            <Price service={serviceKey(entry)} />
+            <CurrencySwitch class="mt-4 text-sm" />
+          </div>
           <Button href={quote.href} event={quoteEvent} wrap class="mt-6 w-full">
             {quote.label}
           </Button>

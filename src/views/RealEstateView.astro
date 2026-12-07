@@ -27,7 +27,7 @@ const serviceJsonLd = {
   description: seo.description,
   url: new URL(Astro.url.pathname, Astro.site).href,
   audience: { '@type': 'BusinessAudience', audienceType: seo.audience },
-  areaServed: { '@type': 'Country', name: coverage.country },
+  areaServed: coverage.area,
   provider: {
     '@type': 'Organization',
     name: site.name,

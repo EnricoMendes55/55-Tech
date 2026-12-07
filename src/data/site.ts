@@ -30,16 +30,16 @@ export const site: Site = {
   whatsapp: '5548996232174',
   email: '',
   instagram: '55.tech',
-  availability: 'Atendimento de segunda a sexta-feira, para empresas de todo o Brasil.',
+  availability: 'Atendimento de segunda a sexta-feira, para empresas no Brasil e no exterior.',
   ga4Id: '',
   cloudflareAnalyticsToken: '',
 };
 
 /**
- * Área de atuação: frase do rodapé e país do `areaServed` nos dados estruturados.
+ * Área de atuação: frase do rodapé e `areaServed` dos dados estruturados.
  * Fica fora de `site` porque `site` também vai para o script de analytics do navegador.
  */
-export const coverage = { label: 'Atuação em todo o Brasil.', country: 'Brasil' };
+export const coverage = { label: 'Atendimento no Brasil e no exterior.', area: 'Mundial' };
 
 interface NavigationItem {
   label: string;

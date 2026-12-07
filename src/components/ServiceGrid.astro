@@ -1,6 +1,7 @@
 ---
 // Os serviços principais em grade e a Auditoria Digital 55 em destaque, como porta de entrada
 // (diagnóstico), nunca como um sétimo serviço. Usado na home e em /servicos/.
+import Price from './Price.astro';
 import ServiceCard from './ServiceCard.astro';
 import Button from './ui/Button.astro';
 import Eyebrow from './ui/Eyebrow.astro';
@@ -59,6 +60,7 @@ const auditRequestHref = getQuoteHref(locale, serviceKey(audit), { onHome });
       </div>
     </div>
     <div class="flex shrink-0 flex-col items-start gap-3 lg:items-center">
+      <Price service={serviceKey(audit)} class="mb-1 lg:text-center" />
       <Button
         href={auditRequestHref}
         event={quoteEvent}

@@ -7,6 +7,7 @@ import PageHero from '../components/layout/PageHero.astro';
 import Button from '../components/ui/Button.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import ServiceGrid from '../components/ServiceGrid.astro';
+import CurrencySwitch from '../components/CurrencySwitch.astro';
 import ServiceIconMosaic from '../components/ServiceIconMosaic.astro';
 import StartGuide from '../components/StartGuide.astro';
 import IntegratedSolutions from '../components/IntegratedSolutions.astro';
@@ -44,6 +45,7 @@ const page = t.pages.servicesPage;
   </PageHero>
 
   <Section spacing="compact">
+    <CurrencySwitch class="mb-5" />
     <div data-reveal-group="up" data-reveal-items=":scope > ul > li, :scope > aside">
       <ServiceGrid headingTag="h2" />
     </div>

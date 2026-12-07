@@ -60,9 +60,14 @@ export const ui = {
     /** Rótulo do mesmo pedido quando o assunto é a Auditoria Digital 55. */
     auditLabel: 'Solicitar a Auditoria',
   },
+  price: {
+    from: 'A partir de',
+    switchLabel: 'Exibir valores em',
+    names: { BRL: 'real', USD: 'dólar', EUR: 'euro' },
+  },
   cards: {
     goal: 'Objetivo',
-    more: 'Saiba mais',
+    more: 'Conheça a solução',
     auditEyebrow: 'Diagnóstico inicial',
     auditLink: 'Como funciona a auditoria →',
     example: 'Exemplo',

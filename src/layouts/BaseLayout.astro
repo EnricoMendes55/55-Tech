@@ -78,7 +78,7 @@ const jsonLd = {
   slogan: site.tagline,
   url: new URL(link('/', locale), Astro.site).href,
   logo: new URL(url('/favicon.png'), Astro.site).href,
-  areaServed: coverage.country,
+  areaServed: coverage.area,
   sameAs: [instagramUrl],
   // Canal oficial de atendimento comercial (WhatsApp Business), no formato internacional.
   ...(site.whatsapp && {
@@ -94,7 +94,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-currency={locales[locale].currency}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -125,6 +125,15 @@ const jsonLd = {
     {structuredData.map((data) => (
       <script type="application/ld+json" set:html={JSON.stringify(data)} />
     ))}
+    {/* Moeda já escolhida: aplicada antes da primeira pintura, para o preço não piscar. */}
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('currency-choice');
+        if (saved === 'BRL' || saved === 'USD' || saved === 'EUR') {
+          document.documentElement.dataset.currency = saved;
+        }
+      } catch {}
+    </script>
     {motion === 'full' && <BrandIntroScript />}
   </head>
   <body class="antialiased">
@@ -141,6 +150,10 @@ const jsonLd = {
     </main>
     <Footer showForm={footerForm} joined={joinFooter} />
     <ConsentBanner />
+    <script>
+      import { initCurrency } from '../scripts/currency';
+      initCurrency();
+    </script>
     {motion === 'full' && <MotionScript />}
     {/* Estatísticas agregadas, sem cookies: só com o token preenchido em src/data/site.ts. */}
     {site.cloudflareAnalyticsToken && (

@@ -10,7 +10,7 @@ const items: FaqItem[] = [
   {
     question: 'Quanto custa um projeto?',
     answer:
-      'Cada projeto tem um orçamento personalizado, porque o investimento depende do escopo, da complexidade e do prazo. Avaliamos a sua necessidade e, quando houver alinhamento, enviamos uma proposta com o investimento e as condições.',
+      'Os valores exibidos nos serviços são o ponto de partida. Cada projeto tem um orçamento personalizado, porque o investimento depende do escopo, da complexidade e do prazo. Avaliamos a sua necessidade e, quando houver alinhamento, enviamos uma proposta com o investimento e as condições.',
   },
   {
     question: 'Posso contratar só um serviço?',
@@ -38,9 +38,9 @@ const items: FaqItem[] = [
       'São serviços de terceiros, com custos informados separadamente. Sempre que possível, ficam em nome e sob controle da sua empresa, com acesso técnico autorizado para a 55 Tech.',
   },
   {
-    question: 'Vocês atendem empresas de todo o Brasil?',
+    question: 'Vocês atendem empresas de outros países?',
     answer:
-      'Sim. A 55 Tech atua em todo o Brasil, com atendimento consultivo e personalizado, de segunda a sexta-feira.',
+      'Sim. A 55 Tech atende no Brasil e no exterior, em português, inglês e espanhol, com atendimento consultivo e personalizado, de segunda a sexta-feira.',
   },
   {
     question: 'Existe manutenção depois da entrega?',

@@ -57,7 +57,7 @@ export const aboutPage = {
     'A 55 Tech une estratégia, design e desenvolvimento para que cada entrega resolva um problema real da sua empresa.',
   storyTitle: 'Tecnologia com propósito. Projetos com atenção de verdade.',
   intro: [
-    'A 55 Tech é uma empresa brasileira de soluções digitais completas, com atuação nacional e atendimento consultivo e personalizado. Unimos estratégia, design e desenvolvimento para ajudar empresas a evoluir por meio da tecnologia.',
+    'A 55 Tech é uma empresa brasileira de soluções digitais completas, com atendimento consultivo e personalizado no Brasil e no exterior. Unimos estratégia, design e desenvolvimento para ajudar empresas a evoluir por meio da tecnologia.',
     'Trabalhamos com uma estrutura independente e uma atuação próxima, acompanhando cada projeto desde o entendimento do problema até a entrega da solução.',
     'Nosso trabalho se organiza em seis serviços: identidade visual, landing pages, sites profissionais, sistemas personalizados, aplicativos e crescimento e visibilidade digital, que podem ser contratados individualmente ou combinados.',
   ],
@@ -111,6 +111,9 @@ export const privacyPage = {
   collectsTitle: 'O que este site coleta',
   collects:
     'Este site não tem cadastro, não usa cookies de publicidade e não armazena as mensagens que você escreve. Os dados técnicos tratados na hospedagem e nas estatísticas de uso estão descritos abaixo.',
+  currencyTitle: 'Moeda dos preços',
+  currency:
+    'Quando você escolhe a moeda em que quer ver os preços, essa escolha fica salva apenas no seu navegador. Ela não é enviada à 55 Tech, a não ser dentro da mensagem de orçamento que você mesmo envia pelo WhatsApp.',
   formTitle: 'Formulário de contato',
   form: 'O formulário apenas monta uma mensagem e abre o WhatsApp no seu aparelho. O envio acontece pelo WhatsApp, quando você confirma, e segue as regras de privacidade desse serviço.',
   statsTitle: 'Estatísticas de uso',

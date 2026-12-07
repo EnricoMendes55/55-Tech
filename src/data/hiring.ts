@@ -14,7 +14,7 @@ const terms: HiringTerm[] = [
     title: 'Orçamento personalizado',
     icon: 'settings-2',
     description:
-      'Cada projeto recebe um orçamento próprio, de acordo com o escopo. Por isso, não divulgamos preços fixos.',
+      'Cada projeto recebe um orçamento próprio, de acordo com o escopo. Os valores exibidos são o ponto de partida: a proposta final depende do escopo.',
   },
   {
     title: 'Proposta antes de começar',

@@ -6,6 +6,23 @@
 /* Movimento (Fase 5.3): tokens, entradas do topo e abertura da marca. */
 @import './motion.css';
 
+/* Preços: a página traz as três moedas; aparece só a marcada em <html data-currency>. */
+[data-price] {
+  display: none;
+}
+html[data-currency='BRL'] [data-price='BRL'],
+html[data-currency='USD'] [data-price='USD'],
+html[data-currency='EUR'] [data-price='EUR'] {
+  display: inline;
+}
+
+/* Sem JavaScript o seletor de moeda não funciona: some. */
+@media (scripting: none) {
+  .currency-switch {
+    display: none;
+  }
+}
+
 /* Tokens da marca. Cada --color-* vira classes do Tailwind: bg-midnight, text-cyan, border-surface... */
 @theme {
   --color-deep-black: #090a14;

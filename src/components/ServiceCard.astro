@@ -2,10 +2,11 @@
 // Card de um serviço. O card inteiro leva à página do serviço: o link fica no título e um
 // pseudo-elemento estende a área clicável, mantendo um único link por card para leitores de tela.
 // `showGoal={false}` esconde o bloco "Objetivo" (Home e "Veja também", para reduzir o texto).
+import Price from './Price.astro';
 import Card from './ui/Card.astro';
 import Icon from './ui/Icon.astro';
 import IconBadge from './ui/IconBadge.astro';
-import { servicePath, type ServiceEntry } from '../utils/services';
+import { serviceKey, servicePath, type ServiceEntry } from '../utils/services';
 import { useContent } from '../i18n/content';
 import { link } from '../utils/url';
 
@@ -41,7 +42,8 @@ const { cards } = t.ui;
       {goal}
     </p>
   )}
-  <p class="mt-auto flex items-center gap-1.5 pt-6 text-sm font-bold text-cyan" aria-hidden="true">
+  <Price service={serviceKey(service)} class="mt-auto pt-6" />
+  <p class="mt-5 flex items-center gap-1.5 border-t border-surface pt-5 text-sm font-bold text-cyan" aria-hidden="true">
     {cards.more}
     <Icon
       name="arrow-right"

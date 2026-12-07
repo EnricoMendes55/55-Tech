@@ -15,7 +15,7 @@ export const homeHero = {
   highlights: [
     { icon: 'clipboard-check', text: 'Escopo e investimento definidos antes de começar' },
     { icon: 'users', text: 'Atendimento próximo, do início ao fim' },
-    { icon: 'map-pin', text: 'Atuação em todo o Brasil' },
+    { icon: 'map-pin', text: 'Atendimento no Brasil e no exterior' },
   ] satisfies { icon: IconName; text: string }[],
   /** Composição de dispositivos (imagem gerada por tools/hero/render.mjs). */
   mockup: {

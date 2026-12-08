@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo-55.png';
+import logo from '../assets/brand/logo-horizontal.png';
 import Button from './ui/Button.astro';
 import Icon from './ui/Icon.astro';
 import Container from './layout/Container.astro';
@@ -40,19 +40,16 @@ const featuredClass =
   data-site-header
   class="@container sticky top-0 z-40 max-h-dvh overflow-y-auto border-b border-surface/60 bg-deep-black/80 backdrop-blur-md transition-[background-color,box-shadow] duration-300 data-[scrolled]:bg-deep-black/95 data-[scrolled]:shadow-lg data-[scrolled]:shadow-black/40"
 >
-  <Container class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 py-3 sm:gap-x-6 lg:py-3.5 lg:max-xl:gap-x-4">
+  <Container class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 py-3 sm:gap-x-6 sm:max-md:gap-x-3 lg:py-3.5 lg:max-xl:gap-x-4">
     <a href={link('/', locale)} class="flex items-center gap-3" aria-label={ui.homeLink}>
-      {/* O PNG tem um halo transparente: a altura visível do "55" é cerca de 2/3 da imagem. */}
+      {/* Logo horizontal oficial. A altura cresce com o espaço: de 28 a 48 px. */}
       <Image
         src={logo}
         alt=""
-        width={168}
-        class="h-10 w-auto sm:h-11 lg:@min-[62rem]:h-[3.25rem]"
+        width={480}
+        class="h-7 w-auto min-[25rem]:h-8 md:h-10 xl:@min-[62rem]:h-12"
         loading="eager"
       />
-      <span class="font-display text-sm font-medium tracking-[0.35em] text-ice sm:text-base">
-        TECH
-      </span>
     </a>
 
     <nav aria-label={ui.mainNav} class="ml-auto hidden lg:@min-[62rem]:block">
@@ -103,11 +100,10 @@ const featuredClass =
       )}
       <PreferencesButton class="hidden md:@min-[46rem]:inline-flex" />
       {/*
-          Orçamento no cabeçalho: rótulo completo a partir de 768 px (md, contêiner de 46rem), menos
-          entre 1024 e 1279 px, onde a navegação completa pede o rótulo curto;
-          "Orçamento" entre 360 e 767 px, com o ícone só a partir de 640 px (sm); abaixo de 360 px
-          (22,5rem, que acompanha o tamanho de letra do navegador) não cabe ao lado do logo e fica
-          só no menu. O nome acessível é sempre o completo.
+          Orçamento no cabeçalho: rótulo completo a partir de 1280 px (xl, contêiner de 62rem);
+          abaixo disso, "Orçamento", para a logo caber, com o ícone entre 640 e 1023 px; abaixo de
+          360 px (22,5rem, que acompanha o tamanho de letra do navegador) não cabe ao lado da logo e
+          fica só no menu. O nome acessível é sempre o completo.
         */}
       <Button
         href={quoteHref}
@@ -116,8 +112,8 @@ const featuredClass =
         class="py-2.5 max-[22.5rem]:hidden @max-[21rem]:hidden max-sm:px-4 sm:px-5"
       >
         <Icon name="message-circle" class="hidden size-4 sm:block lg:max-xl:hidden!" />
-        <span class="md:@min-[46rem]:hidden lg:max-xl:inline!">{ui.quote.shortLabel}</span>
-        <span class="hidden md:@min-[46rem]:inline lg:max-xl:hidden!">{ui.quote.label}</span>
+        <span class="xl:@min-[62rem]:hidden">{ui.quote.shortLabel}</span>
+        <span class="hidden xl:@min-[62rem]:inline">{ui.quote.label}</span>
       </Button>
 
       <button

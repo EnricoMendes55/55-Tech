@@ -347,11 +347,10 @@ Ajustes e manutenção em `maintenance.md` ("Movimento").
   (nada de `visibility` ou variáveis nas mesmas animações), para o navegador rodá-las fora da
   thread principal. Preenchimento `backwards`: ao terminar, o elemento volta exatamente ao CSS
   original (sem camada ou `transform` residual).
-- **Logo:** sempre o arquivo oficial (`assets/brand/logo-complete.png`), como uma única
-  imagem. AVIF de qualidade 92 (cerca de 32 KB; diferença média de 1,6 em 255 nos pixels da
-  marca), com o PNG original sem recompressão para navegadores sem AVIF. Os efeitos (opacidade,
-  escala de 0,96 a 1 e a linha de luz abaixo) são externos e temporários; `mix-blend-mode: lighten`
-  funde o fundo quase preto do arquivo ao deep black sem alterar a marca.
+- **Logo:** sempre o arquivo oficial (`assets/brand/logo-horizontal.png`, fundo transparente),
+  como uma única imagem. AVIF de 1.152 px, qualidade 80, com o PNG original para navegadores sem
+  AVIF. Os efeitos (opacidade, escala de 0,96 a 1 e a linha de luz abaixo) são externos e
+  temporários.
 - **Entradas na rolagem (Bloco B):** em duas colunas, o texto vem da esquerda e o elemento
   visual da direita; grades e listas sobem. O que chega à tela junto entra em cascata (até 4
   passos). Só é escondido o que está totalmente abaixo da tela ao iniciar; a seção de um link com

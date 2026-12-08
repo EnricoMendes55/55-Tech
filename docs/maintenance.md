@@ -210,12 +210,16 @@ Exemplo em `sites-profissionais.md`.
 **Medir um clique** — adicione `data-event="event_name"` (snake_case, inglês) ao link ou botão.
 O evento só é enviado se o GA4 estiver ativo e o visitante tiver aceitado.
 
-**Trocar as logos** — substitua os arquivos em `src/assets/` mantendo os nomes.
-Um SVG ou PNG transparente exportado do arquivo de design dá mais nitidez que os recortes atuais.
-A logo completa da abertura (`src/assets/brand/logo-complete.png`) é uma cópia sem edição do
-arquivo oficial da identidade (`55 Tech logo.png`, 725 × 724 px). Ao trocar, use de novo o
-arquivo original aprovado, nunca uma recriação; uma versão maior (por exemplo, 1450 px) deixa a
-abertura mais nítida em telas de alta densidade.
+**Trocar as logos** — há duas, em `src/assets/brand/`, cópias sem edição dos arquivos oficiais
+(PNG com fundo transparente). Substitua mantendo os nomes.
+
+| Arquivo               | Original          | Onde aparece                                         |
+| --------------------- | ----------------- | ---------------------------------------------------- |
+| `logo-horizontal.png` | `Logo top.png`    | Cabeçalho, abertura da marca, imagem de imobiliárias |
+| `logo-vertical.png`   | `Logo footer.png` | Rodapé e topo de Quem somos                          |
+
+O favicon (`public/favicon.png`) e a imagem de compartilhamento (`public/og.png`) são arquivos à
+parte.
 
 **Movimento (Fase 5.3)** — "slide & fade" em cascata: cada elemento entra pelo lado ou de baixo,
 com opacidade, e para exatamente no lugar; nada em loop. Visão geral em `architecture.md`

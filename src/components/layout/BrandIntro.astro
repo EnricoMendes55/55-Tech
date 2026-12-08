@@ -1,23 +1,23 @@
 ---
-// Abertura da marca (Fase 5.3): na primeira página da sessão, a logo oficial completa se revela
+// Abertura da marca (Fase 5.3): na primeira página da sessão, a logo oficial horizontal se revela
 // sobre o fundo escuro, com uma linha discreta embaixo; as duas saem e a camada se dissolve
 // enquanto o topo da página entra. Não é um carregamento: não espera nada, não mostra porcentagem
 // e dura no máximo ~1,1 s.
 //
-// Logo: SEMPRE o arquivo oficial (src/assets/brand/logo-complete.png, cópia sem edição do original
-// da identidade), como uma única imagem. Nunca recriar em CSS, SVG ou texto. Os efeitos
+// Logo: SEMPRE o arquivo oficial (src/assets/brand/logo-horizontal.png, cópia sem edição do original
+// da identidade, com fundo transparente), como uma única imagem. Nunca recriar em CSS, SVG ou texto. Os efeitos
 // (opacidade e escala) são externos e temporários. AVIF de alta qualidade, com o
 // PNG original para navegadores sem AVIF.
 //
 // A decisão (mostrar ou não, pular, encerrar) fica em BrandIntroScript.astro, no <head>; aqui fica
 // só a camada, escondida pelo CSS até o <html> receber a classe `intro`. A logo não tem endereço no
-// HTML (data-src): o script só a liga nas visitas com abertura, e as outras não pagam os 32 KB.
+// HTML (data-src): o script só a liga nas visitas com abertura, e as outras não a baixam.
 // Estilos e tempos em src/styles/motion.css; para desligar, remover <BrandIntro /> e
 // <BrandIntroScript /> do BaseLayout.
 import { getImage } from 'astro:assets';
-import logo from '../../assets/brand/logo-complete.png';
+import logo from '../../assets/brand/logo-horizontal.png';
 
-const logoAvif = await getImage({ src: logo, format: 'avif', quality: 92 });
+const logoAvif = await getImage({ src: logo, width: 1152, format: 'avif', quality: 80 });
 ---
 
 <div class="brand-intro" data-brand-intro aria-hidden="true">

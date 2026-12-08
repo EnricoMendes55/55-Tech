@@ -3,7 +3,7 @@
 // barra final. `joined`: sem a borda de cima, para continuar a seção anterior (Contato da Home).
 // Qual página mostra o formulário compacto é decidido no BaseLayout (prop `footerForm`).
 import { Image } from 'astro:assets';
-import logo from '../assets/logo-horizontal.png';
+import logo from '../assets/brand/logo-vertical.png';
 import Container from './layout/Container.astro';
 import FooterColumns from './layout/FooterColumns.astro';
 import FooterCta from './layout/FooterCta.astro';
@@ -43,9 +43,9 @@ const languagePath = /^\/404\/?$/.test(path) ? '/' : path;
       class="grid gap-x-10 gap-y-12 py-16 sm:grid-cols-2 sm:py-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)]"
     >
       <div class="sm:col-span-2 lg:col-span-1">
-        <a href={link('/', locale)} class="-ml-2 inline-block" aria-label={ui.homeLink}>
+        <a href={link('/', locale)} class="-ml-3 inline-block" aria-label={ui.homeLink}>
           {/* O PNG tem um halo transparente: a parte visível é menor que a altura da imagem. */}
-          <Image src={logo} alt="" width={400} class="h-[4.5rem] w-auto sm:h-20" />
+          <Image src={logo} alt="" width={420} class="h-28 w-auto sm:h-32" />
         </a>
         <p class="text-brand-gradient mt-5 font-display text-xl font-bold sm:text-2xl">
           {site.tagline}

@@ -160,14 +160,13 @@ footer {
     510–640 ms  logo e linha saem;
     640–880 ms  a camada se dissolve e o topo entra (--intro-handoff).
   A logo oficial é uma única imagem: opacidade e escala são externas e temporárias.
-  `mix-blend-mode: lighten` funde o fundo quase preto do arquivo ao deep black sem alterar a marca.
 */
 .brand-intro {
   display: none;
 }
 
 html.intro .brand-intro {
-  --intro-size: clamp(15rem, 62vw, 25rem);
+  --intro-size: clamp(17rem, 80vw, 36rem);
   position: fixed;
   inset: 0;
   z-index: 60;
@@ -194,16 +193,15 @@ html.intro .brand-intro {
   display: block;
   width: 100%;
   height: auto;
-  mix-blend-mode: lighten;
   animation: intro-logo var(--intro-total) linear both;
 }
 
 /* Linha de luz discreta: ritmo, não porcentagem. */
 .brand-intro-line {
   position: absolute;
-  top: 78%;
-  left: 24%;
-  width: 52%;
+  top: calc(100% + 1.25rem);
+  left: 30%;
+  width: 40%;
   height: 2px;
   border-radius: 2px;
   background: var(--gradient-brand);

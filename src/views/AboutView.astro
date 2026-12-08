@@ -2,7 +2,7 @@
 // /quem-somos/: apresentação (com uma das frases em destaque), diferenciais, equipe e processo.
 // O rodapé traz a área de conversão com o formulário compacto (footerForm).
 import { Image } from 'astro:assets';
-import logo from '../assets/logo-55.png';
+import logo from '../assets/brand/logo-vertical.png';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/layout/Container.astro';
 import Section from '../components/layout/Section.astro';
@@ -34,7 +34,7 @@ const { process } = t.pages.homeSections;
       aria-hidden="true"
     >
       <div class="absolute inset-[-15%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-violet)_34%,transparent),transparent)]"></div>
-      <Image src={logo} alt="" width={448} class="relative h-auto w-full" />
+      <Image src={logo} alt="" width={640} class="relative h-auto w-full" />
     </div>
   </PageHero>
 

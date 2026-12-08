@@ -96,6 +96,7 @@ const items: PlanText[] = [
       identity,
       'Site profissional personalizado',
       'Até 2 landing pages adicionais para campanhas',
+      'Perfil da Empresa no Google: configuração e otimização, quando elegível',
       'Google Search Console e analytics',
     ],
     recurring: [
@@ -138,7 +139,7 @@ const rows: ComparisonRow[] = [
     label: 'Perfil no Google (se elegível)',
     essential: 'Configu\u00ADração',
     growth: 'Configu\u00ADração e otimi\u00ADzação',
-    prime: 'Em proposta',
+    prime: 'Configu\u00ADração e otimi\u00ADzação',
   },
   {
     label: 'SEO',

@@ -96,6 +96,7 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
         'Full visual identity: logo and variations, colors, typography, usage guide and digital files',
         'Custom professional website',
         'Up to 2 additional landing pages for campaigns',
+        'Google Business Profile: setup and optimization, when eligible',
         'Google Search Console and analytics',
       ],
       recurring: [
@@ -163,7 +164,7 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
           label: 'Google profile (if eligible)',
           essential: 'Setup',
           growth: 'Setup and optimi\u00ADzation',
-          prime: 'In proposal',
+          prime: 'Setup and optimi\u00ADzation',
         },
         {
           label: 'SEO',

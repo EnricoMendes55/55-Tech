@@ -95,6 +95,7 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
         'Identidad visual completa: logotipo y variaciones, colores, tipografía, guía de uso y archivos digitales',
         'Sitio profesional personalizado',
         'Hasta 2 landing pages adicionales para campañas',
+        'Perfil de Empresa en Google: configuración y optimización, cuando sea elegible',
         'Google Search Console y analytics',
       ],
       recurring: [
@@ -168,7 +169,7 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
           label: 'Perfil en Google (si es elegible)',
           essential: 'Configu\u00ADración',
           growth: 'Configu\u00ADración y optimi\u00ADzación',
-          prime: 'En propuesta',
+          prime: 'Configu\u00ADración y optimi\u00ADzación',
         },
         {
           label: 'SEO',

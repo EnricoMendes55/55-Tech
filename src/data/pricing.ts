@@ -37,6 +37,8 @@ export type PlanId = 'essential' | 'growth' | 'prime';
 
 interface PlanPrice {
   name: string;
+  /** Pequenos ajustes por mês: os dois limites valem juntos. */
+  adjustments: { requests: number; minutes: number };
   monthly: Prices;
   /** Cor de destaque do cartão (tokens de global.css). */
   accent: 'cyan' | 'violet' | 'pink';
@@ -44,14 +46,25 @@ interface PlanPrice {
 }
 
 export const planPrices: Record<PlanId, PlanPrice> = {
-  essential: { name: '55 Essential', accent: 'cyan', monthly: { BRL: 149, USD: 39, EUR: 35 } },
+  essential: {
+    name: '55 Essential',
+    accent: 'cyan',
+    adjustments: { requests: 1, minutes: 30 },
+    monthly: { BRL: 149, USD: 39, EUR: 35 },
+  },
   growth: {
     name: '55 Growth',
     accent: 'violet',
     recommended: true,
+    adjustments: { requests: 3, minutes: 120 },
     monthly: { BRL: 399, USD: 109, EUR: 99 },
   },
-  prime: { name: '55 Prime', accent: 'pink', monthly: { BRL: 899, USD: 249, EUR: 229 } },
+  prime: {
+    name: '55 Prime',
+    accent: 'pink',
+    adjustments: { requests: 6, minutes: 300 },
+    monthly: { BRL: 899, USD: 249, EUR: 229 },
+  },
 };
 
 export const planIds = Object.keys(planPrices) as PlanId[];

@@ -4,8 +4,20 @@
 import Icon from '../ui/Icon.astro';
 import { planIds, planPrices } from '../../data/pricing';
 import { useContent } from '../../i18n/content';
+import { adjustmentText } from '../../utils/plans';
 
-const { comparison } = useContent(Astro.url).t.plans.page;
+const { plans } = useContent(Astro.url).t;
+const { comparison } = plans.page;
+// A primeira linha vem dos limites de pricing.ts.
+const rows = [
+  {
+    label: comparison.adjustments,
+    essential: adjustmentText('essential', plans.limits, true),
+    growth: adjustmentText('growth', plans.limits, true),
+    prime: adjustmentText('prime', plans.limits, true),
+  },
+  ...comparison.rows,
+];
 ---
 
 <div class="surface-card overflow-hidden rounded-2xl border border-stroke/80">
@@ -25,7 +37,7 @@ const { comparison } = useContent(Astro.url).t.plans.page;
       </tr>
     </thead>
     <tbody>
-      {comparison.rows.map((row) => (
+      {rows.map((row) => (
         <tr class="border-b border-surface last:border-0">
           <th scope="row" class="p-2.5 font-medium break-words hyphens-auto text-ice sm:p-4">
             {row.label}

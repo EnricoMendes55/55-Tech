@@ -10,7 +10,7 @@ export const commercial: NonNullable<ContentTranslation['commercial']> = {
   subscriptionNote:
     'Mensualidades iniciales de referencia. El alcance, la implementación, los recursos y las condiciones se definen en una propuesta personalizada.',
   setupNote:
-    'Además de la mensualidad, puede haber una inversión inicial de implementación. La suscripción no es un proyecto pagado en cuotas.',
+    'Además de la mensualidad, hay una inversión inicial de implementación. La suscripción no es un proyecto pagado en cuotas.',
   serviceNotes: {
     aplicativos:
       'El valor inicial considera una aplicación web instalable de alcance reducido. Las aplicaciones para Android e iOS se presupuestan según el alcance.',
@@ -35,47 +35,82 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
   recommended: 'Recomendado',
   cta: 'Quiero el {plan}',
   detailsLink: 'Compare los planes en detalle →',
+  labels: {
+    setup: 'En la implementación',
+    recurring: 'Cada mes',
+    setupFee: '+ implementación inicial, definida en la propuesta',
+    extras: 'Se pueden sumar al plan',
+    extrasNote:
+      'No incluidos en el valor inicial: se presupuestan por alcance y capacidad, y pueden cambiar la mensualidad.',
+  },
+  limits: {
+    one: 'Hasta {requests} pequeño ajuste al mes, con hasta {time}',
+    many: 'Hasta {requests} pequeños ajustes al mes, sumando hasta {time}',
+    minutes: '{n} minutos',
+    hours: '{n} horas',
+    short: '{requests} · hasta {time}',
+    shortMinutes: '{n}\u00A0min',
+    shortHours: '{n}\u00A0h',
+  },
   items: [
     {
       positioning: 'Para empezar',
       audience:
-        'Pequeños negocios, profesionales independientes y empresas que necesitan establecer una presencia digital profesional.',
-      features: [
-        'Presencia digital profesional',
-        'Sitio o landing page de alcance básico, según la implementación contratada',
-        'Alojamiento gestionado dentro de los límites contratados',
+        'Pequeños negocios y profesionales que necesitan establecer una presencia digital profesional.',
+      setup: [
+        'Identidad visual básica: logotipo, colores, tipografía y archivos digitales esenciales',
+        'Landing page institucional',
+        'Perfil de Empresa en Google: configuración inicial, cuando sea elegible',
         'SEO técnico básico',
-        'Soporte técnico',
-        'Pequeñas actualizaciones mensuales',
+        'Configuración de Google Search Console',
       ],
+      recurring: ['Alojamiento gestionado y certificado SSL', 'Soporte técnico'],
     },
     {
       positioning: 'Para crecer',
       audience:
-        'Empresas que desean mejorar continuamente su presencia digital, sus procesos y ampliar oportunidades comerciales.',
-      features: [
-        'Recursos del Essential',
-        'Posibilidad de una presencia digital más completa',
-        'SEO y evolución de la visibilidad digital',
-        'Seguimiento de métricas',
-        'Automatizaciones simples, según la capacidad contratada',
-        'Mayor capacidad de actualizaciones y mejoras',
-        'Atención prioritaria',
+        'Empresas que desean profesionalizar su presencia digital, captar oportunidades y seguir sus resultados.',
+      setup: [
+        'Identidad visual completa: logotipo y variaciones, colores, tipografía, guía de uso y archivos digitales',
+        'Sitio institucional de hasta 5 páginas',
+        '1 landing page adicional para campañas',
+        'Perfil de Empresa en Google: configuración y optimización, cuando sea elegible',
+        'Google Search Console',
+        'Analytics, con privacidad y consentimiento cuando corresponda',
+        'Automatizaciones simples, según el alcance contratado',
+      ],
+      recurring: [
+        'Alojamiento gestionado y certificado SSL',
+        'Informe mensual de desempeño',
+        'Reunión trimestral de seguimiento',
+        'Soporte técnico prioritario',
+        'SEO técnico y optimizaciones periódicas, según la capacidad contratada',
       ],
     },
     {
       positioning: 'Para ir más allá',
       audience:
-        'Empresas que desean invertir de forma continua en tecnología, innovación, automatización e inteligencia artificial.',
-      features: [
-        'Recursos del Growth',
-        'Soluciones digitales integradas',
-        'Automatizaciones avanzadas, según el alcance',
-        'Inteligencia artificial aplicada al negocio, según el alcance',
-        'Integraciones entre herramientas y sistemas, según el alcance',
-        'Capacidad ampliada de evolución tecnológica',
-        'Acompañamiento estratégico',
-        'Atención prioritaria',
+        'Empresas que desean invertir en digitalización, automatización, sistemas e inteligencia artificial.',
+      setup: [
+        'Identidad visual completa: logotipo y variaciones, colores, tipografía, guía de uso y archivos digitales',
+        'Sitio profesional personalizado',
+        'Hasta 2 landing pages adicionales para campañas',
+        'Google Search Console y analytics',
+      ],
+      recurring: [
+        'Alojamiento gestionado y certificado SSL',
+        'Informe mensual de desempeño',
+        'Reunión mensual de seguimiento',
+        'Soporte técnico prioritario',
+        'SEO y seguimiento de la visibilidad digital',
+      ],
+      extras: [
+        'Sistemas personalizados',
+        'CRM personalizado',
+        'Aplicaciones web instalables',
+        'Automatizaciones de procesos',
+        'Integraciones entre sistemas',
+        'Inteligencia artificial',
       ],
     },
   ],
@@ -117,34 +152,38 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
       feature: 'Recurso',
       included: 'Incluido',
       notIncluded: 'No incluido',
+      adjustments: 'Pequeños ajustes al mes',
       note: 'Referencia general. La capacidad y los recursos de cada contratación se definen en propuesta.',
       rows: [
+        { label: 'Identidad visual', essential: 'Básica', growth: 'Completa', prime: 'Completa' },
         {
-          label: 'Presencia digital',
-          essential: 'Básica',
-          growth: 'Más completa',
-          prime: 'Integrada',
+          label: 'Sitio',
+          essential: 'Landing page',
+          growth: 'Hasta 5 páginas',
+          prime: 'Persona\u00ADlizado',
         },
-        { label: 'Alojamiento gestionado' },
-        { label: 'Soporte técnico' },
+        { label: 'Landing pages de campaña', growth: '1', prime: 'Hasta 2' },
+        { label: 'Aloja\u00ADmiento y SSL' },
+        {
+          label: 'Perfil en Google (si es elegible)',
+          essential: 'Configu\u00ADración',
+          growth: 'Configu\u00ADración y optimi\u00ADzación',
+          prime: 'En propuesta',
+        },
         {
           label: 'SEO',
           essential: 'Técnico básico',
-          growth: 'En evolución',
-          prime: 'En evolución',
+          growth: 'Técnico y periódico',
+          prime: 'Con visibi\u00ADlidad',
         },
-        {
-          label: 'Actualiza­ciones',
-          essential: 'Peque­ñas',
-          growth: 'Más margen',
-          prime: 'Amplia­das',
-        },
-        { label: 'Métricas' },
-        { label: 'Automatiza­ciones', growth: 'Simples', prime: 'Avan­zadas' },
-        { label: 'Inteligencia artificial' },
-        { label: 'Integra­ciones' },
-        { label: 'Acompaña­miento estratégico' },
-        { label: 'Atención prioritaria' },
+        { label: 'Search Console' },
+        { label: 'Analytics' },
+        { label: 'Informe mensual' },
+        { label: 'Automatiza\u00ADciones', growth: 'Simples', prime: 'Por compo\u00ADsición' },
+        { label: 'Sistemas, CRM, apps e IA', prime: 'Por compo\u00ADsición' },
+        { label: 'Reunión', growth: 'Trimes\u00ADtral', prime: 'Mensual' },
+        { label: 'Soporte técnico' },
+        { label: 'Soporte prioritario' },
       ],
     },
     modes: {
@@ -167,7 +206,7 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
       eyebrow: 'Implementación',
       title: 'Cómo empezamos.',
       description:
-        'La implementación se dimensiona según el proyecto, y su valor se informa en la propuesta.',
+        'La implementación inicial es la creación, la configuración y el desarrollo de las soluciones contratadas. Es una inversión propia, definida en la propuesta.',
       steps: [
         {
           title: 'Conversación y diagnóstico',
@@ -189,7 +228,7 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
       eyebrow: 'Cada mes',
       title: 'Cómo funciona la evolución mensual.',
       description:
-        'Las actualizaciones y mejoras respetan la capacidad contratada. No hay desarrollo, revisiones ni soporte ilimitados.',
+        'La mensualidad cubre mantenimiento, alojamiento gestionado, soporte, seguimiento y capacidad de evolución según el plan. Lo creado en la implementación no se repite cada mes.',
       steps: [
         {
           title: 'Prioridades acordadas',
@@ -202,10 +241,46 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
         { title: 'Seguimiento', description: 'Revisamos lo realizado y los próximos pasos.' },
       ],
     },
+    terms: {
+      eyebrow: 'Condiciones',
+      title: 'Límites y condiciones de contratación.',
+      cards: [
+        {
+          title: 'Pequeños ajustes',
+          description:
+            'Cambios puntuales de contenido, imágenes, información o configuraciones simples. El número de solicitudes y el tiempo del mes se aplican juntos. Las demandas mayores se presupuestan aparte.',
+        },
+        {
+          title: 'Soporte técnico',
+          description:
+            'Todos los planes tienen soporte para corregir problemas en las soluciones contratadas. Las nuevas funciones y los cambios evolutivos son otro tipo de pedido.',
+        },
+        {
+          title: 'Prioridad',
+          description:
+            'El soporte prioritario es prioridad en la fila de solicitudes, en días hábiles. No es atención las 24 horas ni resolución inmediata.',
+        },
+        {
+          title: 'Costos de terceros',
+          description:
+            'Dominio, infraestructura adicional, licencias, APIs y herramientas de terceros, incluida la inteligencia artificial, se aclaran en la propuesta cuando corresponda.',
+        },
+        {
+          title: 'Lo que los planes no incluyen',
+          description:
+            'Gestión de redes sociales, gestión de tráfico pago, desarrollo o soporte ilimitados y garantía de posición en buscadores o de resultados.',
+        },
+        {
+          title: 'Contrato',
+          description:
+            'La permanencia, la cancelación, la propiedad intelectual, los reajustes y demás condiciones se establecen en el contrato.',
+        },
+      ],
+    },
     custom: {
       title: '¿Necesita algo diferente?',
       description:
-        'Los proyectos más grandes o con necesidades propias reciben una contratación personalizada, que puede tener una mensualidad superior a los valores iniciales.',
+        'Sistemas, CRM, aplicaciones web instalables, automatizaciones, integraciones e inteligencia artificial se pueden sumar a partir de Prime. Cada uno se dimensiona por alcance e implementación, y la mensualidad puede superar el valor inicial.',
       cta: 'Pedir una propuesta personalizada',
     },
     faq: {
@@ -220,7 +295,7 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
         {
           question: '¿Hay un costo de implementación?',
           answer:
-            'Puede haber una inversión inicial de implementación además de la mensualidad. Se dimensiona según el proyecto y se informa en la propuesta.',
+            'Sí. Además de la mensualidad, hay una inversión inicial de implementación, dimensionada según el alcance y definida en una propuesta personalizada.',
         },
         {
           question: '¿Qué define el valor de mi mensualidad?',
@@ -229,7 +304,8 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
         },
         {
           question: '¿Las actualizaciones son ilimitadas?',
-          answer: 'No. La capacidad mensual de atención y evolución se define en la propuesta.',
+          answer:
+            'No. Cada plan tiene un número de pequeños ajustes y un tiempo máximo al mes. Las demandas mayores se evalúan y presupuestan aparte.',
         },
         {
           question: '¿El plan Prime incluye sistema o aplicación?',

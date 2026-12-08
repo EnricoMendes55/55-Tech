@@ -18,13 +18,16 @@ não avisa, então revise os três.
 
 **Preços** — `src/data/pricing.ts`, o único lugar com valores. São três tabelas: `oneOffPrices`
 (projeto avulso), `monthlyPrices` (mensalidade por serviço; a Auditoria não tem) e `planPrices`
-(planos 55 Essential, Growth e Prime: nome, mensalidade, cor e qual é o recomendado). Cada uma
+(planos 55 Essential, Growth e Prime: nome, mensalidade, cor, qual é o recomendado e o limite
+de pequenos ajustes por mês). Cada uma
 tem um valor por moeda (real, dólar e euro), sem conversão automática. Todos aparecem como "a
 partir de". Um serviço novo precisa dos três valores nas duas primeiras tabelas.
 
 **Planos mensais** — textos em `src/data/plans.ts` (e a mesma chave em `src/i18n/en/plans.ts` e
-`es/plans.ts`): perfil e benefícios de cada plano (os quatro primeiros aparecem na home),
-comparação, conteúdo de `/planos/`, perguntas e os avisos exibidos junto dos preços
+`es/plans.ts`): perfil de cada plano e três listas, `setup` (criado uma vez, na implantação),
+`recurring` (todo mês) e `extras` (compostos à parte, fora do valor inicial). A home mostra os três
+primeiros de `setup` e os quatro primeiros de `recurring`. O texto dos pequenos ajustes é montado
+a partir de `pricing.ts` (`src/utils/plans.ts`). Também ficam ali a comparação, conteúdo de `/planos/`, perguntas e os avisos exibidos junto dos preços
 (`commercial`). Não prometer uso ilimitado, resultado, desconto ou funcionalidade complexa como
 incluída no valor inicial; condições contratuais (prazo, cancelamento, reajuste) ficam no
 contrato.

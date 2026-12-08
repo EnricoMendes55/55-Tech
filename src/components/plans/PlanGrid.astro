@@ -8,7 +8,7 @@ import { useContent } from '../../i18n/content';
 
 interface Props {
   onHome?: boolean;
-  /** Quantos benefícios mostrar em cada cartão (todos, se omitido). */
+  /** Quantos itens mostrar em cada lista dos cartões (todos, se omitido). */
   limit?: number;
 }
 
@@ -20,8 +20,8 @@ const { items } = useContent(Astro.url).t.plans;
 
 <ul data-reveal-group="up" class="mt-5 grid gap-5 lg:grid-cols-3 lg:gap-y-0">
   {items.map((plan) => (
-    <li class="lg:row-span-6 lg:grid lg:grid-rows-subgrid lg:gap-y-0">
-      <PlanCard {...plan} features={plan.features.slice(0, limit)} onHome={onHome} />
+    <li class="lg:row-span-8 lg:grid lg:grid-rows-subgrid lg:gap-y-0">
+      <PlanCard {...plan} limit={limit} onHome={onHome} />
     </li>
   ))}
 </ul>

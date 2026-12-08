@@ -20,7 +20,7 @@ const items: FaqItem[] = [
   {
     question: 'Como funciona o pagamento?',
     answer:
-      'No projeto avulso, com uma entrada e parcelas ligadas às entregas. Na assinatura, com uma mensalidade, e pode haver um investimento inicial de implantação. As condições são definidas na proposta e no contrato.',
+      'No projeto avulso, com uma entrada e parcelas ligadas às entregas. Na assinatura, com uma mensalidade, além de um investimento inicial de implantação. As condições são definidas na proposta e no contrato.',
   },
   {
     question: 'Quantas revisões estão incluídas?',

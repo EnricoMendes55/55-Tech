@@ -81,6 +81,11 @@ const { page } = plans;
     </Section>
   ))}
 
+  <Section tone="alt">
+    <SectionHeading data-reveal="left" eyebrow={page.terms.eyebrow} title={page.terms.title} />
+    <InfoCards cards={page.terms.cards} class="mt-12" />
+  </Section>
+
   <Section spacing="compact">
     <Card class="flex flex-col items-start gap-6 p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
       <div class="max-w-3xl">

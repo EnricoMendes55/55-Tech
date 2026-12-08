@@ -66,7 +66,7 @@ src/
     real-estate/        Seções de /imobiliarias/ (Hero, Modernization, Showcase, Issues,
                         Solutions, Contact)
       demo/             DemoDesktop e DemoPhone: a demonstração conceitual (site fictício)
-    plans/              PlanCard, PlanGrid, PlanComparison e InfoCards (home e /planos/)
+    plans/              PlanCard, PlanList, PlanGrid, PlanComparison e InfoCards (home e /planos/)
     Price, PriceNotes               Assinatura em destaque + projeto avulso; avisos dos valores
     Header, MobileMenu, Footer, ConsentBanner
     ServiceCard, ServiceGrid        Card de serviço; grade dos serviços + Auditoria em destaque

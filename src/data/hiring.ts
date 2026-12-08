@@ -26,7 +26,7 @@ const terms: HiringTerm[] = [
     title: 'Pagamento por modalidade',
     icon: 'layers',
     description:
-      'No projeto avulso, uma entrada e parcelas ligadas às entregas. Na assinatura, mensalidade e, quando houver, investimento de implantação. Tudo conforme a proposta.',
+      'No projeto avulso, uma entrada e parcelas ligadas às entregas. Na assinatura, investimento inicial de implantação e mensalidade. Tudo conforme a proposta.',
   },
   {
     title: 'Mudanças combinadas',

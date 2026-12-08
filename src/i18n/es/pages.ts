@@ -158,7 +158,7 @@ export const faq: NonNullable<ContentTranslation['faq']> = {
     {
       question: '¿Cómo funciona el pago?',
       answer:
-        'En el proyecto puntual, con un anticipo y cuotas ligadas a las entregas. En la suscripción, con una mensualidad, y puede haber una inversión inicial de implementación. Las condiciones se definen en la propuesta y en el contrato.',
+        'En el proyecto puntual, con un anticipo y cuotas ligadas a las entregas. En la suscripción, con una mensualidad, además de una inversión inicial de implementación. Las condiciones se definen en la propuesta y en el contrato.',
     },
     {
       question: '¿Cuántas revisiones están incluidas?',
@@ -217,7 +217,7 @@ export const hiring: NonNullable<ContentTranslation['hiring']> = {
     {
       title: 'Pago según la modalidad',
       description:
-        'En el proyecto puntual, un anticipo y cuotas ligadas a las entregas. En la suscripción, mensualidad y, cuando corresponda, inversión de implementación. Todo según la propuesta.',
+        'En el proyecto puntual, un anticipo y cuotas ligadas a las entregas. En la suscripción, inversión inicial de implementación y mensualidad. Todo según la propuesta.',
     },
     {
       title: 'Cambios acordados',

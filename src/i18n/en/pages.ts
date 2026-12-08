@@ -157,7 +157,7 @@ export const faq: NonNullable<ContentTranslation['faq']> = {
     {
       question: 'How does payment work?',
       answer:
-        'For one-off projects, with a down payment and installments tied to deliveries. For subscriptions, with a monthly fee, and there may be an initial setup investment. Terms are defined in the proposal and contract.',
+        'For one-off projects, with a down payment and installments tied to deliveries. For subscriptions, with a monthly fee, besides an initial setup investment. Terms are defined in the proposal and contract.',
     },
     {
       question: 'How many revisions are included?',
@@ -216,7 +216,7 @@ export const hiring: NonNullable<ContentTranslation['hiring']> = {
     {
       title: 'Payment by type',
       description:
-        'For one-off projects, a down payment and installments tied to deliveries. For subscriptions, a monthly fee and, where applicable, a setup investment. All as set out in the proposal.',
+        'For one-off projects, a down payment and installments tied to deliveries. For subscriptions, an initial setup investment and a monthly fee. All as set out in the proposal.',
     },
     {
       title: 'Changes agreed first',

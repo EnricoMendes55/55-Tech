@@ -10,7 +10,7 @@ export const commercial: NonNullable<ContentTranslation['commercial']> = {
   subscriptionNote:
     'Starting reference monthly fees. Scope, setup, features and terms are defined in a tailored proposal.',
   setupNote:
-    'Besides the monthly fee, there may be an initial setup investment. A subscription is not a project paid in installments.',
+    'Besides the monthly fee, there is an initial setup investment. A subscription is not a project paid in installments.',
   serviceNotes: {
     aplicativos:
       'The starting price refers to an installable web app with a small scope. Android and iOS apps are quoted according to the scope.',
@@ -36,47 +36,82 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
   recommended: 'Recommended',
   cta: 'I want {plan}',
   detailsLink: 'Compare the plans in detail →',
+  labels: {
+    setup: 'At setup',
+    recurring: 'Every month',
+    setupFee: '+ initial setup, defined in the proposal',
+    extras: 'Can be added to the plan',
+    extrasNote:
+      'Not included in the starting price: quoted by scope and capacity, and may change the monthly fee.',
+  },
+  limits: {
+    one: 'Up to {requests} small adjustment per month, taking up to {time}',
+    many: 'Up to {requests} small adjustments per month, {time} in total',
+    minutes: '{n} minutes',
+    hours: '{n} hours',
+    short: '{requests} · up to {time}',
+    shortMinutes: '{n}\u00A0min',
+    shortHours: '{n}\u00A0h',
+  },
   items: [
     {
       positioning: 'To get started',
       audience:
-        'Small businesses, independent professionals and companies that need to establish a professional digital presence.',
-      features: [
-        'Professional digital presence',
-        'Basic website or landing page, according to the setup hired',
-        'Managed hosting within the agreed limits',
+        'Small businesses and professionals who need to establish a professional digital presence.',
+      setup: [
+        'Basic visual identity: logo, colors, typography and essential digital files',
+        'Institutional landing page',
+        'Google Business Profile: initial setup, when eligible',
         'Basic technical SEO',
-        'Technical support',
-        'Small monthly updates',
+        'Google Search Console setup',
       ],
+      recurring: ['Managed hosting and SSL certificate', 'Technical support'],
     },
     {
       positioning: 'To grow',
       audience:
-        'Companies that want to keep improving their digital presence, streamline processes and expand business opportunities.',
-      features: [
-        'Everything in Essential',
-        'Room for a more complete digital presence',
-        'SEO and growing digital visibility',
-        'Metrics follow-up',
-        'Simple automations, within the agreed capacity',
-        'More capacity for updates and improvements',
-        'Priority support',
+        'Companies that want a more professional digital presence, to capture opportunities and track results.',
+      setup: [
+        'Full visual identity: logo and variations, colors, typography, usage guide and digital files',
+        'Business website with up to 5 pages',
+        '1 additional landing page for campaigns',
+        'Google Business Profile: setup and optimization, when eligible',
+        'Google Search Console',
+        'Analytics, with privacy and consent where applicable',
+        'Simple automations, according to the scope hired',
+      ],
+      recurring: [
+        'Managed hosting and SSL certificate',
+        'Monthly performance report',
+        'Quarterly follow-up meeting',
+        'Priority technical support',
+        'Technical SEO and periodic optimizations, within the capacity hired',
       ],
     },
     {
       positioning: 'To go further',
       audience:
-        'Companies that want to invest continuously in technology, innovation, automation and artificial intelligence.',
-      features: [
-        'Everything in Growth',
-        'Integrated digital solutions',
-        'Advanced automations, according to the scope',
-        'Artificial intelligence applied to the business, according to the scope',
-        'Integrations between tools and systems, according to the scope',
-        'Expanded capacity for technological evolution',
-        'Strategic follow-up',
-        'Priority support',
+        'Companies that want to invest in digitalization, automation, systems and artificial intelligence.',
+      setup: [
+        'Full visual identity: logo and variations, colors, typography, usage guide and digital files',
+        'Custom professional website',
+        'Up to 2 additional landing pages for campaigns',
+        'Google Search Console and analytics',
+      ],
+      recurring: [
+        'Managed hosting and SSL certificate',
+        'Monthly performance report',
+        'Monthly follow-up meeting',
+        'Priority technical support',
+        'SEO and digital visibility follow-up',
+      ],
+      extras: [
+        'Custom systems',
+        'Custom CRM',
+        'Installable web apps',
+        'Process automations',
+        'Integrations between systems',
+        'Artificial intelligence',
       ],
     },
   ],
@@ -117,23 +152,32 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
       feature: 'Feature',
       included: 'Included',
       notIncluded: 'Not included',
+      adjustments: 'Small adjustments per month',
       note: 'General reference. The capacity and features of each contract are defined in a proposal.',
       rows: [
+        { label: 'Visual identity', essential: 'Basic', growth: 'Full', prime: 'Full' },
+        { label: 'Website', essential: 'Landing page', growth: 'Up to 5 pages', prime: 'Custom' },
+        { label: 'Campaign landing pages', growth: '1', prime: 'Up to 2' },
+        { label: 'Hosting and SSL' },
         {
-          label: 'Digital presence',
-          essential: 'Basic',
-          growth: 'More complete',
-          prime: 'Integrated',
+          label: 'Google profile (if eligible)',
+          essential: 'Setup',
+          growth: 'Setup and optimi\u00ADzation',
+          prime: 'In proposal',
         },
-        { label: 'Managed hosting' },
+        {
+          label: 'SEO',
+          essential: 'Basic technical',
+          growth: 'Technical, periodic',
+          prime: 'With visibi\u00ADlity',
+        },
+        { label: 'Search Console' },
+        { label: 'Analytics' },
+        { label: 'Monthly report' },
+        { label: 'Automations', growth: 'Simple', prime: 'By compo\u00ADsition' },
+        { label: 'Systems, CRM, apps and AI', prime: 'By compo\u00ADsition' },
+        { label: 'Meeting', growth: 'Quar\u00ADterly', prime: 'Monthly' },
         { label: 'Technical support' },
-        { label: 'SEO', essential: 'Basic technical', growth: 'Evolving', prime: 'Evolving' },
-        { label: 'Updates', essential: 'Small', growth: 'More room', prime: 'Expanded' },
-        { label: 'Metrics' },
-        { label: 'Automations', growth: 'Simple', prime: 'Advanced' },
-        { label: 'Artificial intelligence' },
-        { label: 'Integrations' },
-        { label: 'Strategic follow-up' },
         { label: 'Priority support' },
       ],
     },
@@ -157,7 +201,7 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
       eyebrow: 'Setup',
       title: 'How we start.',
       description:
-        'The setup is sized according to the project, and its price is stated in the proposal.',
+        'The initial setup is the creation, configuration and development of the solutions hired. It is a separate investment, defined in the proposal.',
       steps: [
         {
           title: 'Conversation and assessment',
@@ -178,7 +222,7 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
       eyebrow: 'Every month',
       title: 'How monthly evolution works.',
       description:
-        'Updates and improvements follow the capacity hired. There is no unlimited development, revisions or support.',
+        'The monthly fee covers maintenance, managed hosting, support, follow-up and capacity for evolution according to the plan. What is created at setup is not delivered again every month.',
       steps: [
         {
           title: 'Agreed priorities',
@@ -191,10 +235,46 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
         { title: 'Follow-up', description: 'We review what was done and the next steps.' },
       ],
     },
+    terms: {
+      eyebrow: 'Terms',
+      title: 'Limits and hiring terms.',
+      cards: [
+        {
+          title: 'Small adjustments',
+          description:
+            'Specific changes to content, images, information or simple settings. The number of requests and the monthly time apply together. Larger demands are quoted separately.',
+        },
+        {
+          title: 'Technical support',
+          description:
+            'Every plan includes support to fix problems in the solutions hired. New features and evolutive changes are a different kind of request.',
+        },
+        {
+          title: 'Priority',
+          description:
+            'Priority support means priority in the request queue, on business days. It is not 24-hour service or immediate resolution.',
+        },
+        {
+          title: 'Third-party costs',
+          description:
+            'Domain, additional infrastructure, licenses, APIs and third-party tools, including artificial intelligence, are clarified in the proposal when they apply.',
+        },
+        {
+          title: 'What the plans do not cover',
+          description:
+            'Social media management, paid traffic management, unlimited development or support, and guaranteed search rankings or results.',
+        },
+        {
+          title: 'Contract',
+          description:
+            'Minimum term, cancellation, intellectual property, price adjustments and other terms are set in the contract.',
+        },
+      ],
+    },
     custom: {
       title: 'Need something different?',
       description:
-        'Larger projects or specific needs get a custom contract, which may have a monthly fee above the starting prices.',
+        'Systems, CRM, installable web apps, automations, integrations and artificial intelligence can be added starting from Prime. Each is sized by scope and setup, and the monthly fee may be above the starting price.',
       cta: 'Request a custom proposal',
     },
     faq: {
@@ -209,7 +289,7 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
         {
           question: 'Is there a setup fee?',
           answer:
-            'There may be an initial setup investment besides the monthly fee. It is sized according to the project and stated in the proposal.',
+            'Yes. Besides the monthly fee, there is an initial setup investment, sized according to the scope and defined in a tailored proposal.',
         },
         {
           question: 'What defines my monthly fee?',
@@ -218,7 +298,8 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
         },
         {
           question: 'Are updates unlimited?',
-          answer: 'No. The monthly capacity for support and evolution is defined in the proposal.',
+          answer:
+            'No. Each plan has a number of small adjustments and a maximum time per month. Larger demands are assessed and quoted separately.',
         },
         {
           question: 'Does the Prime plan include a system or an app?',

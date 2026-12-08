@@ -6,10 +6,18 @@ title: 'Apps'
 icon: 'smartphone'
 summary: 'Android and iOS apps and installable web apps, for your team or your customers.'
 goal: 'Put the company’s services and processes on the phones of those who use them.'
-seoDescription: 'Android and iOS apps and installable web apps (PWA), for your team or customers, integrated with websites and systems when applicable.'
+seoTitle: 'Mobile App & PWA Development'
+seoDescription: 'App and installable web app development, with tailored solutions according to your project’s needs and scope.'
 combinesWith:
   - sistemas-personalizados
   - identidade-visual
+faq:
+  - question: 'What is a PWA?'
+    answer: 'A web app that can be added to the phone’s home screen and opened like an app, without going through the stores. What it can do varies between systems and browsers.'
+  - question: 'Is publishing on Google Play and the App Store included?'
+    answer: 'Only when it is part of the scope. There are developer accounts, costs and requirements for each store, and approval is theirs.'
+  - question: 'Can it integrate with the system I already use?'
+    answer: 'It depends on what the system offers for integration. We assess it before adding it to the scope.'
 ---
 
 ## Who it's for
@@ -41,3 +49,16 @@ The technology is chosen according to the project's needs: a store app, an insta
 ## Publishing on app stores
 
 Not every app needs to be on Google Play or the App Store. When publishing is part of the project, it depends on the contracted scope, developer accounts, costs and each platform's requirements, as well as approval by the stores themselves. These points are agreed before development starts.
+
+## PWA, web app or native app
+
+|                  | Web app                | PWA (installable web)                        | Android and iOS app        |
+| ---------------- | ---------------------- | -------------------------------------------- | -------------------------- |
+| Where it opens   | In the browser         | In the browser, with a home screen icon      | Installed from a store     |
+| Store publishing | No                     | No                                           | Yes, subject to approval   |
+| Device features  | Limited to the browser | Limited to what the system allows on the web | Broader access             |
+| Maintenance      | One version            | One version                                  | May need care per platform |
+
+The starting price on this page corresponds to a small-scope installable web app (PWA). Android and iOS apps are quoted separately.
+
+For many companies a PWA is enough to validate an idea or serve the team. When the product depends on specific device features or on being in the stores, a native app makes more sense.

@@ -191,9 +191,11 @@ export const plans = {
   },
   items,
   page: {
-    seoTitle: 'Planos mensais',
+    seoTitle: 'Sites e Soluções Tecnológicas por Assinatura',
+    /** {price} é a menor mensalidade, na moeda do idioma (pricing.ts). */
     seoDescription:
-      'Tecnologia por assinatura: planos 55 Essential, Growth e Prime para desenvolver, manter e evoluir as soluções digitais da sua empresa.',
+      'Conheça os planos Essential, Growth e Prime. Sites e tecnologia por assinatura a partir de {price}/mês, com implantação definida em proposta comercial.',
+    title: 'Planos mensais de sites e soluções tecnológicas.',
     breadcrumb: 'Planos',
     plansLink: 'Ver os planos',
     compareLink: 'Comparar os planos',
@@ -353,6 +355,21 @@ export const plans = {
       eyebrow: 'Dúvidas',
       title: 'Perguntas sobre os planos.',
       items: [
+        {
+          question: 'O que é tecnologia por assinatura?',
+          answer:
+            'É um relacionamento mensal em que a 55 Tech cria as soluções na implantação e depois cuida delas: hospedagem gerenciada, manutenção, suporte e evolução dentro dos limites do plano contratado.',
+        },
+        {
+          question: 'A hospedagem está incluída nos planos mensais?',
+          answer:
+            'Sim. Todos os planos mensais incluem hospedagem gerenciada para as soluções contempladas no escopo contratado. Eventuais custos adicionais de domínio, infraestrutura, licenças e serviços de terceiros serão informados na proposta comercial.',
+        },
+        {
+          question: 'Qual plano combina com a minha empresa?',
+          answer:
+            'O Essential atende quem precisa estabelecer uma presença profissional. O Growth é para quem quer um site institucional, campanhas e acompanhamento dos resultados. O Prime é para quem pretende investir em digitalização, com sistemas e automações compostos por escopo.',
+        },
         {
           question: 'A mensalidade é o parcelamento de um projeto?',
           answer:

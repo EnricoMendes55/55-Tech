@@ -1,0 +1,36 @@
+---
+// Categoria, autoria, tempo de leitura e, quando preenchidas, as datas reais do artigo.
+import { useContent } from '../../i18n/content';
+import { locales } from '../../i18n/locales';
+import { readingMinutes, type ArticleEntry } from '../../utils/articles';
+
+interface Props {
+  article: ArticleEntry;
+  /** Mostra "Por Equipe 55 Tech" (página do artigo). */
+  showAuthor?: boolean;
+  class?: string;
+}
+
+const { article, showAuthor = false, class: className } = Astro.props;
+const { locale, t } = useContent(Astro.url);
+const text = t.pages.insightsPage;
+const { publishedAt, updatedAt } = article.data;
+const format = (date: Date) =>
+  new Intl.DateTimeFormat(locales[locale].lang, { dateStyle: 'long', timeZone: 'UTC' }).format(
+    date,
+  );
+---
+
+<p class:list={['flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted', className]}>
+  {showAuthor && <span>{text.author}</span>}
+  {publishedAt && (
+    <time datetime={publishedAt.toISOString().slice(0, 10)}>{format(publishedAt)}</time>
+  )}
+  {updatedAt && (
+    <span>
+      {text.updated}{' '}
+      <time datetime={updatedAt.toISOString().slice(0, 10)}>{format(updatedAt)}</time>
+    </span>
+  )}
+  <span>{text.reading.replace('{n}', String(readingMinutes(article)))}</span>
+</p>

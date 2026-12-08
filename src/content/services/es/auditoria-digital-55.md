@@ -5,10 +5,18 @@ title: 'Auditoría Digital 55'
 icon: 'scan-search'
 summary: 'Un análisis de su sitio actual: experiencia en el móvil, SEO técnico básico, rendimiento y oportunidades de conversión.'
 goal: 'Saber qué mejorar primero en su sitio, con prioridades claras.'
-seoDescription: 'Diagnóstico de su sitio actual, con alcance y condiciones en la propuesta: experiencia en el móvil, SEO técnico, rendimiento y conversión.'
+seoTitle: 'Auditoría Web y Diagnóstico Digital'
+seoDescription: 'Descubra oportunidades de mejora en su sitio con la Auditoría Digital 55: rendimiento, experiencia, estructura y visibilidad digital.'
 deliverables:
   - Informe con prioridades claras
   - Reunión de presentación de resultados
+faq:
+  - question: '¿La auditoría es gratuita?'
+    answer: 'No. Es un servicio pago, con alcance y condiciones definidos en propuesta antes de empezar.'
+  - question: '¿La auditoría corrige los problemas?'
+    answer: 'No. Entrega el diagnóstico y las prioridades. Las correcciones puede hacerlas usted, su equipo o contratarlas aparte.'
+  - question: '¿Tengo que dar acceso a mi sitio?'
+    answer: 'Analizar las páginas públicas no requiere acceso. Los datos de Search Console o Analytics ayudan, si quiere compartirlos.'
 ---
 
 ## Para quién es
@@ -43,3 +51,9 @@ Para empresas que ya tienen un sitio y quieren saber qué mejorar, aunque todav�
 ## ¿Y después?
 
 Usted decide qué hacer con el informe: aplicar las mejoras por su cuenta, con su equipo, o contratar a 55 Tech para ejecutarlas.
+
+## Cómo definimos las prioridades
+
+Cada punto del informe se ordena por su efecto probable en los visitantes y por el esfuerzo de corrección. Así queda claro qué hacer primero y qué puede esperar.
+
+La Auditoría Digital 55 es un servicio pago, con el precio inicial indicado en esta página y el alcance definido en propuesta. No garantiza posiciones en buscadores ni más ventas.

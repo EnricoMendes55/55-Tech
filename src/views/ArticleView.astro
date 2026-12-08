@@ -1,0 +1,105 @@
+---
+// Página de um artigo: texto, preços oficiais (quando o artigo os cita), próximos passos,
+// perguntas frequentes e outros artigos. Autoria institucional (Equipe 55 Tech).
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/layout/Container.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Prose from '../components/layout/Prose.astro';
+import Section from '../components/layout/Section.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Faq from '../components/Faq.astro';
+import ArticleCard from '../components/insights/ArticleCard.astro';
+import ArticleMeta from '../components/insights/ArticleMeta.astro';
+import ArticlePrices from '../components/insights/ArticlePrices.astro';
+import { useContent } from '../i18n/content';
+import { locales } from '../i18n/locales';
+import { articleKey, getArticles, type ArticleEntry } from '../utils/articles';
+import { organizationRef } from '../utils/structuredData';
+import { link } from '../utils/url';
+
+interface Props {
+  entry: ArticleEntry;
+}
+
+const { entry } = Astro.props;
+const { locale, t } = useContent(Astro.url);
+const page = t.pages.insightsPage;
+const { data } = entry;
+const { Content } = await render(entry);
+const others = (await getArticles(locale)).filter((article) => article.id !== entry.id);
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const day = (date?: Date) => date?.toISOString().slice(0, 10);
+
+// Datas só entram quando preenchidas com a data real (ver docs/insights.md).
+const posting = {
+  '@type': 'BlogPosting',
+  '@id': `${pageUrl.href}#article`,
+  headline: data.title,
+  description: data.seoDescription,
+  inLanguage: locales[locale].lang,
+  mainEntityOfPage: { '@id': `${pageUrl.href}#webpage` },
+  image: new URL('/og.png', Astro.site).href,
+  author: organizationRef(Astro.site!),
+  publisher: organizationRef(Astro.site!),
+  datePublished: day(data.publishedAt),
+  dateModified: day(data.updatedAt ?? data.publishedAt),
+};
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.seoDescription}
+  ogType="article"
+  structuredData={[posting]}
+>
+  <PageHero
+    breadcrumbs={[{ label: page.breadcrumb, path: '/insights/' }, { label: data.title }]}
+    eyebrow={data.category}
+    title={data.title}
+    description={data.summary}
+  />
+
+  <Container width="reading" class="py-14 sm:py-16">
+    <ArticleMeta article={entry} showAuthor class="mb-10" />
+    <Prose>
+      <Content />
+    </Prose>
+
+    {(data.prices.length > 0 || data.showPlans) && (
+      <ArticlePrices services={data.prices} showPlans={data.showPlans} />
+    )}
+
+    <Card class="mt-14 p-7">
+      <h2 class="font-display text-xl font-bold">{page.nextTitle}</h2>
+      <div class="mt-5 flex flex-wrap gap-3">
+        {data.next.map((item, index) => (
+          <Button
+            href={link(item.path, locale)}
+            variant={index === 0 ? 'primary' : 'secondary'}
+            event="article_cta_click"
+            article={articleKey(entry)}
+            wrap
+          >
+            {item.label}
+          </Button>
+        ))}
+      </div>
+    </Card>
+  </Container>
+
+  {data.faq.length > 0 && <Faq eyebrow={t.faq.eyebrow} title={t.faq.title} items={data.faq} />}
+
+  <Section tone="band">
+    <SectionHeading data-reveal="left" eyebrow={page.eyebrow} title={page.relatedTitle} />
+    <ul data-reveal-group="up" class="mt-10 grid gap-5 md:grid-cols-2">
+      {others.map((article) => (
+        <li>
+          <ArticleCard article={article} />
+        </li>
+      ))}
+    </ul>
+  </Section>
+</BaseLayout>

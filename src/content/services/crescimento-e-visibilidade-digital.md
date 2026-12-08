@@ -6,10 +6,18 @@ title: 'Crescimento e Visibilidade Digital'
 icon: 'trending-up'
 summary: 'SEO, presença no Google, visibilidade em buscas com IA, estratégia de marketing digital, analytics, conversões, otimização e consultoria.'
 goal: 'Entender o que funciona, encontrar problemas e melhorar os resultados digitais.'
-seoDescription: 'SEO, Perfil da Empresa no Google, buscas com IA, analytics e conversões para entender o que funciona e melhorar os resultados digitais com dados.'
+seoTitle: 'SEO e Visibilidade Digital para Empresas'
+seoDescription: 'SEO, analytics e estratégias de visibilidade digital para fortalecer a presença da sua empresa nos mecanismos de pesquisa e nas buscas por IA.'
 combinesWith:
   - sites-profissionais
   - landing-pages
+faq:
+  - question: 'Em quanto tempo o SEO dá resultado?'
+    answer: 'Não há prazo garantido. Mudanças levam tempo para ser rastreadas e avaliadas, e o resultado depende da concorrência, do conteúdo e de critérios que os buscadores controlam.'
+  - question: 'Vocês garantem aparecer em respostas de IA?'
+    answer: 'Não. Organizamos informações claras e verificáveis para facilitar a compreensão, mas cada plataforma decide o que citar.'
+  - question: 'A gestão de anúncios e redes sociais está incluída?'
+    answer: 'Não. Este serviço trata de SEO, medição e visibilidade; gestão de tráfego pago e de redes sociais não faz parte.'
 ---
 
 ## Para quem é
@@ -45,3 +53,12 @@ Pode ser um diagnóstico pontual ou um acompanhamento contínuo, com escopo e pe
 SEO e analytics são trabalho técnico e estratégico, com indicadores e melhorias que dá para acompanhar. Não prometemos primeira posição no Google nem aumento garantido de vendas. Nosso compromisso é apresentar diagnósticos claros, recomendações fundamentadas em dados e acompanhar os resultados das melhorias realizadas, conforme o serviço contratado.
 
 Os mecanismos de busca e as plataformas de inteligência artificial utilizam seus próprios critérios para selecionar, apresentar e recomendar informações. Trabalhamos para que a sua empresa seja bem compreendida por elas, mas não garantimos menções, recomendações ou resultados comerciais específicos.
+
+## Por onde o trabalho começa
+
+1. **Diagnóstico:** como o site é rastreado, indexado e medido hoje.
+2. **Correções técnicas:** o que impede ou atrapalha a leitura pelos buscadores.
+3. **Conteúdo:** páginas que respondem às perguntas que os clientes realmente fazem.
+4. **Medição:** acompanhamento de buscas, acessos e contatos, com consentimento quando aplicável.
+
+Se você quer apenas o retrato atual, com prioridades, a [Auditoria Digital 55](/servicos/auditoria-digital-55/) é o começo mais direto.

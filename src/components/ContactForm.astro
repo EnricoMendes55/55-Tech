@@ -287,7 +287,18 @@ const fieldClass =
       );
 
       window.open(getWhatsAppUrl(message), '_blank', 'noopener');
-      trackEvent('contact_form_submit', { interest: value('interest') });
+      // Só valores controlados: nunca nome, empresa, site ou texto digitado.
+      const slug = select.selectedOptions[0].dataset.slug ?? 'undecided';
+      const modality = form.elements.namedItem('modality') as HTMLSelectElement | null;
+      const modes = ['one_off', 'monthly', 'undecided'];
+      trackEvent('contact_form_submit', {
+        ...(isPlan()
+          ? { plan_id: slug.replace('plano-', ''), commercial_mode: 'monthly' }
+          : {
+              service_id: slug,
+              commercial_mode: modes[(modality?.selectedIndex ?? 0) - 1],
+            }),
+      });
     });
   }
 </script>

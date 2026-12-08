@@ -6,10 +6,18 @@ title: 'Custom Systems'
 icon: 'layout-dashboard'
 summary: 'Management systems, automations, dashboards and integrations tailored to your operation.'
 goal: 'Cut manual tasks, organize information and gain efficiency.'
-seoDescription: 'Custom management systems, automations, admin dashboards and integrations to cut manual work and organize company information.'
+seoTitle: 'Custom Software Development for Businesses'
+seoDescription: 'Custom software, automations and management tools to simplify processes and meet your company’s needs.'
 combinesWith:
   - aplicativos
   - sites-profissionais
+faq:
+  - question: 'Does the starting price cover any system?'
+    answer: 'No. It is the starting point for a small scope. Systems with more roles, rules or integrations are quoted according to scope.'
+  - question: 'Who owns the code and the data?'
+    answer: 'Intellectual property, code access and data handling are defined in the contract before work starts.'
+  - question: 'Can we start small?'
+    answer: 'Yes. We usually build the essentials first and evolve in stages, validated by the people who use the system.'
 ---
 
 ## Who it's for
@@ -37,3 +45,16 @@ From there, we build the essentials first, a version that solves the main proble
 
 - The solution developed according to the agreed scope, with the main user flows tested.
 - Training guidance for the team and a conversation about maintenance and next improvements.
+
+## Problems custom software can solve
+
+- Information about the same client scattered across spreadsheets, chats and notes.
+- Orders or quotes with no follow-up that get lost along the way.
+- Reports assembled by hand at the end of every month.
+- Two tools that do not talk to each other, forcing you to type everything twice.
+
+## When building is not worth it
+
+If an off-the-shelf tool solves the problem well, with acceptable cost and limits, it is usually the better choice. Custom development makes sense when your process is particular, when ready-made tools need too many workarounds or when what you already have must be integrated. A custom CRM follows the same logic.
+
+Integrations depend on what each tool allows: we review the documentation and available access before adding them to the scope.

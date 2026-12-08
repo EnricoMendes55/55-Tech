@@ -2,6 +2,11 @@
 import type { ContentTranslation } from '../content';
 
 export const pages: NonNullable<ContentTranslation['pages']> = {
+  homePage: {
+    seoTitle: 'Websites, Custom Software & App Development',
+    seoDescription:
+      'We build professional websites, custom software, apps and digital solutions. One-off projects and monthly plans. Online service in Brazil and abroad.',
+  },
   homeSections: {
     services: {
       eyebrow: 'Services',
@@ -19,7 +24,7 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
       eyebrow: 'About 55 Tech',
       title: 'Technology at the service of business.',
       paragraphs: [
-        '55 Tech brings together strategy, design and development so that every delivery solves a real problem in your company.',
+        'Your technology partner, from your first website to the growth of your business. 55 Tech brings together design, development and digital strategy to help companies build, modernize and grow their digital presence.',
         'We do a defined set of things well, with close attention to each project and honest talk about what technology can deliver.',
       ],
     },
@@ -31,13 +36,13 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     },
   },
   contactPage: {
-    seoTitle: 'Contact',
+    seoTitle: 'Contact & Request a Quote',
     seoDescription:
-      'Request a quote from 55 Tech: tell us your need and your goal. We assess each request and, when there is a fit, prepare a proposal.',
+      'Talk to 55 Tech about your project. Request a quote for websites, custom software, apps, brand identity or monthly plans.',
     eyebrow: 'Contact',
     title: 'Request a quote.',
     description:
-      'Tell us what you need and what your goal is. Our team will assess your request and, when there is a fit, prepare a tailored proposal.',
+      'Tell us what you need and what your goal is. Our team will assess your request and, when there is a fit, prepare a tailored proposal. Our service is 100% online.',
     next: {
       eyebrow: 'After your request',
       title: 'What happens next.',
@@ -46,17 +51,17 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     },
   },
   aboutPage: {
-    seoTitle: 'About us',
+    seoTitle: 'About 55 Tech — Technology Solutions',
     seoDescription:
-      '55 Tech brings together strategy, design and development so every delivery solves a real problem in your company. See how we work.',
+      'Meet 55 Tech, a Brazilian technology solutions company that brings together strategy, design and development, with 100% online service.',
     breadcrumb: 'About us',
     eyebrow: 'About 55 Tech',
     title: 'Technology at the service of business.',
     description:
       '55 Tech brings together strategy, design and development so that every delivery solves a real problem in your company.',
-    storyTitle: 'Technology with purpose. Projects with real attention.',
+    storyTitle: 'Your technology partner, from your first website to the growth of your business.',
     intro: [
-      '55 Tech is a Brazilian company offering complete digital solutions, with consultative, tailored support in Brazil and abroad. We combine strategy, design and development to help companies grow through technology.',
+      '55 Tech is a Brazilian technology company, with 100% online service for clients in Brazil and abroad. We bring together design, development and digital strategy to help companies build, modernize and grow their digital presence.',
       'We work with an independent structure and a close approach, following each project from understanding the problem to delivering the solution.',
       'Our work is organized into six services: visual identity, landing pages, professional websites, custom systems, apps, and digital growth and visibility, which can be hired individually or combined, as a monthly subscription or a one-off project.',
     ],
@@ -70,9 +75,9 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     guideTitle: 'What guides us',
   },
   servicesPage: {
-    seoTitle: 'Services',
+    seoTitle: 'Digital Solutions for Businesses',
     seoDescription:
-      'Visual identity, landing pages, websites, systems, apps and digital growth: 55 Tech services, hired separately or combined.',
+      'Explore 55 Tech solutions: brand identity, websites, landing pages, custom software, apps and digital growth for businesses.',
     eyebrow: 'Services',
     title: 'Complete digital solutions, from logo to app.',
     description:
@@ -93,13 +98,33 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     howItWorks: 'How it works',
     othersEyebrow: 'Other services',
     othersTitle: 'See also.',
+    faqTitle: 'Questions about hiring this service.',
     auditOthersEyebrow: 'Services',
     auditOthersTitle: 'What 55 Tech does.',
   },
-  privacyPage: {
-    seoTitle: 'Privacy',
+  insightsPage: {
+    seoTitle: 'Insights 55: Technology for Business',
     seoDescription:
-      'How the 55 Tech website handles your data: what is collected, the form, WhatsApp and hosting.',
+      'Practical articles about websites, technology subscriptions and digital presence to help companies and real estate agencies decide with clarity.',
+    breadcrumb: 'Insights 55',
+    eyebrow: 'Insights 55',
+    title: 'Technology for business, made clear.',
+    description:
+      'Guides to help you make better decisions about your website, investment and digital presence, even if you never hire 55 Tech.',
+    list: { eyebrow: 'Articles', title: 'Start here.' },
+    author: 'By the 55 Tech team',
+    reading: '{n} min read',
+    updated: 'Updated on',
+    pricesTitle: '55 Tech starting prices',
+    pricesNote:
+      'These are 55 Tech starting points, not a market average. The final investment depends on the scope and is defined in a proposal.',
+    nextTitle: 'Next steps',
+    relatedTitle: 'Keep reading.',
+  },
+  privacyPage: {
+    seoTitle: 'Privacy Policy',
+    seoDescription:
+      'Read the 55 Tech privacy policy and learn how we handle information related to browsing and to our contact channels.',
     eyebrow: 'Privacy',
     title: 'Privacy policy',
     collectsTitle: 'What this website collects',
@@ -107,16 +132,23 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
       'This website has no sign-up, uses no advertising cookies and does not store the messages you write. The technical data handled by hosting and usage statistics is described below.',
     currencyTitle: 'Price currency',
     currency:
-      'When you choose the currency for viewing prices, that choice is saved only in your browser. It is not sent to 55 Tech, except inside the quote message you send yourself through WhatsApp.',
+      'When you choose the currency for prices, that choice is saved only in your browser. It is not sent to 55 Tech, except inside the quote message that you yourself send through WhatsApp. If you accept usage statistics, the displayed currency goes along with click events.',
     formTitle: 'Contact form',
-    form: 'The form only puts together a message and opens WhatsApp on your device. Sending happens through WhatsApp, when you confirm, and follows that service’s privacy rules.',
+    form: 'The form only writes a message and opens WhatsApp on your device. It is sent through WhatsApp, when you confirm, and follows that service’s privacy rules. Name, company, website address and the text you write are not sent to the analytics tools.',
     statsTitle: 'Usage statistics',
     cloudflare:
-      'We use Cloudflare Web Analytics to measure, in aggregate, which pages are visited and how long they take to load. It uses no cookies and stores nothing in your browser. On each visit, a Cloudflare script sends technical data, such as the page visited, the referring page, the type of browser and device and loading times. Cloudflare also receives your IP address, as in any internet access.',
+      'Cloudflare Web Analytics (Cloudflare): measures, in aggregate, pages visited and loading times. It uses no cookies. A Cloudflare script sends technical data such as the page accessed, the referring page and the browser and device type; Cloudflare also receives the IP address, as with any internet access.',
     google:
-      'When enabled, we use Google Analytics to understand which pages are visited and which buttons are clicked. It is only loaded after you accept it in the cookie notice. If you decline, no browsing information is sent. Your choice is saved only in your browser and can be changed under "Cookie preferences", in the footer.',
+      'Google Analytics 4 (Google): records pages visited, referring page, browser and device data, approximate location and clicks on contact, plan, service and article buttons. It uses first-party cookies (such as _ga) to tell visits apart. Advertising, remarketing and Google Signals features are turned off.',
     noStats:
       'The website currently uses no usage statistics tools: no browsing information is sent to analytics services. If that changes, this policy will be updated.',
+    consent:
+      'We use analytics tools to understand which pages are visited, which buttons are used and how the site performs, so we can improve content and service. They are only loaded after you click "Accept" in the cookie notice. If you decline, nothing is sent to these tools and the site works normally.',
+    choice:
+      'Your choice is saved only in your browser. You can change it or withdraw consent at any time under "Cookie preferences", in the footer. When you withdraw, the Google Analytics cookies created by this site are deleted and the tools are no longer loaded.',
+    sharingTitle: 'Sharing with providers',
+    sharing:
+      'The data described on this page is processed by the providers mentioned (Google, Cloudflare, GitHub and, when you start a conversation, WhatsApp), under each one’s privacy policy, and may be processed outside Brazil. 55 Tech does not sell visitor data.',
     hostingTitle: 'Hosting',
     hosting:
       'The website is hosted on Cloudflare, which provides hosting, content delivery and security infrastructure. During access, technical data such as IP address and request information may be processed to keep the website working, available and secure. The old address (enricomendes55.github.io/55-Tech) remains on GitHub Pages only to forward visitors here, and GitHub may also process this technical data on those visits.',
@@ -132,6 +164,8 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
   },
   notFoundPage: {
     seoTitle: 'Page not found',
+    seoDescription:
+      'The page you were looking for does not exist. Go back home or explore 55 Tech services.',
     title: 'This page does not exist.',
     description: 'The address may have changed or been typed incorrectly.',
     home: 'Back to home',
@@ -170,9 +204,14 @@ export const faq: NonNullable<ContentTranslation['faq']> = {
         'What is in scope goes as agreed. Requests outside the scope are assessed and quoted first, and only carried out with your approval.',
     },
     {
-      question: 'Are hosting and domain included?',
+      question: 'Is hosting included in the monthly plans?',
       answer:
-        'For one-off projects, these are third-party services, with costs listed separately. In the monthly plans, managed hosting may be part of it, within the agreed limits. Whenever possible, services stay in your company’s name and under its control, with authorized technical access for 55 Tech.',
+        'Yes. All monthly plans include managed hosting for the solutions covered by the agreed scope. Any additional costs for domain, infrastructure, licenses and third-party services will be stated in the commercial proposal.',
+    },
+    {
+      question: 'For one-off projects, are hosting and domain included?',
+      answer:
+        'In one-off projects, these are third-party services, with costs listed separately. Whenever possible, they stay in your company’s name and under its control, with authorized technical access for 55 Tech.',
     },
     {
       question: 'Do you work with companies in other countries?',
@@ -226,7 +265,7 @@ export const hiring: NonNullable<ContentTranslation['hiring']> = {
     {
       title: 'Third-party services billed separately',
       description:
-        'Domain, licenses, hosting and other third-party services are listed separately, except what the proposal includes in the subscription. Whenever possible, they stay in your company’s name.',
+        'In the monthly plans, managed hosting for the contracted solutions is included. Domain, licenses, additional infrastructure and other third-party services, as well as hosting in one-off projects, are listed separately. Whenever possible, they stay in your company’s name.',
     },
     {
       title: 'Ongoing evolution',

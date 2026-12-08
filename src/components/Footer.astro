@@ -11,7 +11,8 @@ import Icon from './ui/Icon.astro';
 import { useContent } from '../i18n/content';
 import { localeCodes, locales } from '../i18n/locales';
 import { canonicalPath } from '../i18n/routes';
-import { instagramUrl } from '../utils/contact';
+import { hasAnalytics } from '../data/site';
+import { instagramUrl, linkedinUrl } from '../utils/contact';
 import { link, withoutBase } from '../utils/url';
 
 interface Props {
@@ -25,6 +26,8 @@ const { locale, t } = useContent(Astro.url);
 const { coverage, site, ui } = t;
 const path = canonicalPath(withoutBase(Astro.url.pathname));
 const languagePath = /^\/404\/?$/.test(path) ? '/' : path;
+const socialClass =
+  'inline-flex size-11 items-center justify-center rounded-full border border-stroke text-ice transition hover:border-lavender hover:text-cyan';
 ---
 
 <footer
@@ -55,18 +58,30 @@ const languagePath = /^\/404\/?$/.test(path) ? '/' : path;
           <Icon name="map-pin" class="size-4 text-cyan" />
           {coverage.label}
         </p>
-        <a
-          href={instagramUrl}
-          data-event="instagram_click"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={ui.instagramLabel
-            .replace('{name}', site.name)
-            .replace('{user}', site.instagram)}
-          class="mt-6 inline-flex size-11 items-center justify-center rounded-full border border-stroke text-ice transition hover:border-lavender hover:text-cyan"
-        >
-          <Icon name="instagram" class="size-5" />
-        </a>
+        <div class="mt-6 flex gap-3">
+          <a
+            href={instagramUrl}
+            data-event="instagram_click"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={ui.instagramLabel
+              .replace('{name}', site.name)
+              .replace('{user}', site.instagram)}
+            class={socialClass}
+          >
+            <Icon name="instagram" class="size-5" />
+          </a>
+          <a
+            href={linkedinUrl}
+            data-event="linkedin_click"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={ui.linkedinLabel.replace('{name}', site.name)}
+            class={socialClass}
+          >
+            <Icon name="linkedin" class="size-5" />
+          </a>
+        </div>
       </div>
 
       <FooterColumns />
@@ -93,7 +108,7 @@ const languagePath = /^\/404\/?$/.test(path) ? '/' : path;
           </li>
         ))}
       </ul>
-      {(site.ga4Id || site.gtmId) && (
+      {hasAnalytics && (
         <button type="button" data-open-consent class="py-1 transition hover:text-ice">
           {ui.cookiePreferences}
         </button>

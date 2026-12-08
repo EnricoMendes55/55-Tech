@@ -15,13 +15,40 @@ import WorkFormats from '../components/WorkFormats.astro';
 import HiringTerms from '../components/HiringTerms.astro';
 import { useContent } from '../i18n/content';
 import { getQuoteHref, quoteEvent } from '../utils/contact';
+import { getServices, servicePath } from '../utils/services';
+import { organizationRef } from '../utils/structuredData';
+import { link } from '../utils/url';
 
 const { locale, t } = useContent(Astro.url);
 const { guide, ui } = t;
 const page = t.pages.servicesPage;
+const catalog = {
+  '@type': 'OfferCatalog',
+  '@id': `${new URL(Astro.url.pathname, Astro.site).href}#services`,
+  name: page.eyebrow,
+  itemListElement: (await getServices(locale)).map((service) => {
+    const address = new URL(link(servicePath(service), locale), Astro.site).href;
+    return {
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        '@id': `${address}#service`,
+        name: service.data.title,
+        url: address,
+        provider: organizationRef(Astro.site!),
+      },
+    };
+  }),
+};
 ---
 
-<BaseLayout footerForm title={page.seoTitle} description={page.seoDescription}>
+<BaseLayout
+  footerForm
+  title={page.seoTitle}
+  description={page.seoDescription}
+  pageType="CollectionPage"
+  structuredData={[catalog]}
+>
   <PageHero
     breadcrumbs={[{ label: page.eyebrow }]}
     eyebrow={page.eyebrow}

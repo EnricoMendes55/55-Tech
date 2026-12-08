@@ -16,20 +16,22 @@ export const ui = {
   footerSupport: 'Atendimento',
   /** {name} e {user} são trocados pelo nome da empresa e pelo usuário do Instagram. */
   instagramLabel: 'Instagram da {name} (@{user})',
+  linkedinLabel: 'LinkedIn da {name}',
   rights: 'Todos os direitos reservados.',
   cookiePreferences: 'Preferências de cookies',
   institutional: [
     { label: 'Planos mensais', path: '/planos/' },
     { label: 'Quem somos', path: '/quem-somos/' },
     { label: 'Nosso processo', path: '/#processo' },
+    { label: 'Insights 55', path: '/insights/' },
     { label: 'Para imobiliárias', path: '/imobiliarias/', event: 'real_estate_nav_click' },
     { label: 'Contato', path: '/contato/' },
     { label: 'Política de privacidade', path: '/privacidade/' },
   ],
   consent: {
     label: 'Consentimento de cookies',
-    text: 'Usamos o Google Analytics para entender como o site é usado. Ele só é ativado se você aceitar.',
-    more: 'Saiba mais',
+    text: 'Medimos o uso do site com Google Analytics e Cloudflare, só se você aceitar.',
+    more: 'Leia a política de privacidade',
     accept: 'Aceitar',
     reject: 'Recusar',
   },
@@ -41,6 +43,7 @@ export const ui = {
     about: 'Quem somos',
     contact: 'Contato',
     realEstate: 'Imobiliárias',
+    insights: 'Insights 55',
     privacy: 'Privacidade',
   },
   contact: {

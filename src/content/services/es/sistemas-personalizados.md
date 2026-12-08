@@ -6,10 +6,18 @@ title: 'Sistemas a Medida'
 icon: 'layout-dashboard'
 summary: 'Sistemas de gestión, automatizaciones, paneles e integraciones a la medida de su operación.'
 goal: 'Reducir tareas manuales, organizar la información y ganar eficiencia.'
-seoDescription: 'Sistemas de gestión a medida, automatizaciones, paneles administrativos e integraciones para reducir tareas manuales y ordenar la información.'
+seoTitle: 'Desarrollo de Software a Medida'
+seoDescription: 'Desarrollo de software a medida, automatizaciones y herramientas de gestión para simplificar procesos según las necesidades de su empresa.'
 combinesWith:
   - aplicativos
   - sites-profissionais
+faq:
+  - question: '¿El precio inicial cubre cualquier sistema?'
+    answer: 'No. Es el punto de partida para un alcance reducido. Los sistemas con más perfiles, reglas o integraciones se presupuestan según el alcance.'
+  - question: '¿Quién se queda con el código y los datos?'
+    answer: 'La propiedad intelectual, el acceso al código y el tratamiento de datos se definen en el contrato antes de empezar.'
+  - question: '¿Se puede empezar en pequeño?'
+    answer: 'Sí. Solemos construir primero lo esencial y evolucionar por etapas, con validaciones de quienes usan el sistema.'
 ---
 
 ## Para quién es
@@ -37,3 +45,16 @@ A partir de eso, construimos primero lo esencial, una versión que resuelve el p
 
 - La solución desarrollada según el alcance acordado, con pruebas de los principales flujos de uso.
 - Orientación de uso para el equipo y una conversación sobre mantenimiento y próximas mejoras.
+
+## Problemas que un software a medida puede resolver
+
+- Información del mismo cliente repartida en planillas, chats y notas.
+- Pedidos o presupuestos sin seguimiento, que se pierden en el camino.
+- Informes armados a mano cada fin de mes.
+- Dos herramientas que no se comunican y obligan a escribir todo dos veces.
+
+## Cuándo no conviene desarrollar
+
+Si una herramienta ya hecha resuelve bien, con costo y límites aceptables, suele ser la mejor opción. El desarrollo a medida tiene sentido cuando el proceso es particular, cuando las herramientas estándar exigen muchos rodeos o cuando hay que integrar lo que ya existe. Un CRM personalizado sigue la misma lógica.
+
+Las integraciones dependen de lo que permite cada herramienta: revisamos la documentación y el acceso disponible antes de incluirlas en el alcance.

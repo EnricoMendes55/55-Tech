@@ -116,9 +116,10 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
     },
   ],
   page: {
-    seoTitle: 'Planes mensuales',
+    seoTitle: 'Páginas Web y Tecnología por Suscripción',
     seoDescription:
-      'Tecnología por suscripción: planes 55 Essential, Growth y Prime para desarrollar, mantener y hacer evolucionar las soluciones digitales de su empresa.',
+      'Conozca los planes Essential, Growth y Prime. Páginas web y tecnología por suscripción desde {price}/mes, con implementación definida en propuesta.',
+    title: 'Planes mensuales de páginas web y soluciones tecnológicas.',
     breadcrumb: 'Planes',
     plansLink: 'Ver los planes',
     compareLink: 'Comparar los planes',
@@ -288,6 +289,21 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
       eyebrow: 'Dudas',
       title: 'Preguntas sobre los planes.',
       items: [
+        {
+          question: '¿Qué es la tecnología por suscripción?',
+          answer:
+            'Es una relación mensual en la que 55 Tech crea las soluciones en la implementación y después las cuida: alojamiento gestionado, mantenimiento, soporte y evolución dentro de los límites del plan contratado.',
+        },
+        {
+          question: '¿El alojamiento está incluido en los planes mensuales?',
+          answer:
+            'Sí. Todos los planes mensuales incluyen alojamiento gestionado para las soluciones contempladas en el alcance contratado. Los eventuales costos adicionales de dominio, infraestructura, licencias y servicios de terceros se informarán en la propuesta comercial.',
+        },
+        {
+          question: '¿Qué plan se ajusta a mi empresa?',
+          answer:
+            'Essential atiende a quien necesita establecer una presencia profesional. Growth es para quien quiere un sitio institucional, campañas y seguimiento de resultados. Prime es para quien invertirá en digitalización, con sistemas y automatizaciones compuestos según el alcance.',
+        },
         {
           question: '¿La mensualidad es un proyecto pagado en cuotas?',
           answer:

@@ -117,9 +117,10 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
     },
   ],
   page: {
-    seoTitle: 'Monthly plans',
+    seoTitle: 'Monthly Website & Technology Plans',
     seoDescription:
-      'Technology subscription: 55 Essential, Growth and Prime plans to build, maintain and grow your company’s digital solutions.',
+      'Meet the Essential, Growth and Prime plans. Websites and technology by subscription from {price}/month, with setup defined in a commercial proposal.',
+    title: 'Monthly website and technology plans.',
     breadcrumb: 'Plans',
     plansLink: 'See the plans',
     compareLink: 'Compare plans',
@@ -282,6 +283,21 @@ export const plans: NonNullable<ContentTranslation['plans']> = {
       eyebrow: 'Questions',
       title: 'Questions about the plans.',
       items: [
+        {
+          question: 'What is technology by subscription?',
+          answer:
+            'It is a monthly relationship in which 55 Tech builds the solutions at setup and then looks after them: managed hosting, maintenance, support and evolution within the limits of your plan.',
+        },
+        {
+          question: 'Is hosting included in the monthly plans?',
+          answer:
+            'Yes. All monthly plans include managed hosting for the solutions covered by the agreed scope. Any additional costs for domain, infrastructure, licenses and third-party services will be stated in the commercial proposal.',
+        },
+        {
+          question: 'Which plan fits my company?',
+          answer:
+            'Essential is for those who need to establish a professional presence. Growth is for those who want a company website, campaigns and follow-up of results. Prime is for those investing in digitalization, with systems and automations composed by scope.',
+        },
         {
           question: 'Is the monthly fee a project paid in installments?',
           answer:

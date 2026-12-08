@@ -12,6 +12,10 @@ interface Props {
   icon?: IconName;
   iconPosition?: 'start' | 'end';
   event?: string;
+  /** Identificador controlado do serviço, enviado com o evento. */
+  service?: string;
+  /** Identificador controlado do artigo, enviado com o evento. */
+  article?: string;
   external?: boolean;
   /** Nome acessível, quando o texto visível é uma versão curta dele (ex.: "Orçamento"). */
   ariaLabel?: string;
@@ -32,6 +36,8 @@ const {
   icon,
   iconPosition = 'start',
   event,
+  service,
+  article,
   external = false,
   ariaLabel,
   wrap = false,
@@ -54,6 +60,8 @@ const sizes = {
 <a
   href={href}
   data-event={event}
+  data-service={service}
+  data-article={article}
   data-reveal={reveal}
   aria-label={ariaLabel}
   target={external ? '_blank' : undefined}

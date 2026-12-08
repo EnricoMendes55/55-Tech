@@ -22,9 +22,9 @@ export interface RealEstateSolution extends RealEstateItem {
 export const realEstatePath = '/imobiliarias/';
 
 export const realEstateSeo = {
-  title: 'Sites para imobiliárias: criação e modernização',
+  title: 'Sites para Imobiliárias: Criação e Modernização',
   description:
-    'Criação e modernização de sites para imobiliárias: design profissional, imóveis bem apresentados, boa experiência no celular e contato fácil.',
+    'Criação e modernização de sites para imobiliárias. Valorize seus imóveis, fortaleça sua marca e facilite o contato com potenciais clientes.',
   /** Imagem de compartilhamento própria (public/), 1200 × 630 px. */
   ogImage: '/og-imobiliarias.jpg',
   /** Dados estruturados `Service`. */
@@ -289,6 +289,11 @@ export const realEstateSolutions = {
 
 /** F. Processo. As condições comerciais são as gerais da 55 Tech (src/data/hiring.ts). */
 export const realEstateProcess = {
+  /** Links abaixo do processo: Auditoria e artigo de apoio (os caminhos ficam na página). */
+  related: [
+    'Prefere começar por um diagnóstico? Conheça a Auditoria Digital 55 →',
+    'Leia: 7 sinais de que sua imobiliária precisa modernizar o site →',
+  ],
   anchor: 'processo',
   eyebrow: 'Como trabalhamos',
   title: 'Do primeiro contato à entrega, com escopo combinado.',
@@ -372,6 +377,11 @@ export const realEstateFaq = {
       question: 'Como funciona o processo?',
       answer:
         'Começa com uma conversa sobre a imobiliária e a presença digital atual. Depois avaliamos as necessidades e, quando houver alinhamento, apresentamos uma proposta personalizada. O desenvolvimento começa quando quatro condições estão cumpridas: proposta aprovada e aceita, contrato formalizado, entrada confirmada e materiais necessários disponíveis. A partir daí, seguimos em etapas, com validações suas.',
+    },
+    {
+      question: 'Vocês integram o site com qualquer plataforma imobiliária?',
+      answer:
+        'Não prometemos isso antes de analisar. Cada sistema libera dados de um jeito, e alguns têm limitações. A integração passa por uma avaliação técnica antes da proposta.',
     },
     {
       question: 'Vocês garantem mais vendas ou o primeiro lugar no Google?',

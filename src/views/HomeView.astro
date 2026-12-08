@@ -10,9 +10,12 @@ import IntegratedSolutions from '../components/IntegratedSolutions.astro';
 import Process from '../components/sections/Process.astro';
 import About from '../components/sections/About.astro';
 import Contact from '../components/sections/Contact.astro';
+import { useContent } from '../i18n/content';
+
+const page = useContent(Astro.url).t.pages.homePage;
 ---
 
-<BaseLayout joinFooter>
+<BaseLayout joinFooter title={page.seoTitle} description={page.seoDescription}>
   <Hero />
   <Services />
   <RealEstate />

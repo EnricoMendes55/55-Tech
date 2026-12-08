@@ -13,26 +13,27 @@ import RealEstateIssues from '../components/real-estate/RealEstateIssues.astro';
 import RealEstateSolutions from '../components/real-estate/RealEstateSolutions.astro';
 import RealEstateContact from '../components/real-estate/RealEstateContact.astro';
 import { useContent } from '../i18n/content';
+import { organizationRef } from '../utils/structuredData';
 import { link } from '../utils/url';
 
 const { locale, t } = useContent(Astro.url);
-const { coverage, site } = t;
 const { realEstateFaq, realEstateProcess: process, realEstateSeo: seo } = t.realEstate;
 
+const relatedPaths = [
+  '/servicos/auditoria-digital-55/',
+  '/insights/sinais-site-imobiliaria-precisa-modernizar/',
+];
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
 const serviceJsonLd = {
-  '@context': 'https://schema.org',
   '@type': 'Service',
+  '@id': `${pageUrl.href}#service`,
   name: seo.serviceName,
   serviceType: seo.serviceType,
   description: seo.description,
-  url: new URL(Astro.url.pathname, Astro.site).href,
+  url: pageUrl.href,
   audience: { '@type': 'BusinessAudience', audienceType: seo.audience },
-  areaServed: coverage.area,
-  provider: {
-    '@type': 'Organization',
-    name: site.name,
-    url: new URL(link('/', locale), Astro.site).href,
-  },
+  areaServed: 'Worldwide',
+  provider: organizationRef(Astro.site!),
 };
 ---
 
@@ -62,6 +63,19 @@ const serviceJsonLd = {
         {process.conditionsLinkLabel}
       </a>
     </p>
+    {/* Alternativa de diagnóstico e leitura de apoio. */}
+    <ul class="mt-6 space-y-2">
+      {process.related.map((item, index) => (
+        <li>
+          <a
+            href={link(relatedPaths[index], locale)}
+            class="inline-block py-1 font-bold text-cyan hover:underline"
+          >
+            {item}
+          </a>
+        </li>
+      ))}
+    </ul>
   </Section>
 
   <Faq eyebrow={realEstateFaq.eyebrow} title={realEstateFaq.title} items={realEstateFaq.items} />

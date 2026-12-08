@@ -6,10 +6,18 @@ title: 'Digital Growth and Visibility'
 icon: 'trending-up'
 summary: 'SEO, Google presence, visibility in AI search, digital marketing strategy, analytics, conversions, optimization and consulting.'
 goal: 'Understand what works, find problems and improve digital results.'
-seoDescription: 'SEO, Google Business Profile, AI search, analytics and conversions to understand what works and improve digital results with data.'
+seoTitle: 'SEO & Digital Visibility for Businesses'
+seoDescription: 'SEO, analytics and digital visibility strategy to strengthen your company’s presence in search engines and AI-powered search.'
 combinesWith:
   - sites-profissionais
   - landing-pages
+faq:
+  - question: 'How long until SEO shows results?'
+    answer: 'There is no guaranteed timeline. Changes take time to be crawled and evaluated, and results depend on competition, content and criteria that search engines control.'
+  - question: 'Do you guarantee appearing in AI answers?'
+    answer: 'No. We organize clear, verifiable information to help understanding, but each platform decides what to cite.'
+  - question: 'Are ad and social media management included?'
+    answer: 'No. This service covers SEO, measurement and visibility; paid traffic and social media management are not part of it.'
 ---
 
 ## Who it's for
@@ -45,3 +53,12 @@ It can be a one-off assessment or ongoing support, with scope and frequency agre
 SEO and analytics are technical and strategic work, with indicators and improvements you can follow. We don't promise the top spot on Google or guaranteed sales growth. Our commitment is to provide clear assessments, data-based recommendations and follow-up on the results of the improvements made, according to the service hired.
 
 Search engines and AI platforms use their own criteria to select, present and recommend information. We work so that your company is well understood by them, but we don't guarantee mentions, recommendations or specific commercial results.
+
+## Where the work starts
+
+1. **Assessment:** how the site is crawled, indexed and measured today.
+2. **Technical fixes:** what blocks or hampers search engines from reading it.
+3. **Content:** pages that answer the questions customers actually ask.
+4. **Measurement:** following searches, visits and contacts, with consent where applicable.
+
+If you only want a picture of the current state, with priorities, the [Digital Audit 55](/en/services/digital-audit-55/) is the most direct start.

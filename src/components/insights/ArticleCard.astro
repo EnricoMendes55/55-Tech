@@ -1,0 +1,35 @@
+---
+// Card de um artigo. Como no card de serviço, o link fica no título e cobre o card inteiro.
+import ArticleMeta from './ArticleMeta.astro';
+import Card from '../ui/Card.astro';
+import IconBadge from '../ui/IconBadge.astro';
+import { useContent } from '../../i18n/content';
+import { articleKey, articlePath, type ArticleEntry } from '../../utils/articles';
+import { link } from '../../utils/url';
+
+interface Props {
+  article: ArticleEntry;
+  headingTag?: 'h2' | 'h3';
+}
+
+const { article, headingTag: Heading = 'h3' } = Astro.props;
+const { locale } = useContent(Astro.url);
+const { title, summary, category, icon } = article.data;
+---
+
+<Card as="article" interactive class="group relative flex h-full flex-col p-7">
+  <IconBadge icon={icon} size="lg" />
+  <p class="mt-6 font-mono text-xs tracking-widest text-lavender uppercase">{category}</p>
+  <Heading class="mt-3 font-display text-xl font-bold tracking-tight sm:text-[1.375rem]">
+    <a
+      href={link(articlePath(article), locale)}
+      data-event="article_click"
+      data-article={articleKey(article)}
+      class="after:absolute after:inset-0 after:rounded-2xl"
+    >
+      {title}
+    </a>
+  </Heading>
+  <p class="mt-3 mb-6 leading-relaxed text-muted">{summary}</p>
+  <ArticleMeta article={article} class="mt-auto border-t border-surface pt-5" />
+</Card>

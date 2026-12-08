@@ -19,7 +19,7 @@ const { afterRequestSteps, hiring } = t;
 const page = t.pages.contactPage;
 ---
 
-<BaseLayout title={page.seoTitle} description={page.seoDescription}>
+<BaseLayout title={page.seoTitle} description={page.seoDescription} pageType="ContactPage">
   <PageHero
     breadcrumbs={[{ label: page.eyebrow }]}
     eyebrow={page.eyebrow}

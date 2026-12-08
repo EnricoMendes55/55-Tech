@@ -16,7 +16,9 @@ import CurrencySwitch from '../components/CurrencySwitch.astro';
 import Price from '../components/Price.astro';
 import PriceNotes from '../components/PriceNotes.astro';
 import ServiceEmblem from '../components/ServiceEmblem.astro';
+import Faq from '../components/Faq.astro';
 import { useContent } from '../i18n/content';
+import { locales } from '../i18n/locales';
 import { getContactAbout, getQuoteHref, quoteEvent } from '../utils/contact';
 import {
   getCombinedServices,
@@ -25,6 +27,7 @@ import {
   servicePath,
   type ServiceEntry,
 } from '../utils/services';
+import { organizationRef, serviceOffers } from '../utils/structuredData';
 import { link } from '../utils/url';
 
 interface Props {
@@ -33,10 +36,21 @@ interface Props {
 
 const { entry } = Astro.props;
 const { locale, t } = useContent(Astro.url);
-const { site, ui, commercial } = t;
+const { ui, commercial } = t;
 const page = t.pages.servicePage;
-const { kind, number, title, icon, summary, goal, seoDescription, deliverables, relatedLink } =
-  entry.data;
+const {
+  kind,
+  number,
+  title,
+  icon,
+  summary,
+  goal,
+  seoTitle,
+  seoDescription,
+  deliverables,
+  relatedLink,
+  faq,
+} = entry.data;
 const { Content } = await render(entry);
 
 const isAudit = kind === 'audit';
@@ -53,21 +67,25 @@ const quote = {
 const otherServices = (await getServices(locale)).filter((service) => service.id !== entry.id);
 const combinedServices = await getCombinedServices(locale, entry);
 
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
 const serviceJsonLd = {
-  '@context': 'https://schema.org',
   '@type': 'Service',
+  '@id': `${pageUrl.href}#service`,
   name: title,
   description: seoDescription,
-  url: new URL(Astro.url.pathname, Astro.site).href,
-  provider: {
-    '@type': 'Organization',
-    name: site.name,
-    url: new URL(link('/', locale), Astro.site).href,
-  },
+  url: pageUrl.href,
+  areaServed: 'Worldwide',
+  provider: organizationRef(Astro.site!),
+  offers: serviceOffers(key, locales[locale].currency, t),
 };
 ---
 
-<BaseLayout footerForm title={title} description={seoDescription} structuredData={[serviceJsonLd]}>
+<BaseLayout
+  footerForm
+  title={seoTitle}
+  description={seoDescription}
+  structuredData={[serviceJsonLd]}
+>
   <PageHero
     breadcrumbs={[{ label: ui.pageNames.services, path: '/servicos/' }, { label: title }]}
     eyebrow={isAudit ? page.auditEyebrow : page.serviceEyebrow.replace('{number}', number ?? '')}
@@ -92,7 +110,7 @@ const serviceJsonLd = {
   </PageHero>
 
   <Container class="py-16 sm:py-20">
-    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
       <Prose class="max-w-reading" data-reveal="left">
         <Content />
         {relatedLink && (
@@ -168,6 +186,8 @@ const serviceJsonLd = {
       </aside>
     </div>
   </Container>
+
+  {faq.length > 0 && <Faq eyebrow={t.faq.eyebrow} title={page.faqTitle} items={faq} />}
 
   <Section tone="band">
     <SectionHeading

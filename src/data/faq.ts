@@ -33,14 +33,19 @@ const items: FaqItem[] = [
       'O que está no escopo segue o combinado. Pedidos fora do escopo são avaliados e orçados antes, e só são feitos com a sua aprovação.',
   },
   {
-    question: 'Hospedagem e domínio estão incluídos?',
+    question: 'A hospedagem está incluída nos planos mensais?',
     answer:
-      'No projeto avulso, são serviços de terceiros, com custos informados separadamente. Nos planos mensais, a hospedagem gerenciada pode fazer parte, dentro dos limites contratados. Sempre que possível, os serviços ficam em nome e sob controle da sua empresa, com acesso técnico autorizado para a 55 Tech.',
+      'Sim. Todos os planos mensais incluem hospedagem gerenciada para as soluções contempladas no escopo contratado. Eventuais custos adicionais de domínio, infraestrutura, licenças e serviços de terceiros serão informados na proposta comercial.',
+  },
+  {
+    question: 'E no projeto avulso, hospedagem e domínio estão incluídos?',
+    answer:
+      'No projeto avulso, são serviços de terceiros, com custos informados separadamente. Sempre que possível, ficam em nome e sob controle da sua empresa, com acesso técnico autorizado para a 55 Tech.',
   },
   {
     question: 'Vocês atendem empresas de outros países?',
     answer:
-      'Sim. A 55 Tech atende no Brasil e no exterior, em português, inglês e espanhol, com atendimento consultivo e personalizado, de segunda a sexta-feira.',
+      'Sim. A 55 Tech atende no Brasil e no exterior, em português, inglês e espanhol, com atendimento consultivo, personalizado e 100% online, de segunda a sexta-feira.',
   },
   {
     question: 'Existe manutenção depois da entrega?',

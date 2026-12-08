@@ -1,6 +1,12 @@
 // Textos que pertencem a uma página ou seção específica (títulos, descrições e parágrafos).
 // Português é a fonte; inglês e espanhol ficam em src/i18n/.
 
+export const homePage = {
+  seoTitle: 'Sites, Sistemas e Aplicativos para Empresas',
+  seoDescription:
+    'Desenvolvemos sites profissionais, sistemas personalizados, aplicativos e soluções digitais. Projetos avulsos e planos mensais. Atendimento online no Brasil e exterior.',
+};
+
 export const homeSections = {
   services: {
     eyebrow: 'Serviços',
@@ -19,7 +25,7 @@ export const homeSections = {
     eyebrow: 'Sobre a 55 Tech',
     title: 'Tecnologia a serviço do negócio.',
     paragraphs: [
-      'A 55 Tech une estratégia, design e desenvolvimento para que cada entrega resolva um problema real da sua empresa.',
+      'Sua parceira de tecnologia, do primeiro site à evolução do seu negócio. A 55 Tech integra design, desenvolvimento e estratégia digital para ajudar empresas a construir, modernizar e evoluir sua presença digital.',
       'Fazemos bem um conjunto definido de coisas, com atenção de perto em cada projeto e conversa franca sobre o que a tecnologia pode entregar.',
     ],
   },
@@ -32,13 +38,13 @@ export const homeSections = {
 };
 
 export const contactPage = {
-  seoTitle: 'Contato',
+  seoTitle: 'Contato e Orçamento',
   seoDescription:
-    'Solicite um orçamento à 55 Tech: conte sua necessidade e seu objetivo. Avaliamos cada solicitação e, havendo alinhamento, preparamos uma proposta.',
+    'Converse com a 55 Tech sobre seu projeto. Solicite um orçamento para sites, sistemas, aplicativos, identidade visual ou planos mensais.',
   eyebrow: 'Contato',
   title: 'Solicite um orçamento.',
   description:
-    'Conte o que você precisa e qual é o seu objetivo. Nossa equipe avaliará sua solicitação e, quando houver alinhamento, preparará uma proposta personalizada.',
+    'Conte o que você precisa e qual é o seu objetivo. Nossa equipe avaliará sua solicitação e, quando houver alinhamento, preparará uma proposta personalizada. O atendimento é 100% online.',
   next: {
     eyebrow: 'Depois da solicitação',
     title: 'O que acontece em seguida.',
@@ -48,17 +54,17 @@ export const contactPage = {
 };
 
 export const aboutPage = {
-  seoTitle: 'Quem somos',
+  seoTitle: 'Sobre a 55 Tech — Soluções Tecnológicas',
   seoDescription:
-    'A 55 Tech une estratégia, design e desenvolvimento para que cada entrega resolva um problema real da sua empresa. Conheça como trabalhamos.',
+    'Conheça a 55 Tech, empresa brasileira de soluções tecnológicas que integra estratégia, design e desenvolvimento com atendimento 100% online.',
   breadcrumb: 'Quem somos',
   eyebrow: 'Sobre a 55 Tech',
   title: 'Tecnologia a serviço do negócio.',
   description:
     'A 55 Tech une estratégia, design e desenvolvimento para que cada entrega resolva um problema real da sua empresa.',
-  storyTitle: 'Tecnologia com propósito. Projetos com atenção de verdade.',
+  storyTitle: 'Sua parceira de tecnologia, do primeiro site à evolução do seu negócio.',
   intro: [
-    'A 55 Tech é uma empresa brasileira de soluções digitais completas, com atendimento consultivo e personalizado no Brasil e no exterior. Unimos estratégia, design e desenvolvimento para ajudar empresas a evoluir por meio da tecnologia.',
+    'A 55 Tech é uma empresa brasileira de tecnologia, com atendimento 100% online para clientes no Brasil e no exterior. Integramos design, desenvolvimento e estratégia digital para ajudar empresas a construir, modernizar e evoluir sua presença digital.',
     'Trabalhamos com uma estrutura independente e uma atuação próxima, acompanhando cada projeto desde o entendimento do problema até a entrega da solução.',
     'Nosso trabalho se organiza em seis serviços: identidade visual, landing pages, sites profissionais, sistemas personalizados, aplicativos e crescimento e visibilidade digital, que podem ser contratados individualmente ou combinados, em assinatura mensal ou como projeto avulso.',
   ],
@@ -73,9 +79,9 @@ export const aboutPage = {
 };
 
 export const servicesPage = {
-  seoTitle: 'Serviços',
+  seoTitle: 'Soluções Digitais para Empresas',
   seoDescription:
-    'Identidade visual, landing pages, sites, sistemas, aplicativos e crescimento digital: serviços da 55 Tech, contratados separadamente ou combinados.',
+    'Conheça as soluções da 55 Tech em identidade visual, sites, landing pages, sistemas personalizados, aplicativos e crescimento digital.',
   eyebrow: 'Serviços',
   title: 'Soluções digitais completas, do logotipo ao aplicativo.',
   description:
@@ -99,14 +105,35 @@ export const servicePage = {
   howItWorks: 'Como funciona',
   othersEyebrow: 'Outros serviços',
   othersTitle: 'Veja também.',
+  faqTitle: 'Perguntas sobre a contratação.',
   auditOthersEyebrow: 'Serviços',
   auditOthersTitle: 'O que a 55 Tech faz.',
 };
 
-export const privacyPage = {
-  seoTitle: 'Privacidade',
+export const insightsPage = {
+  seoTitle: 'Insights 55: Tecnologia Aplicada aos Negócios',
   seoDescription:
-    'Como o site da 55 Tech trata os seus dados: o que é coletado, o formulário, o WhatsApp e a hospedagem.',
+    'Artigos práticos sobre sites, assinatura de tecnologia e presença digital para ajudar empresas e imobiliárias a decidir com mais clareza.',
+  breadcrumb: 'Insights 55',
+  eyebrow: 'Insights 55',
+  title: 'Tecnologia aplicada aos negócios, sem complicar.',
+  description:
+    'Guias para ajudar você a decidir melhor sobre site, investimento e presença digital, mesmo que não contrate a 55 Tech.',
+  list: { eyebrow: 'Artigos', title: 'Para começar.' },
+  author: 'Por Equipe 55 Tech',
+  reading: '{n} min de leitura',
+  updated: 'Atualizado em',
+  pricesTitle: 'Preços iniciais da 55 Tech',
+  pricesNote:
+    'São os pontos de partida da 55 Tech, não uma média de mercado. O investimento final depende do escopo e é definido em proposta.',
+  nextTitle: 'Próximos passos',
+  relatedTitle: 'Continue lendo.',
+};
+
+export const privacyPage = {
+  seoTitle: 'Política de Privacidade',
+  seoDescription:
+    'Conheça a política de privacidade da 55 Tech e saiba como tratamos informações relacionadas à navegação e aos canais de contato.',
   eyebrow: 'Privacidade',
   title: 'Política de privacidade',
   collectsTitle: 'O que este site coleta',
@@ -114,16 +141,23 @@ export const privacyPage = {
     'Este site não tem cadastro, não usa cookies de publicidade e não armazena as mensagens que você escreve. Os dados técnicos tratados na hospedagem e nas estatísticas de uso estão descritos abaixo.',
   currencyTitle: 'Moeda dos preços',
   currency:
-    'Quando você escolhe a moeda em que quer ver os preços, essa escolha fica salva apenas no seu navegador. Ela não é enviada à 55 Tech, a não ser dentro da mensagem de orçamento que você mesmo envia pelo WhatsApp.',
+    'Quando você escolhe a moeda em que quer ver os preços, essa escolha fica salva apenas no seu navegador. Ela não é enviada à 55 Tech, a não ser dentro da mensagem de orçamento que você mesmo envia pelo WhatsApp. Se você aceitar as estatísticas de uso, a moeda exibida acompanha os eventos de clique.',
   formTitle: 'Formulário de contato',
-  form: 'O formulário apenas monta uma mensagem e abre o WhatsApp no seu aparelho. O envio acontece pelo WhatsApp, quando você confirma, e segue as regras de privacidade desse serviço.',
+  form: 'O formulário apenas monta uma mensagem e abre o WhatsApp no seu aparelho. O envio acontece pelo WhatsApp, quando você confirma, e segue as regras de privacidade desse serviço. Nome, empresa, endereço do site e o texto que você escreve não são enviados às ferramentas de estatística.',
   statsTitle: 'Estatísticas de uso',
-  cloudflare:
-    'Usamos o Cloudflare Web Analytics para medir, de forma agregada, quais páginas são visitadas e quanto tempo elas levam para carregar. Ele não usa cookies nem guarda informações no seu navegador. A cada visita, um script da Cloudflare envia dados técnicos, como a página acessada, a página de origem, o tipo de navegador e de dispositivo e os tempos de carregamento. A Cloudflare também recebe o endereço IP, como em qualquer acesso pela internet.',
+  consent:
+    'Usamos ferramentas de estatística para entender quais páginas são visitadas, quais botões são usados e como o site se comporta, e assim melhorar o conteúdo e o atendimento. Elas só são carregadas depois que você clica em "Aceitar" no aviso de cookies. Se você recusar, nada é enviado a essas ferramentas e o site funciona normalmente.',
   google:
-    'Quando ativado, usamos o Google Analytics para entender quais páginas são visitadas e quais botões são clicados. Ele só é carregado depois que você aceita no aviso de cookies. Se recusar, nenhuma informação de navegação é enviada. Sua escolha fica salva apenas no seu navegador e pode ser alterada em "Preferências de cookies", no rodapé.',
+    'Google Analytics 4 (Google): registra páginas visitadas, página de origem, dados do navegador e do dispositivo, localização aproximada e cliques em botões de contato, planos, serviços e artigos. Usa cookies próprios (como _ga) para distinguir visitas. Os recursos de publicidade, remarketing e Google Signals ficam desativados.',
+  cloudflare:
+    'Cloudflare Web Analytics (Cloudflare): mede de forma agregada as páginas visitadas e os tempos de carregamento. Não usa cookies. Um script da Cloudflare envia dados técnicos, como a página acessada, a página de origem, o tipo de navegador e de dispositivo; a Cloudflare também recebe o endereço IP, como em qualquer acesso pela internet.',
+  choice:
+    'Sua escolha fica salva apenas no seu navegador. Você pode mudá-la ou retirar o consentimento a qualquer momento em "Preferências de cookies", no rodapé. Ao retirar, os cookies do Google Analytics criados por este site são apagados e as ferramentas deixam de ser carregadas.',
   noStats:
     'Hoje o site não usa ferramentas de estatística de uso: nenhuma informação de navegação é enviada a serviços de análise. Se isso mudar, esta política será atualizada.',
+  sharingTitle: 'Compartilhamento com fornecedores',
+  sharing:
+    'Os dados descritos nesta página são tratados pelos fornecedores citados (Google, Cloudflare, GitHub e, quando você inicia uma conversa, o WhatsApp), conforme as políticas de privacidade de cada um, e podem ser processados fora do Brasil. A 55 Tech não vende dados de visitantes.',
   hostingTitle: 'Hospedagem',
   hosting:
     'O site é hospedado na Cloudflare, que fornece infraestrutura de hospedagem, distribuição de conteúdo e segurança. Durante o acesso, dados técnicos, como endereço IP e informações da requisição, podem ser tratados para garantir o funcionamento, a disponibilidade e a segurança do site. O endereço antigo (enricomendes55.github.io/55-Tech) continua no GitHub Pages apenas para encaminhar visitantes a este endereço, e o GitHub também pode tratar esses dados técnicos nesses acessos.',
@@ -141,6 +175,8 @@ export const privacyPage = {
 
 export const notFoundPage = {
   seoTitle: 'Página não encontrada',
+  seoDescription:
+    'A página que você procurou não existe. Volte ao início ou conheça os serviços da 55 Tech.',
   title: 'Esta página não existe.',
   description: 'O endereço pode ter mudado ou sido digitado errado.',
   home: 'Voltar para o início',

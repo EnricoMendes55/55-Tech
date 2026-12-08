@@ -11,20 +11,32 @@ import Faq from '../components/Faq.astro';
 import InfoCards from '../components/plans/InfoCards.astro';
 import PlanComparison from '../components/plans/PlanComparison.astro';
 import PlanGrid from '../components/plans/PlanGrid.astro';
+import { currencies, planPrices } from '../data/pricing';
 import { useContent } from '../i18n/content';
+import { locales } from '../i18n/locales';
+import { planCatalog } from '../utils/structuredData';
 import { getQuoteHref, quoteEvent } from '../utils/contact';
 
 const { locale, t } = useContent(Astro.url);
 const { plans } = t;
 const { page } = plans;
+const { currency, lang } = locales[locale];
+const startingPrice = `${currencies[currency].symbol} ${new Intl.NumberFormat(lang).format(
+  planPrices.essential.monthly[currency],
+)}`;
 ---
 
-<BaseLayout footerForm title={page.seoTitle} description={page.seoDescription}>
+<BaseLayout
+  footerForm
+  title={page.seoTitle}
+  description={page.seoDescription.replace('{price}', startingPrice)}
+  structuredData={[planCatalog(Astro.site!, new URL(Astro.url.pathname, Astro.site), currency, t)]}
+>
   <PageHero
     breadcrumbs={[{ label: page.breadcrumb }]}
     eyebrow={plans.eyebrow}
-    title={plans.title}
-    description={plans.description}
+    title={page.title}
+    description={`${plans.title} ${plans.description}`}
   >
     <Button href="#planos" size="lg" icon="arrow-right" iconPosition="end" wrap>
       {page.plansLink}

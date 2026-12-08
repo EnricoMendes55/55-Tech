@@ -6,10 +6,18 @@ title: 'Sistemas Personalizados'
 icon: 'layout-dashboard'
 summary: 'Sistemas de gestão, automações, painéis e integrações sob medida para a sua operação.'
 goal: 'Reduzir tarefas manuais, organizar informações e ganhar eficiência.'
-seoDescription: 'Sistemas de gestão sob medida, automações, painéis administrativos e integrações para reduzir tarefas manuais e organizar as informações da empresa.'
+seoTitle: 'Desenvolvimento de Sistemas Sob Medida'
+seoDescription: 'Desenvolvimento de sistemas personalizados, automações e ferramentas de gestão para simplificar processos e atender às necessidades da sua empresa.'
 combinesWith:
   - aplicativos
   - sites-profissionais
+faq:
+  - question: 'O valor inicial cobre qualquer sistema?'
+    answer: 'Não. Ele é o ponto de partida para um escopo reduzido. Sistemas com mais perfis, regras ou integrações são orçados conforme o escopo.'
+  - question: 'Quem fica com o código e os dados?'
+    answer: 'Propriedade intelectual, acesso ao código e tratamento de dados são definidos em contrato, antes do início.'
+  - question: 'É possível começar pequeno?'
+    answer: 'Sim. Costumamos construir primeiro o essencial e evoluir em etapas, com validações de quem usa o sistema.'
 ---
 
 ## Para quem é
@@ -37,3 +45,16 @@ A partir disso, construímos primeiro o essencial, uma versão que resolve o pro
 
 - A solução desenvolvida conforme o escopo combinado, com testes dos principais fluxos de uso.
 - Orientação de uso para a equipe e uma conversa sobre manutenção e próximas melhorias.
+
+## Problemas que um sistema sob medida pode resolver
+
+- Informação do mesmo cliente espalhada em planilhas, conversas e anotações.
+- Pedidos ou orçamentos sem acompanhamento, que se perdem no caminho.
+- Relatórios montados à mão todo fim de mês.
+- Duas ferramentas que não conversam e obrigam a digitar tudo duas vezes.
+
+## Quando não vale a pena desenvolver
+
+Se uma ferramenta pronta resolve bem, com custo e limitações aceitáveis, ela costuma ser a melhor escolha. O desenvolvimento sob medida faz sentido quando o processo da empresa é particular, quando as ferramentas prontas exigem muitos contornos ou quando é preciso integrar o que já existe. Um CRM personalizado segue a mesma lógica.
+
+Integrações dependem do que cada ferramenta permite: avaliamos a documentação e o acesso disponível antes de incluir no escopo.

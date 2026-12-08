@@ -13,7 +13,7 @@ const { locale, t } = useContent(Astro.url);
 const page = t.pages.notFoundPage;
 ---
 
-<BaseLayout title={page.seoTitle} noIndex motion="minimal">
+<BaseLayout title={page.seoTitle} description={page.seoDescription} noIndex motion="minimal">
   <section class="relative overflow-hidden">
     <HeroBackdrop variant="page" />
     <Container class="relative flex flex-col items-center py-24 text-center sm:py-32">

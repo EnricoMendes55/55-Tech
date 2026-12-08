@@ -19,8 +19,11 @@ export async function getPageName(pathname: string): Promise<string | undefined>
     '/contato/': pageNames.contact,
     '/imobiliarias/': pageNames.realEstate,
     '/privacidade/': pageNames.privacy,
+    '/insights/': pageNames.insights,
   };
   if (staticPages[path]) return staticPages[path];
+
+  if (path.startsWith('/insights/')) return pageNames.insights;
 
   const slug = path.match(/^\/servicos\/([^/]+)\/$/)?.[1];
   if (!slug) return undefined;

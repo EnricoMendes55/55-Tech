@@ -32,6 +32,8 @@ const note = (t.commercial.serviceNotes as Record<string, string>)[serviceKey(se
   <Heading class="mt-6 font-display text-xl font-bold tracking-tight sm:text-[1.375rem]">
     <a
       href={link(servicePath(service), locale)}
+      data-event="service_interest"
+      data-service={serviceKey(service)}
       class="after:absolute after:inset-0 after:rounded-2xl"
     >
       {title}

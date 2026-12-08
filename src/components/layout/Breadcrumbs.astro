@@ -21,6 +21,7 @@ const trail = [{ label: t.ui.breadcrumbHome, path: '/' }, ...items];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
+  '@id': `${new URL(Astro.url.pathname, Astro.site).href}#breadcrumb`,
   itemListElement: trail.map((crumb, index) => ({
     '@type': 'ListItem',
     position: index + 1,

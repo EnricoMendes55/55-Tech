@@ -38,7 +38,7 @@ const terms: HiringTerm[] = [
     title: 'Serviços de terceiros à parte',
     icon: 'link',
     description:
-      'Domínio, licenças, hospedagem e outros serviços de terceiros são informados separadamente, salvo o que a proposta incluir na assinatura. Sempre que possível, ficam em nome da sua empresa.',
+      'Nos planos mensais, a hospedagem gerenciada das soluções contratadas está incluída. Domínio, licenças, infraestrutura adicional e outros serviços de terceiros, e a hospedagem em projetos avulsos, são informados separadamente. Sempre que possível, ficam em nome da sua empresa.',
   },
   {
     title: 'Evolução contínua',

@@ -5,10 +5,18 @@ title: 'Digital Audit 55'
 icon: 'scan-search'
 summary: 'A review of your current website: mobile experience, basic technical SEO, performance and conversion opportunities.'
 goal: 'Know what to improve first on your website, with clear priorities.'
-seoDescription: 'An assessment of your current website, with scope and terms set in a proposal: mobile experience, technical SEO, performance and conversion.'
+seoTitle: 'Website Audit & Digital Assessment'
+seoDescription: 'Find improvement opportunities on your website with the Digital Audit 55: performance, experience, structure and digital visibility.'
 deliverables:
   - Report with clear priorities
   - Meeting to present the results
+faq:
+  - question: 'Is the audit free?'
+    answer: 'No. It is a paid service, with scope and terms defined in a proposal before we start.'
+  - question: 'Does the audit fix the problems?'
+    answer: 'No. It delivers the assessment and priorities. Fixes can be done by you, your team or hired separately.'
+  - question: 'Do I need to give access to my website?'
+    answer: 'Analyzing public pages requires no access. Search Console or Analytics data helps, if you want to share it.'
 ---
 
 ## Who it's for
@@ -43,3 +51,9 @@ For companies that already have a website and want to know what to improve, even
 ## What happens next?
 
 You decide what to do with the report: apply the improvements yourself, with your team, or hire 55 Tech to carry them out.
+
+## How priorities are defined
+
+Each item in the report is organized by its likely effect on visitors and by the effort to fix it, so it is clear what to do first and what can wait.
+
+The Digital Audit 55 is a paid service, with the starting price shown on this page and the scope defined in a proposal. It does not guarantee search rankings or more sales.

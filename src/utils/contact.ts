@@ -8,6 +8,7 @@ import { getWhatsAppUrl } from './whatsapp';
 export { getWhatsAppUrl };
 
 export const instagramUrl = `https://www.instagram.com/${site.instagram}/`;
+export const linkedinUrl = `https://www.linkedin.com/company/${site.linkedin}/`;
 
 /**
  * Número do WhatsApp para exibir: '5548996232174' → '(48) 99623-2174' em português e

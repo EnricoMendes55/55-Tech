@@ -1,0 +1,49 @@
+---
+// /insights/: introdução e os artigos. Sem filtros, busca ou paginação enquanto forem poucos.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Section from '../components/layout/Section.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import ArticleCard from '../components/insights/ArticleCard.astro';
+import { useContent } from '../i18n/content';
+import { articlePath, getArticles } from '../utils/articles';
+import { link } from '../utils/url';
+
+const { locale, t } = useContent(Astro.url);
+const page = t.pages.insightsPage;
+const articles = await getArticles(locale);
+const list = {
+  '@type': 'ItemList',
+  '@id': `${new URL(Astro.url.pathname, Astro.site).href}#articles`,
+  itemListElement: articles.map((article, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: article.data.title,
+    url: new URL(link(articlePath(article), locale), Astro.site).href,
+  })),
+};
+---
+
+<BaseLayout
+  title={page.seoTitle}
+  description={page.seoDescription}
+  pageType="CollectionPage"
+  structuredData={[list]}
+>
+  <PageHero
+    breadcrumbs={[{ label: page.breadcrumb }]}
+    eyebrow={page.eyebrow}
+    title={page.title}
+    description={page.description}
+  />
+  <Section spacing="compact">
+    <SectionHeading data-reveal="left" eyebrow={page.list.eyebrow} title={page.list.title} />
+    <ul data-reveal-group="up" class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {articles.map((article) => (
+        <li>
+          <ArticleCard article={article} />
+        </li>
+      ))}
+    </ul>
+  </Section>
+</BaseLayout>

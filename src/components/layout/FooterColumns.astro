@@ -4,7 +4,7 @@
 // Só canais e dados reais (src/data/site.ts): nada de e-mail, endereço ou telefone inventados.
 import Icon from '../ui/Icon.astro';
 import { useContent } from '../../i18n/content';
-import { formatWhatsApp, getDirectContact, instagramUrl } from '../../utils/contact';
+import { formatWhatsApp, getDirectContact, instagramUrl, linkedinUrl } from '../../utils/contact';
 import { getPageName } from '../../utils/pages';
 import { getAuditOffer, getServices, servicePath } from '../../utils/services';
 import { getCurrentState, link } from '../../utils/url';
@@ -91,6 +91,21 @@ const linkClass =
         <span>
           <span class="block text-sm text-muted">Instagram</span>
           <span class="font-bold text-ice group-hover:text-cyan">@{site.instagram}</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a
+        href={linkedinUrl}
+        data-event="linkedin_click"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex items-start gap-3"
+      >
+        <Icon name="linkedin" class="mt-0.5 size-5 text-cyan" />
+        <span>
+          <span class="block text-sm text-muted">LinkedIn</span>
+          <span class="font-bold text-ice group-hover:text-cyan">{site.name}</span>
         </span>
       </a>
     </li>

@@ -6,10 +6,18 @@ title: 'Aplicativos'
 icon: 'smartphone'
 summary: 'Aplicativos para Android e iOS e aplicações web instaláveis, para uso da sua equipe ou dos seus clientes.'
 goal: 'Levar serviços e processos da empresa para o celular de quem usa.'
-seoDescription: 'Aplicativos para Android e iOS e aplicações web instaláveis (PWA), para a sua equipe ou seus clientes, integrados a sites e sistemas quando aplicável.'
+seoTitle: 'Desenvolvimento de Aplicativos e PWA'
+seoDescription: 'Desenvolvimento de aplicativos e aplicações web instaláveis, com soluções personalizadas conforme as necessidades e o escopo do seu projeto.'
 combinesWith:
   - sistemas-personalizados
   - identidade-visual
+faq:
+  - question: 'O que é uma PWA?'
+    answer: 'É uma aplicação web que pode ser adicionada à tela inicial do celular e aberta como um aplicativo, sem passar pelas lojas. O que ela consegue fazer varia entre os sistemas e navegadores.'
+  - question: 'A publicação na Google Play e na App Store está incluída?'
+    answer: 'Somente quando faz parte do escopo. Há contas de desenvolvedor, custos e requisitos de cada loja, e a aprovação é delas.'
+  - question: 'Dá para integrar com o sistema que já uso?'
+    answer: 'Depende do que o sistema oferece para integração. Avaliamos antes de incluir no escopo.'
 ---
 
 ## Para quem é
@@ -41,3 +49,16 @@ A tecnologia é definida conforme as necessidades do projeto: um aplicativo para
 ## Publicação nas lojas
 
 Nem todo aplicativo precisa estar na Google Play ou na App Store. Quando a publicação faz parte do projeto, ela depende do escopo contratado, das contas de desenvolvedor, dos custos e dos requisitos de cada plataforma, além da aprovação das próprias lojas. Esses pontos são combinados antes do início do desenvolvimento.
+
+## PWA, aplicação web ou aplicativo nativo
+
+|                      | Aplicação web          | PWA (web instalável)                      | Aplicativo Android e iOS            |
+| -------------------- | ---------------------- | ----------------------------------------- | ----------------------------------- |
+| Onde abre            | No navegador           | No navegador, com ícone na tela inicial   | Instalado pela loja                 |
+| Publicação em lojas  | Não                    | Não                                       | Sim, sujeita à aprovação            |
+| Recursos do aparelho | Limitados ao navegador | Limitados ao que o sistema permite na web | Acesso mais amplo                   |
+| Manutenção           | Uma versão             | Uma versão                                | Pode exigir cuidados por plataforma |
+
+O preço inicial desta página corresponde a uma aplicação web instalável (PWA) de escopo reduzido. Aplicativos para Android e iOS são orçados à parte.
+
+Para muitas empresas, uma PWA é suficiente para validar a ideia ou atender a equipe. Quando o produto depende de recursos específicos do aparelho ou da presença nas lojas, o aplicativo nativo faz mais sentido.

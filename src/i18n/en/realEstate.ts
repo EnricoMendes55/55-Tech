@@ -3,9 +3,9 @@ import type { ContentTranslation } from '../content';
 
 export const realEstate: NonNullable<ContentTranslation['realEstate']> = {
   realEstateSeo: {
-    title: 'Websites for real estate agencies: new builds and redesigns',
+    title: 'Real Estate Website Design & Redesign',
     description:
-      'Website design and modernization for real estate agencies: professional look, well-presented listings, great mobile experience and easy contact.',
+      'Website design and redesign for real estate agencies. Showcase your listings, strengthen your brand and make it easy for potential clients to reach you.',
     serviceName: 'Websites for real estate agencies',
     serviceType: 'Design and modernization of real estate websites',
     audience: 'Real estate agencies',
@@ -199,6 +199,10 @@ export const realEstate: NonNullable<ContentTranslation['realEstate']> = {
     note: 'These are the goals of each project, not guaranteed results. Google rankings, number of contacts and sales depend on factors no company controls, such as the market, competition and customer service.',
   },
   realEstateProcess: {
+    related: [
+      'Prefer to start with an assessment? Meet the Digital Audit 55 →',
+      'Read: 7 signs your real estate website needs a redesign →',
+    ],
     eyebrow: 'How we work',
     title: 'From first contact to delivery, with an agreed scope.',
     steps: [
@@ -274,6 +278,11 @@ export const realEstate: NonNullable<ContentTranslation['realEstate']> = {
         question: 'How does the process work?',
         answer:
           'It starts with a conversation about the agency and its current digital presence. Then we assess the needs and, when there is a fit, present a tailored proposal. Development starts when four conditions are met: proposal approved and accepted, contract signed, down payment confirmed and necessary materials available. From there, we move in stages, with your approval.',
+      },
+      {
+        question: 'Do you integrate the website with any real estate platform?',
+        answer:
+          'We do not promise that before reviewing it. Each system shares data in its own way, and some have limitations. Integration goes through a technical assessment before the proposal.',
       },
       {
         question: 'Do you guarantee more sales or the top spot on Google?',

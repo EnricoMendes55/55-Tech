@@ -10,19 +10,18 @@ interface Site {
   email: string;
   /** Usuário do Instagram, sem @. */
   instagram: string;
+  /** Identificador da página da empresa no LinkedIn (linkedin.com/company/<valor>/). */
+  linkedin: string;
   /** Dias de atendimento e área de atuação, exibidos com os canais de contato. Sem horário. */
   availability: string;
-  /** ID de medição do GA4 (G-XXXXXXXXXX). Vazio = sem analytics e sem banner de cookies. */
+  /**
+   * ID de medição do GA4 (G-XXXXXXXXXX). Carregado só depois do aceite no banner de cookies.
+   * Vazio, junto com o token abaixo = sem medição e sem banner.
+   */
   ga4Id: string;
   /**
-   * ID do contêiner do Google Tag Manager (GTM-XXXXXXX). Vazio = sem GTM. Assim como o GA4, só
-   * carrega depois do aceite no banner de cookies (que aparece se ga4Id ou gtmId estiver preenchido).
-   */
-  gtmId: string;
-  /**
-   * Token do Cloudflare Web Analytics (painel da Cloudflare → Web Analytics → site → "Manage
-   * site", instalação por JS snippet). Vazio = o script não é carregado. Não usa cookies, então
-   * não depende do banner; a política de privacidade muda sozinha conforme este campo.
+   * Token do Cloudflare Web Analytics (instalação manual por JS snippet). Também só carrega
+   * depois do aceite (decisão conservadora; ver docs/analytics.md).
    */
   cloudflareAnalyticsToken: string;
 }
@@ -35,17 +34,29 @@ export const site: Site = {
   whatsapp: '5548996232174',
   email: '',
   instagram: '55.tech',
+  linkedin: '55-tech-solutions',
   availability: 'Atendimento de segunda a sexta-feira, para empresas no Brasil e no exterior.',
-  ga4Id: '',
-  gtmId: 'GTM-MJJFFCH9',
-  cloudflareAnalyticsToken: '',
+  ga4Id: 'G-L0TLVZCEK0',
+  cloudflareAnalyticsToken: '6060dfb631d74c199c685cefa44809d9',
 };
 
 /**
  * Área de atuação: frase do rodapé e `areaServed` dos dados estruturados.
  * Fica fora de `site` porque `site` também vai para o script de analytics do navegador.
  */
-export const coverage = { label: 'Atendimento no Brasil e no exterior.', area: 'Mundial' };
+export const coverage = {
+  label: 'Atendimento 100% online no Brasil e no exterior.',
+  area: 'Mundial',
+};
+
+/** Descrição institucional (dados estruturados). */
+export const institution = {
+  description:
+    'A 55 Tech é uma empresa brasileira de tecnologia especializada na criação de sites profissionais, sistemas personalizados, aplicativos, identidade visual e soluções digitais para empresas. Trabalhamos com projetos avulsos e planos mensais, com atendimento 100% online no Brasil e no exterior.',
+};
+
+/** Há alguma ferramenta de medição configurada? (banner, rodapé e política de privacidade) */
+export const hasAnalytics = Boolean(site.ga4Id || site.cloudflareAnalyticsToken);
 
 interface NavigationItem {
   label: string;
@@ -66,7 +77,7 @@ interface NavigationItem {
 export const navigation: NavigationItem[] = [
   { label: 'Serviços', path: '/servicos/' },
   { label: 'Planos', path: '/planos/' },
-  { label: 'Processo', path: '/#processo' },
+  { label: 'Insights', path: '/insights/' },
   { label: 'Sobre', path: '/quem-somos/' },
   { label: 'Contato', path: '/contato/' },
   {

@@ -2,6 +2,11 @@
 import type { ContentTranslation } from '../content';
 
 export const pages: NonNullable<ContentTranslation['pages']> = {
+  homePage: {
+    seoTitle: 'Diseño Web, Software y Apps para Empresas',
+    seoDescription:
+      'Desarrollamos sitios web profesionales, software a medida, aplicaciones y soluciones digitales. Proyectos puntuales y planes mensuales. Atención en línea.',
+  },
   homeSections: {
     services: {
       eyebrow: 'Servicios',
@@ -20,7 +25,7 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
       eyebrow: 'Sobre 55 Tech',
       title: 'Tecnología al servicio del negocio.',
       paragraphs: [
-        '55 Tech une estrategia, diseño y desarrollo para que cada entrega resuelva un problema real de su empresa.',
+        'Su socio de tecnología, desde el primer sitio web hasta la evolución de su negocio. 55 Tech integra diseño, desarrollo y estrategia digital para ayudar a las empresas a construir, modernizar y hacer crecer su presencia digital.',
         'Hacemos bien un conjunto definido de cosas, con atención de cerca en cada proyecto y conversación franca sobre lo que la tecnología puede ofrecer.',
       ],
     },
@@ -32,13 +37,13 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     },
   },
   contactPage: {
-    seoTitle: 'Contacto',
+    seoTitle: 'Contacto y Presupuesto',
     seoDescription:
-      'Pida un presupuesto a 55 Tech: cuente su necesidad y su objetivo. Evaluamos cada solicitud y, si hay sintonía, preparamos una propuesta.',
+      'Converse con 55 Tech sobre su proyecto. Pida un presupuesto de sitios web, software, aplicaciones, identidad visual o planes mensuales.',
     eyebrow: 'Contacto',
     title: 'Pida un presupuesto.',
     description:
-      'Cuéntenos qué necesita y cuál es su objetivo. Nuestro equipo evaluará su solicitud y, cuando haya sintonía, preparará una propuesta personalizada.',
+      'Cuéntenos qué necesita y cuál es su objetivo. Nuestro equipo evaluará su solicitud y, cuando haya afinidad, preparará una propuesta personalizada. La atención es 100% en línea.',
     next: {
       eyebrow: 'Después de la solicitud',
       title: 'Qué sucede después.',
@@ -47,17 +52,18 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     },
   },
   aboutPage: {
-    seoTitle: 'Quiénes somos',
+    seoTitle: 'Sobre 55 Tech — Soluciones Tecnológicas',
     seoDescription:
-      '55 Tech une estrategia, diseño y desarrollo para que cada entrega resuelva un problema real de su empresa. Conozca cómo trabajamos.',
+      'Conozca 55 Tech, empresa brasileña de soluciones tecnológicas que integra estrategia, diseño y desarrollo, con atención 100% en línea.',
     breadcrumb: 'Quiénes somos',
     eyebrow: 'Sobre 55 Tech',
     title: 'Tecnología al servicio del negocio.',
     description:
       '55 Tech une estrategia, diseño y desarrollo para que cada entrega resuelva un problema real de su empresa.',
-    storyTitle: 'Tecnología con propósito. Proyectos con atención de verdad.',
+    storyTitle:
+      'Su socio de tecnología, desde el primer sitio web hasta la evolución de su negocio.',
     intro: [
-      '55 Tech es una empresa brasileña de soluciones digitales completas, con atención consultiva y personalizada en Brasil y en el exterior. Unimos estrategia, diseño y desarrollo para ayudar a las empresas a evolucionar con la tecnología.',
+      '55 Tech es una empresa brasileña de tecnología, con atención 100% en línea para clientes en Brasil y en el exterior. Integramos diseño, desarrollo y estrategia digital para ayudar a las empresas a construir, modernizar y hacer crecer su presencia digital.',
       'Trabajamos con una estructura independiente y una actuación cercana, acompañando cada proyecto desde la comprensión del problema hasta la entrega de la solución.',
       'Nuestro trabajo se organiza en seis servicios: identidad visual, landing pages, sitios profesionales, sistemas a medida, aplicaciones y crecimiento y visibilidad digital, que se pueden contratar por separado o combinados, en suscripción mensual o como proyecto puntual.',
     ],
@@ -71,9 +77,9 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     guideTitle: 'Lo que nos guía',
   },
   servicesPage: {
-    seoTitle: 'Servicios',
+    seoTitle: 'Soluciones Digitales para Empresas',
     seoDescription:
-      'Identidad visual, landing pages, sitios, sistemas, aplicaciones y crecimiento digital: servicios de 55 Tech, por separado o combinados.',
+      'Conozca las soluciones de 55 Tech: identidad visual, sitios web, landing pages, software a medida, aplicaciones y crecimiento digital.',
     eyebrow: 'Servicios',
     title: 'Soluciones digitales completas, del logotipo a la aplicación.',
     description:
@@ -94,13 +100,33 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     howItWorks: 'Cómo funciona',
     othersEyebrow: 'Otros servicios',
     othersTitle: 'Vea también.',
+    faqTitle: 'Preguntas sobre la contratación.',
     auditOthersEyebrow: 'Servicios',
     auditOthersTitle: 'Lo que hace 55 Tech.',
   },
-  privacyPage: {
-    seoTitle: 'Privacidad',
+  insightsPage: {
+    seoTitle: 'Insights 55: Tecnología para Negocios',
     seoDescription:
-      'Cómo el sitio de 55 Tech trata sus datos: qué se recopila, el formulario, WhatsApp y el alojamiento.',
+      'Artículos prácticos sobre sitios web, suscripción de tecnología y presencia digital para que empresas e inmobiliarias decidan con claridad.',
+    breadcrumb: 'Insights 55',
+    eyebrow: 'Insights 55',
+    title: 'Tecnología para los negocios, sin complicaciones.',
+    description:
+      'Guías para decidir mejor sobre su sitio web, la inversión y la presencia digital, aunque no contrate a 55 Tech.',
+    list: { eyebrow: 'Artículos', title: 'Para empezar.' },
+    author: 'Por el equipo de 55 Tech',
+    reading: '{n} min de lectura',
+    updated: 'Actualizado el',
+    pricesTitle: 'Precios iniciales de 55 Tech',
+    pricesNote:
+      'Son los puntos de partida de 55 Tech, no un promedio del mercado. La inversión final depende del alcance y se define en propuesta.',
+    nextTitle: 'Próximos pasos',
+    relatedTitle: 'Siga leyendo.',
+  },
+  privacyPage: {
+    seoTitle: 'Política de Privacidad',
+    seoDescription:
+      'Conozca la política de privacidad de 55 Tech y cómo tratamos la información relacionada con la navegación y los canales de contacto.',
     eyebrow: 'Privacidad',
     title: 'Política de privacidad',
     collectsTitle: 'Qué recopila este sitio',
@@ -108,16 +134,23 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
       'Este sitio no tiene registro, no usa cookies publicitarias y no almacena los mensajes que usted escribe. Los datos técnicos tratados en el alojamiento y en las estadísticas de uso se describen a continuación.',
     currencyTitle: 'Moneda de los precios',
     currency:
-      'Cuando usted elige la moneda en la que quiere ver los precios, esa elección se guarda solo en su navegador. No se envía a 55 Tech, salvo dentro del mensaje de presupuesto que usted mismo envía por WhatsApp.',
+      'Cuando usted elige la moneda de los precios, esa elección se guarda solo en su navegador. No se envía a 55 Tech, salvo dentro del mensaje de presupuesto que usted mismo envía por WhatsApp. Si acepta las estadísticas de uso, la moneda mostrada acompaña los eventos de clic.',
     formTitle: 'Formulario de contacto',
-    form: 'El formulario solo arma un mensaje y abre WhatsApp en su dispositivo. El envío se hace por WhatsApp, cuando usted confirma, y sigue las reglas de privacidad de ese servicio.',
+    form: 'El formulario solo arma un mensaje y abre WhatsApp en su dispositivo. El envío se hace por WhatsApp, cuando usted confirma, y sigue las reglas de privacidad de ese servicio. El nombre, la empresa, la dirección del sitio y el texto que escribe no se envían a las herramientas de estadística.',
     statsTitle: 'Estadísticas de uso',
     cloudflare:
-      'Usamos Cloudflare Web Analytics para medir, de forma agregada, qué páginas se visitan y cuánto tardan en cargar. No usa cookies ni guarda información en su navegador. En cada visita, un script de Cloudflare envía datos técnicos, como la página visitada, la página de origen, el tipo de navegador y de dispositivo y los tiempos de carga. Cloudflare también recibe la dirección IP, como en cualquier acceso por internet.',
+      'Cloudflare Web Analytics (Cloudflare): mide de forma agregada las páginas visitadas y los tiempos de carga. No usa cookies. Un script de Cloudflare envía datos técnicos, como la página visitada, la página de origen y el tipo de navegador y de dispositivo; Cloudflare también recibe la dirección IP, como en cualquier acceso por internet.',
     google:
-      'Cuando está activado, usamos Google Analytics para entender qué páginas se visitan y en qué botones se hace clic. Solo se carga después de que usted acepta en el aviso de cookies. Si rechaza, no se envía ninguna información de navegación. Su elección se guarda solo en su navegador y puede cambiarse en "Preferencias de cookies", en el pie de página.',
+      'Google Analytics 4 (Google): registra las páginas visitadas, la página de origen, datos del navegador y del dispositivo, la ubicación aproximada y los clics en botones de contacto, planes, servicios y artículos. Usa cookies propias (como _ga) para distinguir visitas. Las funciones de publicidad, remarketing y Google Signals están desactivadas.',
     noStats:
       'Hoy el sitio no usa herramientas de estadística de uso: no se envía ninguna información de navegación a servicios de análisis. Si esto cambia, esta política se actualizará.',
+    consent:
+      'Usamos herramientas de estadística para entender qué páginas se visitan, qué botones se usan y cómo se comporta el sitio, y así mejorar el contenido y la atención. Solo se cargan después de que usted hace clic en "Aceptar" en el aviso de cookies. Si rechaza, no se envía nada a esas herramientas y el sitio funciona con normalidad.',
+    choice:
+      'Su elección se guarda solo en su navegador. Puede cambiarla o retirar el consentimiento en cualquier momento en "Preferencias de cookies", en el pie de página. Al retirarlo, se borran las cookies de Google Analytics creadas por este sitio y las herramientas dejan de cargarse.',
+    sharingTitle: 'Compartición con proveedores',
+    sharing:
+      'Los datos descritos en esta página son tratados por los proveedores mencionados (Google, Cloudflare, GitHub y, cuando usted inicia una conversación, WhatsApp), según la política de privacidad de cada uno, y pueden procesarse fuera de Brasil. 55 Tech no vende datos de visitantes.',
     hostingTitle: 'Alojamiento',
     hosting:
       'El sitio está alojado en Cloudflare, que ofrece infraestructura de alojamiento, distribución de contenido y seguridad. Durante el acceso, datos técnicos como la dirección IP e información de la solicitud pueden tratarse para garantizar el funcionamiento, la disponibilidad y la seguridad del sitio. La dirección antigua (enricomendes55.github.io/55-Tech) sigue en GitHub Pages solo para redirigir a los visitantes hasta aquí, y GitHub también puede tratar esos datos técnicos en esos accesos.',
@@ -133,6 +166,8 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
   },
   notFoundPage: {
     seoTitle: 'Página no encontrada',
+    seoDescription:
+      'La página que buscaba no existe. Vuelva al inicio o conozca los servicios de 55 Tech.',
     title: 'Esta página no existe.',
     description: 'La dirección puede haber cambiado o estar mal escrita.',
     home: 'Volver al inicio',
@@ -171,9 +206,14 @@ export const faq: NonNullable<ContentTranslation['faq']> = {
         'Lo que está en el alcance sigue lo acordado. Los pedidos fuera del alcance se evalúan y presupuestan antes, y solo se hacen con su aprobación.',
     },
     {
-      question: '¿El alojamiento y el dominio están incluidos?',
+      question: '¿El alojamiento está incluido en los planes mensuales?',
       answer:
-        'En el proyecto puntual son servicios de terceros, con costos informados por separado. En los planes mensuales, el alojamiento gestionado puede formar parte, dentro de los límites contratados. Siempre que sea posible, los servicios quedan a nombre y bajo control de su empresa, con acceso técnico autorizado para 55 Tech.',
+        'Sí. Todos los planes mensuales incluyen alojamiento gestionado para las soluciones contempladas en el alcance contratado. Los eventuales costos adicionales de dominio, infraestructura, licencias y servicios de terceros se informarán en la propuesta comercial.',
+    },
+    {
+      question: '¿Y en el proyecto puntual, están incluidos el alojamiento y el dominio?',
+      answer:
+        'En el proyecto puntual son servicios de terceros, con costos informados por separado. Siempre que sea posible, quedan a nombre y bajo el control de su empresa, con acceso técnico autorizado para 55 Tech.',
     },
     {
       question: '¿Atienden empresas de otros países?',
@@ -227,7 +267,7 @@ export const hiring: NonNullable<ContentTranslation['hiring']> = {
     {
       title: 'Servicios de terceros aparte',
       description:
-        'El dominio, las licencias, el alojamiento y otros servicios de terceros se informan por separado, salvo lo que la propuesta incluya en la suscripción. Siempre que sea posible, quedan a nombre de su empresa.',
+        'En los planes mensuales, el alojamiento gestionado de las soluciones contratadas está incluido. El dominio, las licencias, la infraestructura adicional y otros servicios de terceros, así como el alojamiento en proyectos puntuales, se informan por separado. Siempre que sea posible, quedan a nombre de su empresa.',
     },
     {
       title: 'Evolución continua',

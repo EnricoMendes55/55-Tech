@@ -6,10 +6,18 @@ title: 'Landing Pages'
 icon: 'layout-template'
 summary: 'Páginas estratégicas para campañas, presentación de ofertas y captación de contactos.'
 goal: 'Convertir visitas en contactos con una página enfocada en un único objetivo.'
-seoDescription: 'Landing pages y páginas de venta para campañas, presentación de ofertas y captación de contactos, con foco en un único objetivo.'
+seoTitle: 'Diseño de Landing Pages Profesionales'
+seoDescription: 'Diseño de landing pages profesionales para presentar servicios, apoyar campañas y facilitar el contacto con posibles clientes.'
 combinesWith:
   - identidade-visual
   - crescimento-e-visibilidade-digital
+faq:
+  - question: '¿La landing page incluye la gestión de anuncios?'
+    answer: 'No. Creamos la página y preparamos la medición; la gestión de tráfico pago no forma parte del servicio.'
+  - question: '¿Puedo usar formulario y WhatsApp a la vez?'
+    answer: 'Sí, según el objetivo. En general, una acción principal funciona mejor que varias compitiendo.'
+  - question: '¿La página funciona con mi dominio?'
+    answer: 'Sí. El dominio es un servicio de terceros, informado por separado; siempre que sea posible queda a nombre de su empresa.'
 ---
 
 ## Para quién es
@@ -35,3 +43,23 @@ Cada sección existe para llevar a esa acción. La página sale ligera, fácil d
 
 - La página publicada y probada en el móvil y en la computadora.
 - Orientación para seguir las visitas y los contactos generados.
+
+## ¿Landing page o sitio completo?
+
+|            | Landing page                  | Sitio completo                            |
+| ---------- | ----------------------------- | ----------------------------------------- |
+| Objetivo   | Una acción específica         | Presentar la empresa y sus servicios      |
+| Páginas    | Una                           | Varias, con navegación                    |
+| Uso típico | Campaña, lanzamiento, oferta  | Presencia permanente                      |
+| Visitante  | Llega por un anuncio o enlace | Llega por búsqueda, recomendación o redes |
+
+Pueden convivir: el [sitio web](/es/servicios/sitios-profesionales/) presenta la empresa y las landing pages reciben las campañas.
+
+## Estructura de una buena landing page
+
+- Una promesa clara arriba, coherente con el anuncio o enlace que trajo a la persona.
+- Explicación de la oferta, para quién es y qué incluye.
+- Respuestas a las dudas que suelen frenar la decisión.
+- Una sola llamada a la acción, repetida en los momentos adecuados.
+
+No prometemos una tasa de conversión: depende también de la oferta, el precio, el público y la difusión. La gestión de anuncios no forma parte de este servicio.

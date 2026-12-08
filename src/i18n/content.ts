@@ -11,7 +11,7 @@ import * as pages from '../data/pages';
 import { commercial, plans } from '../data/plans';
 import { afterRequestSteps, negotiationNote, steps, workFormats } from '../data/process';
 import * as realEstate from '../data/realEstate';
-import { coverage, navigation, site } from '../data/site';
+import { coverage, institution, navigation, site } from '../data/site';
 import { integratedSolutions } from '../data/solutions';
 import {
   members,
@@ -32,6 +32,7 @@ const { realEstatePath, ...realEstateTexts } = realEstate;
 const pt = {
   site,
   coverage,
+  institution,
   navigation,
   ui,
   pages: { ...pages },

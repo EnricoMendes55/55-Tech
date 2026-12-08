@@ -3,9 +3,9 @@ import type { ContentTranslation } from '../content';
 
 export const realEstate: NonNullable<ContentTranslation['realEstate']> = {
   realEstateSeo: {
-    title: 'Sitios web para inmobiliarias: creación y modernización',
+    title: 'Diseño y Rediseño de Webs Inmobiliarias',
     description:
-      'Creación y modernización de sitios para inmobiliarias: diseño profesional, inmuebles bien presentados, buena experiencia en el móvil y contacto fácil.',
+      'Diseño y rediseño de sitios web para inmobiliarias. Destaque sus propiedades, fortalezca su marca y facilite el contacto con posibles clientes.',
     serviceName: 'Sitios web para inmobiliarias',
     serviceType: 'Creación y modernización de sitios para inmobiliarias',
     audience: 'Inmobiliarias',
@@ -205,6 +205,10 @@ export const realEstate: NonNullable<ContentTranslation['realEstate']> = {
     note: 'Estos son los objetivos de cada proyecto, no garantías de resultado. La posición en Google, la cantidad de contactos y las ventas dependen de factores que ninguna empresa controla, como el mercado, la competencia y la atención.',
   },
   realEstateProcess: {
+    related: [
+      '¿Prefiere empezar con un diagnóstico? Conozca la Auditoría Digital 55 →',
+      'Lea: 7 señales de que su inmobiliaria necesita modernizar el sitio web →',
+    ],
     eyebrow: 'Cómo trabajamos',
     title: 'Del primer contacto a la entrega, con alcance acordado.',
     steps: [
@@ -280,6 +284,11 @@ export const realEstate: NonNullable<ContentTranslation['realEstate']> = {
         question: '¿Cómo funciona el proceso?',
         answer:
           'Empieza con una conversación sobre la inmobiliaria y su presencia digital actual. Luego evaluamos las necesidades y, cuando hay sintonía, presentamos una propuesta personalizada. El desarrollo comienza cuando se cumplen cuatro condiciones: propuesta aprobada y aceptada, contrato formalizado, anticipo confirmado y materiales necesarios disponibles. A partir de ahí, avanzamos por etapas, con sus validaciones.',
+      },
+      {
+        question: '¿Integran el sitio con cualquier plataforma inmobiliaria?',
+        answer:
+          'No lo prometemos antes de analizarlo. Cada sistema entrega los datos a su manera y algunos tienen limitaciones. La integración pasa por una evaluación técnica antes de la propuesta.',
       },
       {
         question: '¿Garantizan más ventas o el primer lugar en Google?',

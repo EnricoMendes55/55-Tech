@@ -7,7 +7,7 @@ import Card from '../ui/Card.astro';
 import PlanList from './PlanList.astro';
 import { planPrices, planSlug, type PlanId } from '../../data/pricing';
 import { useContent } from '../../i18n/content';
-import { getQuoteHref, quoteEvent } from '../../utils/contact';
+import { getQuoteHref } from '../../utils/contact';
 import { adjustmentText } from '../../utils/plans';
 
 interface Props {
@@ -94,7 +94,7 @@ const monthlyItems = [adjustmentText(id, plans.limits), ...recurring.slice(0, li
   <div class="mt-auto pt-7">
     <Button
       href={getQuoteHref(locale, planSlug(id), { onHome })}
-      event={quoteEvent}
+      event="plan_interest"
       variant={recommended ? 'primary' : 'secondary'}
       wrap
       class="w-full"

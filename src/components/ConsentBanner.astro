@@ -1,6 +1,6 @@
 ---
-// Banner de consentimento. Só aparece quando existe um ID do GA4 em src/data/site.ts
-// e o visitante ainda não escolheu. Sem ID, o site não rastreia nada e o banner nunca é exibido.
+// Banner de consentimento. Só aparece quando há alguma ferramenta de medição configurada em
+// src/data/site.ts e o visitante ainda não escolheu. Aceitar e recusar têm o mesmo destaque.
 import Card from './ui/Card.astro';
 import { useContent } from '../i18n/content';
 import { link } from '../utils/url';
@@ -17,7 +17,7 @@ const { consent } = t.ui;
   class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl p-5 shadow-2xl"
 >
   <p class="text-sm leading-relaxed text-muted">
-    {consent.text}
+    {consent.text}{' '}
     <a href={link('/privacidade/', locale)} class="text-ice underline underline-offset-4">
       {consent.more}
     </a>
@@ -28,14 +28,14 @@ const { consent } = t.ui;
     <button
       type="button"
       data-consent="aceito"
-      class="rounded-full bg-ice px-5 py-2 text-sm font-bold text-deep-black"
+      class="rounded-full border border-stroke px-5 py-2 text-sm font-bold text-ice transition hover:border-lavender"
     >
       {consent.accept}
     </button>
     <button
       type="button"
       data-consent="recusado"
-      class="rounded-full border border-stroke px-5 py-2 text-sm font-bold text-ice"
+      class="rounded-full border border-stroke px-5 py-2 text-sm font-bold text-ice transition hover:border-lavender"
     >
       {consent.reject}
     </button>
@@ -43,14 +43,22 @@ const { consent } = t.ui;
 </Card>
 
 <script>
-  import { site } from '../data/site';
-  import { loadGA4, readConsent, saveConsent, trackEvent } from '../scripts/analytics';
+  import { hasAnalytics } from '../data/site';
+  import {
+    cleanAddressBar,
+    initClickTracking,
+    loadAnalytics,
+    readConsent,
+    revokeAnalytics,
+    saveConsent,
+  } from '../scripts/analytics';
 
   const banner = document.querySelector<HTMLElement>('#consent-banner');
 
-  if ((site.ga4Id || site.gtmId) && banner) {
+  if (hasAnalytics && banner) {
+    cleanAddressBar();
     const previousChoice = readConsent();
-    if (previousChoice === 'aceito') loadGA4();
+    if (previousChoice === 'aceito') loadAnalytics();
     if (previousChoice === null) banner.hidden = false;
 
     banner.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((button) => {
@@ -58,9 +66,8 @@ const { consent } = t.ui;
         const accepted = button.dataset.consent === 'aceito';
         saveConsent(accepted ? 'aceito' : 'recusado');
         banner.hidden = true;
-        // Recusar depois de ter aceitado exige recarregar para descarregar o GA4.
-        if (accepted) loadGA4();
-        else if (previousChoice === 'aceito') location.reload();
+        if (accepted) loadAnalytics();
+        else revokeAnalytics();
       });
     });
 
@@ -69,9 +76,5 @@ const { consent } = t.ui;
     });
   }
 
-  // Qualquer elemento com data-event="nome" vira um evento de conversão ao ser clicado.
-  document.addEventListener('click', (event) => {
-    const target = (event.target as HTMLElement).closest<HTMLElement>('[data-event]');
-    if (target?.dataset.event) trackEvent(target.dataset.event);
-  });
+  initClickTracking();
 </script>

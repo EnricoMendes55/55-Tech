@@ -52,6 +52,7 @@ export const members: TeamMember[] = [
   {
     name: 'Crislaine Mendes Vienhage',
     initials: 'CM',
+    photo: 'crislaine',
     role: 'Atendimento e Sucesso do Cliente',
     description:
       'Responsável pelo atendimento administrativo, relacionamento com clientes, acompanhamento e suporte.',

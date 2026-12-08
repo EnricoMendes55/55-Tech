@@ -10,6 +10,7 @@ const segments: Record<string, Translated> = {
   'quem-somos': { en: 'about', es: 'nosotros' },
   contato: { en: 'contact', es: 'contacto' },
   imobiliarias: { en: 'real-estate', es: 'inmobiliarias' },
+  planos: { en: 'plans', es: 'planes' },
   privacidade: { en: 'privacy', es: 'privacidad' },
 };
 

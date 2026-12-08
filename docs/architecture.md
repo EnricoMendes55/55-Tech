@@ -52,6 +52,8 @@ src/
     faq.ts              Perguntas frequentes (/contato/#perguntas-frequentes)
     realEstate.ts       Oferta para imobiliárias: textos de /imobiliarias/, da seção da home
                         (#imobiliarias), da demonstração conceitual e a mensagem do WhatsApp
+    pricing.ts          Todos os valores: projeto avulso, mensalidade por serviço e planos
+    plans.ts            Planos mensais (home e /planos/) e avisos exibidos junto dos preços
   layouts/
     BaseLayout.astro    <head> (SEO, Open Graph, JSON-LD), Header, Footer e banner
   components/
@@ -64,6 +66,8 @@ src/
     real-estate/        Seções de /imobiliarias/ (Hero, Modernization, Showcase, Issues,
                         Solutions, Contact)
       demo/             DemoDesktop e DemoPhone: a demonstração conceitual (site fictício)
+    plans/              PlanCard, PlanGrid, PlanComparison e InfoCards (home e /planos/)
+    Price, PriceNotes               Assinatura em destaque + projeto avulso; avisos dos valores
     Header, MobileMenu, Footer, ConsentBanner
     ServiceCard, ServiceGrid        Card de serviço; grade dos serviços + Auditoria em destaque
     ProcessSteps, WorkFormats       Etapas do processo; formatos de trabalho
@@ -97,6 +101,7 @@ src/
     quem-somos.astro    /quem-somos/
     contato.astro       /contato/
     imobiliarias.astro  /imobiliarias/: oferta especializada para imobiliárias (landing page)
+    planos.astro        /planos/: tecnologia por assinatura (planos, comparação e perguntas)
     privacidade.astro   Política de privacidade
     404.astro           Página não encontrada (noindex)
     robots.txt.ts       Gera o robots.txt apontando para o sitemap
@@ -190,6 +195,9 @@ src/
   pessoa para de digitar. Nada é enviado a servidor algum nem guardado no navegador. O parâmetro `?servico=` (nome do arquivo do serviço,
   ou `solucao-integrada`) deixa o assunto já selecionado; só vale um valor que corresponda
   exatamente a uma opção (`data-slug`), e qualquer outro mantém "Selecione uma opção".
+  As opções estão em dois grupos, planos (`?servico=plano-essential`, `plano-growth`,
+  `plano-prime`) e serviços. No formulário completo há um campo opcional "Como pretende
+  contratar?" (avulso, mensal ou não sei), que some quando um plano é escolhido.
 - `ConsentBanner.astro` + `scripts/analytics.ts`: banner de consentimento e carregamento do GA4.
 - `layout/BrandIntroScript.astro`: script em linha no `<head>` que decide se mostra a abertura
   da marca (`layout/BrandIntro.astro`, só a marcação) e a encerra por interação; ver "Movimento".
@@ -374,7 +382,7 @@ Ajustes e manutenção em `maintenance.md` ("Movimento").
 Planejada para as próximas fases, sujeita a aprovação a cada etapa:
 
 - `src/content/` + `src/content.config.ts` (Content Collections) para blog, cases e páginas de serviço.
-- Páginas: `/planos/`, `/cases/` e `/blog/`, quando houver conteúdo real (preços, clientes, artigos).
+- Páginas: `/cases/` e `/blog/`, quando houver conteúdo real (clientes, artigos).
 
 ## Idiomas e moedas (Fase 6)
 
@@ -395,7 +403,8 @@ O site existe em português (raiz), inglês (`/en/`) e espanhol (`/es/`), sempre
   redirecionamento por IP ou idioma do navegador.
 - **404.** A integração `localized404` (`astro.config.mjs`) grava `dist/en/404.html` e
   `dist/es/404.html`; a Cloudflare serve o `404.html` mais próximo.
-- **Preços.** `src/data/pricing.ts`, sem conversão por câmbio. O HTML traz as três moedas e o CSS
+- **Preços.** `src/data/pricing.ts`, sem conversão por câmbio (planos e assinaturas incluídos;
+  não há pagamento nem cobrança no site). O HTML traz as três moedas e o CSS
   mostra a de `<html data-currency>`. Padrão: real em português, dólar em inglês e espanhol. A
   escolha do visitante fica no `localStorage` (`currency-choice`), aplicada por um script inline
   antes da pintura.

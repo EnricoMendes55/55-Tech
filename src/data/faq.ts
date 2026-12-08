@@ -8,9 +8,9 @@ export interface FaqItem {
 
 const items: FaqItem[] = [
   {
-    question: 'Quanto custa um projeto?',
+    question: 'Quanto custa?',
     answer:
-      'Os valores exibidos nos serviços são o ponto de partida. Cada projeto tem um orçamento personalizado, porque o investimento depende do escopo, da complexidade e do prazo. Avaliamos a sua necessidade e, quando houver alinhamento, enviamos uma proposta com o investimento e as condições.',
+      'Os valores exibidos são o ponto de partida, tanto na assinatura mensal quanto no projeto avulso. O investimento depende do escopo, da complexidade e do prazo. Avaliamos a sua necessidade e, quando houver alinhamento, enviamos uma proposta com o investimento e as condições.',
   },
   {
     question: 'Posso contratar só um serviço?',
@@ -20,7 +20,7 @@ const items: FaqItem[] = [
   {
     question: 'Como funciona o pagamento?',
     answer:
-      'Com uma entrada e parcelas ligadas às entregas do projeto. As condições de cada projeto são definidas na proposta.',
+      'No projeto avulso, com uma entrada e parcelas ligadas às entregas. Na assinatura, com uma mensalidade, e pode haver um investimento inicial de implantação. As condições são definidas na proposta e no contrato.',
   },
   {
     question: 'Quantas revisões estão incluídas?',
@@ -35,7 +35,7 @@ const items: FaqItem[] = [
   {
     question: 'Hospedagem e domínio estão incluídos?',
     answer:
-      'São serviços de terceiros, com custos informados separadamente. Sempre que possível, ficam em nome e sob controle da sua empresa, com acesso técnico autorizado para a 55 Tech.',
+      'No projeto avulso, são serviços de terceiros, com custos informados separadamente. Nos planos mensais, a hospedagem gerenciada pode fazer parte, dentro dos limites contratados. Sempre que possível, os serviços ficam em nome e sob controle da sua empresa, com acesso técnico autorizado para a 55 Tech.',
   },
   {
     question: 'Vocês atendem empresas de outros países?',
@@ -45,7 +45,7 @@ const items: FaqItem[] = [
   {
     question: 'Existe manutenção depois da entrega?',
     answer:
-      'A manutenção evolutiva e o acompanhamento contínuo são opcionais e podem ser contratados depois da entrega. A correção de defeitos segue as condições do contrato e a legislação aplicável.',
+      'A manutenção evolutiva e o acompanhamento contínuo podem ser contratados em uma assinatura mensal, desde o início ou depois da entrega. A correção de defeitos segue as condições do contrato e a legislação aplicável.',
   },
   {
     question: 'Como funciona a Auditoria Digital 55?',

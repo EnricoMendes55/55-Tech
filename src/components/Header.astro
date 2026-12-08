@@ -47,13 +47,13 @@ const featuredClass =
         src={logo}
         alt=""
         width={480}
-        class="h-7 w-auto min-[25rem]:h-8 md:h-10 xl:@min-[62rem]:h-12"
+        class="h-7 w-auto min-[25rem]:h-8 md:h-10 lg:max-xl:h-9 xl:@min-[62rem]:h-12"
         loading="eager"
       />
     </a>
 
     <nav aria-label={ui.mainNav} class="ml-auto hidden lg:@min-[62rem]:block">
-      <ul class="flex items-center gap-5 text-[0.9375rem] font-medium text-ice/75 xl:gap-8">
+      <ul class="flex items-center gap-3.5 text-[0.9375rem] font-medium text-ice/75 xl:gap-6 2xl:gap-8">
         {links.map((item) => (
           <li>
             <a
@@ -74,7 +74,7 @@ const featuredClass =
               aria-current={getCurrentState(featured.path, currentPath, locale)}
               class:list={[featuredClass, 'inline-flex py-2.5 text-sm whitespace-nowrap']}
             >
-              <Icon name="house" class="size-4" />
+              <Icon name="house" class="size-4 lg:max-xl:hidden" />
               {featured.label}
             </a>
           </li>

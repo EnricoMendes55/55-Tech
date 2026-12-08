@@ -14,7 +14,7 @@ const terms: HiringTerm[] = [
     title: 'Orçamento personalizado',
     icon: 'settings-2',
     description:
-      'Cada projeto recebe um orçamento próprio, de acordo com o escopo. Os valores exibidos são o ponto de partida: a proposta final depende do escopo.',
+      'Cada projeto ou assinatura recebe um orçamento próprio. Os valores exibidos são o ponto de partida: a proposta final depende do escopo.',
   },
   {
     title: 'Proposta antes de começar',
@@ -23,10 +23,10 @@ const terms: HiringTerm[] = [
       'Cada solicitação é avaliada antes. Quando houver alinhamento, a proposta traz escopo, etapas, prazo, investimento e número de revisões. O trabalho começa com a proposta aprovada, o contrato formalizado, a entrada confirmada e os materiais necessários disponíveis.',
   },
   {
-    title: 'Pagamento por etapas',
+    title: 'Pagamento por modalidade',
     icon: 'layers',
     description:
-      'Uma entrada no início e parcelas ligadas às entregas, conforme definido na proposta.',
+      'No projeto avulso, uma entrada e parcelas ligadas às entregas. Na assinatura, mensalidade e, quando houver, investimento de implantação. Tudo conforme a proposta.',
   },
   {
     title: 'Mudanças combinadas',
@@ -38,13 +38,13 @@ const terms: HiringTerm[] = [
     title: 'Serviços de terceiros à parte',
     icon: 'link',
     description:
-      'Hospedagem, domínio, licenças e outros serviços de terceiros são informados separadamente e, sempre que possível, ficam em nome da sua empresa.',
+      'Domínio, licenças, hospedagem e outros serviços de terceiros são informados separadamente, salvo o que a proposta incluir na assinatura. Sempre que possível, ficam em nome da sua empresa.',
   },
   {
-    title: 'Acompanhamento opcional',
+    title: 'Evolução contínua',
     icon: 'repeat',
     description:
-      'Depois da entrega, você pode contratar manutenção evolutiva ou acompanhamento contínuo, se fizer sentido para o seu negócio.',
+      'Com a assinatura mensal, o acompanhamento continua. No projeto avulso, ela pode ser contratada depois da entrega, se fizer sentido.',
   },
 ];
 

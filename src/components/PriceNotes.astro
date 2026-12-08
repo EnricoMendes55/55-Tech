@@ -1,0 +1,20 @@
+---
+// Avisos de transparência junto dos preços: assinatura, implantação e projeto avulso.
+import { useContent } from '../i18n/content';
+
+interface Props {
+  class?: string;
+  /** false: só os avisos da assinatura (seção de planos). */
+  oneOff?: boolean;
+}
+
+const { class: className, oneOff = true } = Astro.props;
+const { commercial } = useContent(Astro.url).t;
+---
+
+<div class:list={['space-y-2 text-sm leading-relaxed text-muted', className]}>
+  <p>
+    {commercial.subscriptionNote} {commercial.setupNote}
+  </p>
+  {oneOff && <p>{commercial.oneOffNote}</p>}
+</div>

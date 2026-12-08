@@ -74,7 +74,13 @@ export const negotiationNote = 'A negociação é conduzida pelo Dr. Michel, de 
 
 export const workFormats: Step[] = [
   {
-    title: 'Projetos fechados',
+    title: 'Assinatura mensal',
+    icon: 'repeat',
+    description:
+      'Desenvolvimento, manutenção e evolução contínuos, nos planos 55 Essential, Growth e Prime ou sob medida, com escopo e capacidade definidos em proposta.',
+  },
+  {
+    title: 'Projetos avulsos',
     icon: 'package',
     description:
       'Site, landing page, identidade visual, sistema ou aplicativo, com escopo, etapas e investimento definidos em proposta.',
@@ -83,11 +89,5 @@ export const workFormats: Step[] = [
     title: 'Consultoria e otimização',
     icon: 'gauge',
     description: 'Auditoria de site, SEO técnico, UX e analytics, com escopo definido em proposta.',
-  },
-  {
-    title: 'Acompanhamento contínuo',
-    icon: 'repeat',
-    description:
-      'Manutenção evolutiva, melhorias, relatórios e conversão, de forma opcional, com escopo e periodicidade combinados.',
   },
 ];

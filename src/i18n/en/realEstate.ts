@@ -228,7 +228,7 @@ export const realEstate: NonNullable<ContentTranslation['realEstate']> = {
       },
     ],
     conditions:
-      'Commercial terms are the same as for any 55 Tech project: tailored quote, proposal before starting and payment in stages.',
+      'Commercial terms are the same as for any 55 Tech work: tailored quote and proposal before starting. One-off projects are paid in stages; a monthly subscription is also available.',
     conditionsLinkLabel: 'See how hiring works →',
   },
   realEstateFaq: {

@@ -11,6 +11,7 @@ export const common: ContentTranslation = {
   coverage: { label: 'Atención en Brasil y en el exterior.', area: 'Mundial' },
   navigation: [
     { label: 'Servicios' },
+    { label: 'Planes' },
     { label: 'Proceso' },
     { label: 'Nosotros' },
     { label: 'Contacto' },
@@ -33,6 +34,7 @@ export const common: ContentTranslation = {
     rights: 'Todos los derechos reservados.',
     cookiePreferences: 'Preferencias de cookies',
     institutional: [
+      { label: 'Planes mensuales' },
       { label: 'Quiénes somos' },
       { label: 'Nuestro proceso' },
       { label: 'Para inmobiliarias' },
@@ -49,6 +51,7 @@ export const common: ContentTranslation = {
     pageNames: {
       home: 'Inicio',
       services: 'Servicios',
+      plans: 'Planes',
       about: 'Quiénes somos',
       contact: 'Contacto',
       realEstate: 'Inmobiliarias',
@@ -92,7 +95,8 @@ export const common: ContentTranslation = {
     labels: {
       name: 'Nombre',
       company: 'Empresa',
-      service: 'Servicio de interés',
+      service: 'Servicio o plan de interés',
+      modality: '¿Cómo piensa contratar?',
       need: '¿Qué necesita y cuál es el objetivo?',
       needCompact: '¿Qué necesita?',
       deadline: 'Plazo deseado',
@@ -100,6 +104,9 @@ export const common: ContentTranslation = {
     },
     optional: '(opcional)',
     servicePlaceholder: 'Seleccione una opción',
+    plansGroup: 'Planes mensuales',
+    servicesGroup: 'Servicios',
+    modalities: ['Proyecto puntual', 'Contratación mensual', 'Todavía no sé qué modalidad elegir'],
     integratedSolution: 'Más de un servicio (solución integrada)',
     unsure: 'Todavía no lo sé',
     needPlaceholder:
@@ -131,12 +138,15 @@ export const common: ContentTranslation = {
     openings: {
       default: '¡Hola! Me gustaría pedir un presupuesto.',
       audit: '¡Hola! Me gustaría pedir la Auditoría Digital 55.',
+      plan: '¡Hola! Me interesa un plan mensual de 55 Tech.',
       unsure: '¡Hola! Me gustaría recibir ayuda para saber qué solución conviene a mi empresa.',
     },
     fields: {
       name: 'Nombre',
       company: 'Empresa',
       service: 'Servicio',
+      plan: 'Plan',
+      modality: 'Modalidad',
       deadline: 'Plazo deseado',
       website: 'Sitio actual',
       need: 'Necesidad y objetivo',

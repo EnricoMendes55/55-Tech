@@ -234,7 +234,7 @@ export const realEstate: NonNullable<ContentTranslation['realEstate']> = {
       },
     ],
     conditions:
-      'Las condiciones comerciales son las mismas de cualquier proyecto de 55 Tech: presupuesto personalizado, propuesta antes de empezar y pago por etapas.',
+      'Las condiciones comerciales son las mismas de cualquier trabajo de 55 Tech: presupuesto personalizado y propuesta antes de empezar. En el proyecto puntual, el pago es por etapas; también es posible contratar en suscripción mensual.',
     conditionsLinkLabel: 'Vea cómo funciona la contratación →',
   },
   realEstateFaq: {

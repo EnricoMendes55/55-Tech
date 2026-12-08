@@ -21,6 +21,7 @@ const { service, headingTag: Heading = 'h3', showGoal = true } = Astro.props;
 const { number, title, summary, goal, icon } = service.data;
 const { locale, t } = useContent(Astro.url);
 const { cards } = t.ui;
+const note = (t.commercial.serviceNotes as Record<string, string>)[serviceKey(service)];
 ---
 
 <Card as="article" interactive class="group relative flex h-full flex-col p-7">
@@ -45,6 +46,8 @@ const { cards } = t.ui;
       {goal}
     </p>
   )}
+  {/* Fica acima do preço para os valores continuarem alinhados entre os cartões. */}
+  {note && <p class="mt-4 text-sm leading-relaxed text-muted">{note}</p>}
   <Price service={serviceKey(service)} class="mt-auto pt-6" />
   <p
     class="mt-5 flex items-center gap-1.5 border-t border-surface pt-5 text-sm font-bold text-cyan"

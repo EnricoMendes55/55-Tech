@@ -8,6 +8,7 @@ import { guide } from '../data/guide';
 import { hiring } from '../data/hiring';
 import { homeHero } from '../data/home';
 import * as pages from '../data/pages';
+import { commercial, plans } from '../data/plans';
 import { afterRequestSteps, negotiationNote, steps, workFormats } from '../data/process';
 import * as realEstate from '../data/realEstate';
 import { coverage, navigation, site } from '../data/site';
@@ -41,6 +42,8 @@ const pt = {
   contactForm,
   quoteMessage,
   faq,
+  commercial,
+  plans,
   guide,
   hiring,
   integratedSolutions,

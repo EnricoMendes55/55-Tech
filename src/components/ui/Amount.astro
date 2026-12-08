@@ -1,0 +1,26 @@
+---
+// Um valor nas três moedas; o CSS (global.css) mostra só a escolhida.
+import { currencies, type Prices } from '../../data/pricing';
+import { useContent } from '../../i18n/content';
+import type { Currency } from '../../i18n/locales';
+
+interface Props {
+  values: Prices;
+  /** Texto colado depois do número (ex.: "/mês"). */
+  suffix?: string;
+}
+
+const { values, suffix } = Astro.props;
+const { locale } = useContent(Astro.url);
+// 1490 → "1.490" (português e espanhol) ou "1,490" (inglês).
+const separator = locale === 'en' ? ',' : '.';
+const format = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+const codes = Object.keys(currencies) as Currency[];
+---
+
+{codes.map((code) => (
+  <span data-price={code} class="whitespace-nowrap">
+    {currencies[code].symbol} {format(values[code])}
+    {suffix && <span class="text-base font-medium text-muted">{suffix}</span>}
+  </span>
+))}

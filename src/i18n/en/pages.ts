@@ -58,7 +58,7 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     intro: [
       '55 Tech is a Brazilian company offering complete digital solutions, with consultative, tailored support in Brazil and abroad. We combine strategy, design and development to help companies grow through technology.',
       'We work with an independent structure and a close approach, following each project from understanding the problem to delivering the solution.',
-      'Our work is organized into six services: visual identity, landing pages, professional websites, custom systems, apps, and digital growth and visibility, which can be hired individually or combined.',
+      'Our work is organized into six services: visual identity, landing pages, professional websites, custom systems, apps, and digital growth and visibility, which can be hired individually or combined, as a monthly subscription or a one-off project.',
     ],
     quote:
       'We believe a good project starts with a clear conversation, well-defined goals and technical choices that make sense for each business.',
@@ -145,9 +145,9 @@ export const faq: NonNullable<ContentTranslation['faq']> = {
   title: 'Frequently asked questions.',
   items: [
     {
-      question: 'How much does a project cost?',
+      question: 'How much does it cost?',
       answer:
-        'The prices shown on each service are the starting point. Every project gets a tailored quote, because the investment depends on scope, complexity and timeline. We assess your needs and, when there is a fit, send a proposal with the investment and terms.',
+        'The prices shown are the starting point, both for the monthly subscription and for one-off projects. The investment depends on scope, complexity and timeline. We assess your needs and, when there is a fit, send a proposal with the investment and terms.',
     },
     {
       question: 'Can I hire just one service?',
@@ -157,7 +157,7 @@ export const faq: NonNullable<ContentTranslation['faq']> = {
     {
       question: 'How does payment work?',
       answer:
-        'With a down payment and installments tied to project deliveries. The terms of each project are defined in the proposal.',
+        'For one-off projects, with a down payment and installments tied to deliveries. For subscriptions, with a monthly fee, and there may be an initial setup investment. Terms are defined in the proposal and contract.',
     },
     {
       question: 'How many revisions are included?',
@@ -172,7 +172,7 @@ export const faq: NonNullable<ContentTranslation['faq']> = {
     {
       question: 'Are hosting and domain included?',
       answer:
-        'These are third-party services, with costs listed separately. Whenever possible, they stay in your company’s name and under its control, with authorized technical access for 55 Tech.',
+        'For one-off projects, these are third-party services, with costs listed separately. In the monthly plans, managed hosting may be part of it, within the agreed limits. Whenever possible, services stay in your company’s name and under its control, with authorized technical access for 55 Tech.',
     },
     {
       question: 'Do you work with companies in other countries?',
@@ -182,7 +182,7 @@ export const faq: NonNullable<ContentTranslation['faq']> = {
     {
       question: 'Is there maintenance after delivery?',
       answer:
-        'Evolving maintenance and ongoing support are optional and can be hired after delivery. Fixing defects follows the contract terms and applicable law.',
+        'Evolving maintenance and ongoing support can be hired as a monthly subscription, from the start or after delivery. Fixing defects follows the contract terms and applicable law.',
     },
     {
       question: 'How does the Digital Audit 55 work?',
@@ -206,7 +206,7 @@ export const hiring: NonNullable<ContentTranslation['hiring']> = {
     {
       title: 'Tailored quote',
       description:
-        'Each project gets its own quote, according to the scope. The prices shown are the starting point: the final proposal depends on the scope.',
+        'Each project or subscription gets its own quote. The prices shown are the starting point: the final proposal depends on the scope.',
     },
     {
       title: 'Proposal before starting',
@@ -214,9 +214,9 @@ export const hiring: NonNullable<ContentTranslation['hiring']> = {
         'Each request is assessed first. When there is a fit, the proposal sets out scope, stages, timeline, investment and number of revisions. Work begins once the proposal is approved, the contract is signed, the down payment is confirmed and the necessary materials are available.',
     },
     {
-      title: 'Payment in stages',
+      title: 'Payment by type',
       description:
-        'A down payment at the start and installments tied to deliveries, as defined in the proposal.',
+        'For one-off projects, a down payment and installments tied to deliveries. For subscriptions, a monthly fee and, where applicable, a setup investment. All as set out in the proposal.',
     },
     {
       title: 'Changes agreed first',
@@ -226,12 +226,12 @@ export const hiring: NonNullable<ContentTranslation['hiring']> = {
     {
       title: 'Third-party services billed separately',
       description:
-        'Hosting, domain, licenses and other third-party services are listed separately and, whenever possible, stay in your company’s name.',
+        'Domain, licenses, hosting and other third-party services are listed separately, except what the proposal includes in the subscription. Whenever possible, they stay in your company’s name.',
     },
     {
-      title: 'Optional follow-up',
+      title: 'Ongoing evolution',
       description:
-        'After delivery, you can hire evolving maintenance or ongoing support, if it makes sense for your business.',
+        'With a monthly subscription, the follow-up continues. For one-off projects, it can be hired after delivery, if it makes sense.',
     },
   ],
   faqLink: { lead: 'Have another question?', label: 'See frequently asked questions →' },

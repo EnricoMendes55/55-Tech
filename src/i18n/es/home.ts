@@ -146,7 +146,12 @@ export const home: ContentTranslation = {
   negotiationNote: 'La negociación la conduce el Dr. Michel, de Negocios.',
   workFormats: [
     {
-      title: 'Proyectos cerrados',
+      title: 'Suscripción mensual',
+      description:
+        'Desarrollo, mantenimiento y evolución continuos, en los planes 55 Essential, Growth y Prime o a medida, con alcance y capacidad definidos en propuesta.',
+    },
+    {
+      title: 'Proyectos puntuales',
       description:
         'Sitio, landing page, identidad visual, sistema o aplicación, con alcance, etapas e inversión definidos en la propuesta.',
     },
@@ -154,11 +159,6 @@ export const home: ContentTranslation = {
       title: 'Consultoría y optimización',
       description:
         'Auditoría de sitio, SEO técnico, UX y analítica, con alcance definido en la propuesta.',
-    },
-    {
-      title: 'Acompañamiento continuo',
-      description:
-        'Mantenimiento evolutivo, mejoras, informes y conversión, de forma opcional, con alcance y periodicidad acordados.',
     },
   ],
   members: [

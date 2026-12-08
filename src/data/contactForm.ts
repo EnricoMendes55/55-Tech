@@ -6,7 +6,8 @@ export const contactForm = {
   labels: {
     name: 'Nome',
     company: 'Empresa',
-    service: 'Serviço de interesse',
+    service: 'Serviço ou plano de interesse',
+    modality: 'Como pretende contratar?',
     need: 'O que você precisa e qual é o objetivo?',
     /** Rótulo do mesmo campo no formulário compacto (rodapé das páginas sem formulário). */
     needCompact: 'O que você precisa?',
@@ -16,6 +17,11 @@ export const contactForm = {
   /** Acrescentado ao rótulo dos campos opcionais. */
   optional: '(opcional)',
   servicePlaceholder: 'Selecione uma opção',
+  /** Grupos da lista: primeiro os planos mensais, depois os serviços. */
+  plansGroup: 'Planos mensais',
+  servicesGroup: 'Serviços',
+  /** Opções de "Como pretende contratar?" (o campo some quando um plano é escolhido). */
+  modalities: ['Projeto avulso', 'Contratação mensal', 'Ainda não sei qual modalidade escolher'],
   /** Opções do serviço além dos serviços e da Auditoria, que vêm de src/content/services/. */
   integratedSolution: 'Mais de um serviço (solução integrada)',
   unsure: 'Ainda não sei',
@@ -50,12 +56,15 @@ export const quoteMessage = {
   openings: {
     default: 'Olá! Gostaria de solicitar um orçamento.',
     audit: 'Olá! Gostaria de solicitar a Auditoria Digital 55.',
+    plan: 'Olá! Tenho interesse em um plano mensal da 55 Tech.',
     unsure: 'Olá! Gostaria de ajuda para entender qual solução faz sentido para a minha empresa.',
   },
   fields: {
     name: 'Nome',
     company: 'Empresa',
     service: 'Serviço',
+    plan: 'Plano',
+    modality: 'Modalidade',
     deadline: 'Prazo desejado',
     website: 'Site atual',
     need: 'Necessidade e objetivo',

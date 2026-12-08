@@ -6,6 +6,7 @@
 // precisa?". Mesma lógica, mesma validação e a mesma mensagem (campos ausentes não entram nela).
 // Qual página tem qual formulário é decidido no BaseLayout (prop `footerForm`), nunca aqui.
 import Card from './ui/Card.astro';
+import { planIds, planPrices, planSlug } from '../data/pricing';
 import { useContent } from '../i18n/content';
 import { integratedSolutionSlug } from '../utils/contact';
 import { getPageName } from '../utils/pages';
@@ -49,6 +50,7 @@ const interests: { label: string; slug?: string; opening: string }[] = [
   { label: text.integratedSolution, slug: integratedSolutionSlug, opening: openings.default },
   { label: text.unsure, opening: openings.unsure },
 ];
+const planOptions = planIds.map((id) => ({ label: planPrices[id].name, slug: planSlug(id) }));
 const pageName = await getPageName(Astro.url.pathname);
 
 const labelClass = 'block text-sm font-medium';
@@ -85,13 +87,35 @@ const fieldClass =
           <option value="" disabled selected>
             {text.servicePlaceholder}
           </option>
-          {interests.map((interest) => (
-            <option data-slug={interest.slug} data-opening={interest.opening}>
-              {interest.label}
-            </option>
-          ))}
+          <optgroup label={text.plansGroup}>
+            {planOptions.map((plan) => (
+              <option data-slug={plan.slug} data-opening={openings.plan} data-plan>
+                {plan.label}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label={text.servicesGroup}>
+            {interests.map((interest) => (
+              <option data-slug={interest.slug} data-opening={interest.opening}>
+                {interest.label}
+              </option>
+            ))}
+          </optgroup>
         </select>
       </label>
+      {!compact && (
+        <label class:list={[labelClass, 'sm:col-span-2']} data-modality>
+          {text.labels.modality} <span class="font-normal text-muted">{text.optional}</span>
+          <select name="modality" class={fieldClass}>
+            <option value="" selected>
+              {text.deadlinePlaceholder}
+            </option>
+            {text.modalities.map((modality) => (
+              <option>{modality}</option>
+            ))}
+          </select>
+        </label>
+      )}
     </div>
     <label class:list={[labelClass, 'mt-5']}>
       {compact ? text.labels.needCompact : text.labels.need}
@@ -176,6 +200,15 @@ const fieldClass =
       if (option) select.value = option.value;
     }
 
+    // Um plano já é uma contratação mensal: o campo da modalidade some e não entra na mensagem.
+    const modalityField = form.querySelector<HTMLElement>('[data-modality]');
+    const isPlan = () => select.selectedOptions[0]?.hasAttribute('data-plan') ?? false;
+    const updateModality = () => {
+      if (modalityField) modalityField.hidden = isPlan();
+    };
+    select.addEventListener('change', updateModality);
+    updateModality();
+
     // Campos obrigatórios e a mensagem de cada um. A validação é feita aqui (o form tem
     // `novalidate`) para que espaços contem como vazio e os textos sejam sempre os aprovados.
     const required: Record<string, string> = {
@@ -240,7 +273,9 @@ const fieldClass =
           opening: select.selectedOptions[0].dataset.opening ?? '',
           name: value('name'),
           company: value('company'),
-          service: value('interest'),
+          service: isPlan() ? '' : value('interest'),
+          plan: isPlan() ? value('interest') : '',
+          modality: isPlan() ? '' : value('modality'),
           deadline: value('deadline'),
           website: value('website'),
           need: value('need'),

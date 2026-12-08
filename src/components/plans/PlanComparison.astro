@@ -1,0 +1,55 @@
+---
+// Tabela de comparação dos três planos. Cabe em telas estreitas sem rolagem lateral;
+// palavras longas levam hífen opcional (­) nos textos, para não partirem no meio.
+import Icon from '../ui/Icon.astro';
+import { planIds, planPrices } from '../../data/pricing';
+import { useContent } from '../../i18n/content';
+
+const { comparison } = useContent(Astro.url).t.plans.page;
+---
+
+<div class="surface-card overflow-hidden rounded-2xl border border-stroke/80">
+  <table class="w-full table-fixed border-collapse text-left text-xs max-[22rem]:text-[0.6875rem] sm:text-[0.9375rem]">
+    <caption class="sr-only">{comparison.caption}</caption>
+    <thead>
+      <tr class="border-b border-stroke/80">
+        <th scope="col" class="w-[34%] p-2.5 font-medium text-muted sm:p-4">
+          {comparison.feature}
+        </th>
+        {planIds.map((id) => (
+          <th scope="col" class="px-1 py-2.5 text-center font-display font-bold sm:p-4">
+            <span class="max-sm:sr-only">55 </span>
+            {planPrices[id].name.replace('55 ', '')}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {comparison.rows.map((row) => (
+        <tr class="border-b border-surface last:border-0">
+          <th scope="row" class="p-2.5 font-medium break-words hyphens-auto text-ice sm:p-4">
+            {row.label}
+          </th>
+          {planIds.map((id) => (
+            <td class="px-1 py-2.5 text-center break-words hyphens-auto text-muted sm:p-4">
+              {row[id] === true ? (
+                <>
+                  <Icon name="check" class="mx-auto size-5 text-cyan" strokeWidth={2.5} />
+                  <span class="sr-only">{comparison.included}</span>
+                </>
+              ) : row[id] === false ? (
+                <>
+                  <span aria-hidden="true">—</span>
+                  <span class="sr-only">{comparison.notIncluded}</span>
+                </>
+              ) : (
+                row[id]
+              )}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted">{comparison.note}</p>

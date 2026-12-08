@@ -2,6 +2,7 @@
 // Os serviços principais em grade e a Auditoria Digital 55 em destaque, como porta de entrada
 // (diagnóstico), nunca como um sétimo serviço. Usado na home e em /servicos/.
 import Price from './Price.astro';
+import PriceNotes from './PriceNotes.astro';
 import ServiceCard from './ServiceCard.astro';
 import Button from './ui/Button.astro';
 import Eyebrow from './ui/Eyebrow.astro';
@@ -73,3 +74,5 @@ const auditRequestHref = getQuoteHref(locale, serviceKey(audit), { onHome });
     </div>
   </div>
 </aside>
+
+<PriceNotes class="mt-6 max-w-3xl" />

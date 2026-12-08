@@ -11,6 +11,7 @@ export const common: ContentTranslation = {
   coverage: { label: 'Serving clients in Brazil and abroad.', area: 'Worldwide' },
   navigation: [
     { label: 'Services' },
+    { label: 'Plans' },
     { label: 'Process' },
     { label: 'About' },
     { label: 'Contact' },
@@ -33,6 +34,7 @@ export const common: ContentTranslation = {
     rights: 'All rights reserved.',
     cookiePreferences: 'Cookie preferences',
     institutional: [
+      { label: 'Monthly plans' },
       { label: 'About us' },
       { label: 'Our process' },
       { label: 'For real estate' },
@@ -49,6 +51,7 @@ export const common: ContentTranslation = {
     pageNames: {
       home: 'Home',
       services: 'Services',
+      plans: 'Plans',
       about: 'About us',
       contact: 'Contact',
       realEstate: 'Real estate',
@@ -88,7 +91,8 @@ export const common: ContentTranslation = {
     labels: {
       name: 'Name',
       company: 'Company',
-      service: 'Service you are interested in',
+      service: 'Service or plan you are interested in',
+      modality: 'How would you like to hire?',
       need: 'What do you need and what is the goal?',
       needCompact: 'What do you need?',
       deadline: 'Desired timeline',
@@ -96,6 +100,9 @@ export const common: ContentTranslation = {
     },
     optional: '(optional)',
     servicePlaceholder: 'Choose an option',
+    plansGroup: 'Monthly plans',
+    servicesGroup: 'Services',
+    modalities: ['One-off project', 'Monthly subscription', 'Not sure which to choose'],
     integratedSolution: 'More than one service (integrated solution)',
     unsure: "I'm not sure yet",
     needPlaceholder: 'E.g. we want a website to present the company and receive quote requests.',
@@ -121,12 +128,15 @@ export const common: ContentTranslation = {
     openings: {
       default: "Hello! I'd like to request a quote.",
       audit: "Hello! I'd like to request the Digital Audit 55.",
+      plan: "Hello! I'm interested in a 55 Tech monthly plan.",
       unsure: "Hello! I'd like help understanding which solution makes sense for my company.",
     },
     fields: {
       name: 'Name',
       company: 'Company',
       service: 'Service',
+      plan: 'Plan',
+      modality: 'Hiring type',
       deadline: 'Desired timeline',
       website: 'Current website',
       need: 'Need and goal',

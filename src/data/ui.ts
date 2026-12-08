@@ -19,6 +19,7 @@ export const ui = {
   rights: 'Todos os direitos reservados.',
   cookiePreferences: 'Preferências de cookies',
   institutional: [
+    { label: 'Planos mensais', path: '/planos/' },
     { label: 'Quem somos', path: '/quem-somos/' },
     { label: 'Nosso processo', path: '/#processo' },
     { label: 'Para imobiliárias', path: '/imobiliarias/', event: 'real_estate_nav_click' },
@@ -36,6 +37,7 @@ export const ui = {
   pageNames: {
     home: 'Início',
     services: 'Serviços',
+    plans: 'Planos',
     about: 'Quem somos',
     contact: 'Contato',
     realEstate: 'Imobiliárias',

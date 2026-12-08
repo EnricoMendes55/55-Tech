@@ -14,6 +14,7 @@ export async function getPageName(pathname: string): Promise<string | undefined>
   const staticPages: Record<string, string> = {
     '/': pageNames.home,
     '/servicos/': pageNames.services,
+    '/planos/': pageNames.plans,
     '/quem-somos/': pageNames.about,
     '/contato/': pageNames.contact,
     '/imobiliarias/': pageNames.realEstate,

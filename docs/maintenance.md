@@ -16,8 +16,18 @@ mudar, atualize a mesma chave em `src/i18n/en/` e `src/i18n/es/` (e o Markdown e
 `src/content/services/en/` e `es/`). Texto novo sem tradução faz o build falhar; texto alterado
 não avisa, então revise os três.
 
-**Preços** — `src/data/pricing.ts`: um valor por moeda (real, dólar e euro) para cada serviço.
-Não há conversão automática. Um serviço novo precisa dos três valores.
+**Preços** — `src/data/pricing.ts`, o único lugar com valores. São três tabelas: `oneOffPrices`
+(projeto avulso), `monthlyPrices` (mensalidade por serviço; a Auditoria não tem) e `planPrices`
+(planos 55 Essential, Growth e Prime: nome, mensalidade, cor e qual é o recomendado). Cada uma
+tem um valor por moeda (real, dólar e euro), sem conversão automática. Todos aparecem como "a
+partir de". Um serviço novo precisa dos três valores nas duas primeiras tabelas.
+
+**Planos mensais** — textos em `src/data/plans.ts` (e a mesma chave em `src/i18n/en/plans.ts` e
+`es/plans.ts`): perfil e benefícios de cada plano (os quatro primeiros aparecem na home),
+comparação, conteúdo de `/planos/`, perguntas e os avisos exibidos junto dos preços
+(`commercial`). Não prometer uso ilimitado, resultado, desconto ou funcionalidade complexa como
+incluída no valor inicial; condições contratuais (prazo, cancelamento, reajuste) ficam no
+contrato.
 
 **Página ou serviço novo** — além da página em português, registre o caminho traduzido em
 `src/i18n/routes.ts` e crie os arquivos em `src/pages/en/` e `src/pages/es/`.

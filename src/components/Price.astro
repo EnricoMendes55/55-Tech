@@ -1,8 +1,9 @@
 ---
-// "A partir de" + o valor do serviço nas três moedas; o CSS (global.css) mostra só a escolhida.
-import { currencies, prices } from '../data/pricing';
+// Valores de um serviço: a assinatura em destaque e, abaixo, o projeto avulso. A Auditoria, que
+// não tem mensalidade, mostra só o valor avulso.
+import Amount from './ui/Amount.astro';
+import { monthlyPrices, oneOffPrices } from '../data/pricing';
 import { useContent } from '../i18n/content';
-import type { Currency } from '../i18n/locales';
 
 interface Props {
   /** Nome do arquivo do serviço (chave de data/pricing.ts). */
@@ -11,25 +12,24 @@ interface Props {
 }
 
 const { service, class: className } = Astro.props;
-const { locale, t } = useContent(Astro.url);
-const values = prices[service];
-if (!values) throw new Error(`data/pricing.ts: falta o preço de "${service}".`);
-
-// 1490 → "1.490" (português e espanhol) ou "1,490" (inglês).
-const separator = locale === 'en' ? ',' : '.';
-const format = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, separator);
-const codes = Object.keys(values) as Currency[];
+const { commercial, ui } = useContent(Astro.url).t;
+const oneOff = oneOffPrices[service];
+const monthly = monthlyPrices[service];
+if (!oneOff) throw new Error(`data/pricing.ts: falta o preço de "${service}".`);
 ---
 
-<p class={className}>
-  <span class="block text-sm text-muted">{t.ui.price.from}</span>
-  <span class="mt-1 block font-display text-2xl font-bold text-lavender">
-    {codes.map((code) => (
-      <span data-price={code} class="whitespace-nowrap">
-        {currencies[code].symbol}
-        {' '}
-        {format(values[code])}
-      </span>
-    ))}
-  </span>
-</p>
+<div class={className}>
+  <p>
+    <span class="block text-sm text-muted">
+      {monthly ? commercial.subscriptionFrom : ui.price.from}
+    </span>
+    <span class="mt-1 block font-display text-2xl font-bold text-lavender">
+      <Amount values={monthly ?? oneOff} suffix={monthly ? commercial.perMonth : undefined} />
+    </span>
+  </p>
+  {monthly && (
+    <p class="mt-2 text-sm text-muted">
+      {commercial.oneOffFrom} <Amount values={oneOff} />
+    </p>
+  )}
+</div>

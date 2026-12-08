@@ -59,6 +59,7 @@ interface NavigationItem {
 
 export const navigation: NavigationItem[] = [
   { label: 'Serviços', path: '/servicos/' },
+  { label: 'Planos', path: '/planos/' },
   { label: 'Processo', path: '/#processo' },
   { label: 'Sobre', path: '/quem-somos/' },
   { label: 'Contato', path: '/contato/' },

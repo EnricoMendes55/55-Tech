@@ -3,7 +3,15 @@
 
 export interface QuoteMessageText {
   fields: Record<
-    'name' | 'company' | 'service' | 'deadline' | 'website' | 'need' | 'currency',
+    | 'name'
+    | 'company'
+    | 'service'
+    | 'plan'
+    | 'modality'
+    | 'deadline'
+    | 'website'
+    | 'need'
+    | 'currency',
     string
   >;
   origin: string;
@@ -16,6 +24,9 @@ export interface QuoteRequestData {
   name: string;
   company: string;
   service: string;
+  /** Preenchido no lugar de `service` quando a escolha é um plano mensal. */
+  plan?: string;
+  modality?: string;
   deadline: string;
   website: string;
   need: string;
@@ -35,6 +46,8 @@ export function buildQuoteMessage(request: QuoteRequestData, text: QuoteMessageT
     line(fields.name, request.name),
     line(fields.company, request.company),
     line(fields.service, request.service),
+    line(fields.plan, request.plan),
+    line(fields.modality, request.modality),
     line(fields.deadline, request.deadline),
     line(fields.website, request.website),
     line(fields.currency, request.currency),

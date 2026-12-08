@@ -324,7 +324,7 @@ export const realEstateProcess = {
     },
   ] satisfies RealEstateItem[],
   conditions:
-    'As condições comerciais são as mesmas de qualquer projeto da 55 Tech: orçamento personalizado, proposta antes de começar e pagamento por etapas.',
+    'As condições comerciais são as mesmas de qualquer trabalho da 55 Tech: orçamento personalizado e proposta antes de começar. No projeto avulso, o pagamento é por etapas; também é possível contratar em assinatura mensal.',
   conditionsLinkLabel: 'Veja como funciona a contratação →',
 };
 

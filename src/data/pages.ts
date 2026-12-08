@@ -60,7 +60,7 @@ export const aboutPage = {
   intro: [
     'A 55 Tech é uma empresa brasileira de soluções digitais completas, com atendimento consultivo e personalizado no Brasil e no exterior. Unimos estratégia, design e desenvolvimento para ajudar empresas a evoluir por meio da tecnologia.',
     'Trabalhamos com uma estrutura independente e uma atuação próxima, acompanhando cada projeto desde o entendimento do problema até a entrega da solução.',
-    'Nosso trabalho se organiza em seis serviços: identidade visual, landing pages, sites profissionais, sistemas personalizados, aplicativos e crescimento e visibilidade digital, que podem ser contratados individualmente ou combinados.',
+    'Nosso trabalho se organiza em seis serviços: identidade visual, landing pages, sites profissionais, sistemas personalizados, aplicativos e crescimento e visibilidade digital, que podem ser contratados individualmente ou combinados, em assinatura mensal ou como projeto avulso.',
   ],
   quote:
     'Acreditamos que um bom projeto começa com uma conversa clara, objetivos bem definidos e escolhas técnicas que façam sentido para cada negócio.',

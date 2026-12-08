@@ -59,7 +59,7 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     intro: [
       '55 Tech es una empresa brasileña de soluciones digitales completas, con atención consultiva y personalizada en Brasil y en el exterior. Unimos estrategia, diseño y desarrollo para ayudar a las empresas a evolucionar con la tecnología.',
       'Trabajamos con una estructura independiente y una actuación cercana, acompañando cada proyecto desde la comprensión del problema hasta la entrega de la solución.',
-      'Nuestro trabajo se organiza en seis servicios: identidad visual, landing pages, sitios profesionales, sistemas a medida, aplicaciones y crecimiento y visibilidad digital, que se pueden contratar por separado o combinados.',
+      'Nuestro trabajo se organiza en seis servicios: identidad visual, landing pages, sitios profesionales, sistemas a medida, aplicaciones y crecimiento y visibilidad digital, que se pueden contratar por separado o combinados, en suscripción mensual o como proyecto puntual.',
     ],
     quote:
       'Creemos que un buen proyecto empieza con una conversación clara, objetivos bien definidos y decisiones técnicas que tengan sentido para cada negocio.',
@@ -146,9 +146,9 @@ export const faq: NonNullable<ContentTranslation['faq']> = {
   title: 'Preguntas frecuentes.',
   items: [
     {
-      question: '¿Cuánto cuesta un proyecto?',
+      question: '¿Cuánto cuesta?',
       answer:
-        'Los precios que se muestran en los servicios son el punto de partida. Cada proyecto tiene un presupuesto personalizado, porque la inversión depende del alcance, la complejidad y el plazo. Evaluamos su necesidad y, cuando hay sintonía, enviamos una propuesta con la inversión y las condiciones.',
+        'Los valores mostrados son el punto de partida, tanto en la suscripción mensual como en el proyecto puntual. La inversión depende del alcance, la complejidad y el plazo. Evaluamos su necesidad y, cuando hay sintonía, enviamos una propuesta con la inversión y las condiciones.',
     },
     {
       question: '¿Puedo contratar solo un servicio?',
@@ -158,7 +158,7 @@ export const faq: NonNullable<ContentTranslation['faq']> = {
     {
       question: '¿Cómo funciona el pago?',
       answer:
-        'Con un anticipo y cuotas vinculadas a las entregas del proyecto. Las condiciones de cada proyecto se definen en la propuesta.',
+        'En el proyecto puntual, con un anticipo y cuotas ligadas a las entregas. En la suscripción, con una mensualidad, y puede haber una inversión inicial de implementación. Las condiciones se definen en la propuesta y en el contrato.',
     },
     {
       question: '¿Cuántas revisiones están incluidas?',
@@ -173,7 +173,7 @@ export const faq: NonNullable<ContentTranslation['faq']> = {
     {
       question: '¿El alojamiento y el dominio están incluidos?',
       answer:
-        'Son servicios de terceros, con costos informados por separado. Siempre que es posible, quedan a nombre y bajo control de su empresa, con acceso técnico autorizado para 55 Tech.',
+        'En el proyecto puntual son servicios de terceros, con costos informados por separado. En los planes mensuales, el alojamiento gestionado puede formar parte, dentro de los límites contratados. Siempre que sea posible, los servicios quedan a nombre y bajo control de su empresa, con acceso técnico autorizado para 55 Tech.',
     },
     {
       question: '¿Atienden empresas de otros países?',
@@ -183,7 +183,7 @@ export const faq: NonNullable<ContentTranslation['faq']> = {
     {
       question: '¿Hay mantenimiento después de la entrega?',
       answer:
-        'El mantenimiento evolutivo y el acompañamiento continuo son opcionales y se pueden contratar después de la entrega. La corrección de defectos sigue las condiciones del contrato y la legislación aplicable.',
+        'El mantenimiento evolutivo y el acompañamiento continuo se pueden contratar en una suscripción mensual, desde el inicio o después de la entrega. La corrección de defectos sigue las condiciones del contrato y la legislación aplicable.',
     },
     {
       question: '¿Cómo funciona la Auditoría Digital 55?',
@@ -207,7 +207,7 @@ export const hiring: NonNullable<ContentTranslation['hiring']> = {
     {
       title: 'Presupuesto personalizado',
       description:
-        'Cada proyecto recibe su propio presupuesto, según el alcance. Los precios que se muestran son el punto de partida: la propuesta final depende del alcance.',
+        'Cada proyecto o suscripción recibe su propio presupuesto. Los valores mostrados son el punto de partida: la propuesta final depende del alcance.',
     },
     {
       title: 'Propuesta antes de empezar',
@@ -215,9 +215,9 @@ export const hiring: NonNullable<ContentTranslation['hiring']> = {
         'Cada solicitud se evalúa antes. Cuando hay sintonía, la propuesta incluye alcance, etapas, plazo, inversión y número de revisiones. El trabajo comienza con la propuesta aprobada, el contrato formalizado, el anticipo confirmado y los materiales necesarios disponibles.',
     },
     {
-      title: 'Pago por etapas',
+      title: 'Pago según la modalidad',
       description:
-        'Un anticipo al inicio y cuotas vinculadas a las entregas, según lo definido en la propuesta.',
+        'En el proyecto puntual, un anticipo y cuotas ligadas a las entregas. En la suscripción, mensualidad y, cuando corresponda, inversión de implementación. Todo según la propuesta.',
     },
     {
       title: 'Cambios acordados',
@@ -227,12 +227,12 @@ export const hiring: NonNullable<ContentTranslation['hiring']> = {
     {
       title: 'Servicios de terceros aparte',
       description:
-        'Alojamiento, dominio, licencias y otros servicios de terceros se informan por separado y, siempre que es posible, quedan a nombre de su empresa.',
+        'El dominio, las licencias, el alojamiento y otros servicios de terceros se informan por separado, salvo lo que la propuesta incluya en la suscripción. Siempre que sea posible, quedan a nombre de su empresa.',
     },
     {
-      title: 'Seguimiento opcional',
+      title: 'Evolución continua',
       description:
-        'Después de la entrega, puede contratar mantenimiento evolutivo o acompañamiento continuo, si tiene sentido para su negocio.',
+        'Con la suscripción mensual, el acompañamiento continúa. En el proyecto puntual, se puede contratar después de la entrega, si tiene sentido.',
     },
   ],
   faqLink: { lead: '¿Tiene otra duda?', label: 'Vea las preguntas frecuentes →' },

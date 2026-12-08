@@ -15,6 +15,7 @@ const keepKeys = new Set([
   'hubIcon',
   'anchor',
   'photo',
+  'id',
   'path',
   'event',
   'ctaEvent',

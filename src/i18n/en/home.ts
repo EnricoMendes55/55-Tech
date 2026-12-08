@@ -140,7 +140,12 @@ export const home: ContentTranslation = {
   negotiationNote: 'Negotiation is led by Dr. Michel, from Business.',
   workFormats: [
     {
-      title: 'Fixed-scope projects',
+      title: 'Monthly subscription',
+      description:
+        'Ongoing development, maintenance and evolution, in the 55 Essential, Growth and Prime plans or tailored, with scope and capacity defined in a proposal.',
+    },
+    {
+      title: 'One-off projects',
       description:
         'Website, landing page, visual identity, system or app, with scope, stages and investment defined in a proposal.',
     },
@@ -148,11 +153,6 @@ export const home: ContentTranslation = {
       title: 'Consulting and optimization',
       description:
         'Website audit, technical SEO, UX and analytics, with scope defined in a proposal.',
-    },
-    {
-      title: 'Ongoing support',
-      description:
-        'Optional evolving maintenance, improvements, reports and conversion work, with scope and frequency agreed.',
     },
   ],
   members: [

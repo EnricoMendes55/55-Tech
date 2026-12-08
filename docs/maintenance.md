@@ -230,7 +230,7 @@ O evento só é enviado se o GA4 estiver ativo e o visitante tiver aceitado.
 
 | Arquivo               | Original          | Onde aparece                                         |
 | --------------------- | ----------------- | ---------------------------------------------------- |
-| `logo-horizontal.png` | `Logo top.png`    | Cabeçalho, abertura da marca, imagem de imobiliárias |
+| `logo-horizontal.png` | `Logo top 2.png`  | Cabeçalho, abertura da marca, imagem de imobiliárias |
 | `logo-vertical.png`   | `Logo footer.png` | Rodapé e topo de Quem somos                          |
 
 O favicon (`public/favicon.png`) e a imagem de compartilhamento (`public/og.png`) são arquivos à

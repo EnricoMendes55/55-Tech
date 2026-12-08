@@ -34,7 +34,7 @@ export const teamPreview = {
 
 export const members: TeamMember[] = [
   {
-    name: 'Enrico Mendes',
+    name: 'Enrico Mendes Vienhage',
     initials: 'EM',
     photo: 'enrico',
     role: 'CEO · Produto e Tecnologia',

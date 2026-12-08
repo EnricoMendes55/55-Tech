@@ -1,5 +1,5 @@
-// Consentimento e Google Analytics 4.
-// O GA4 só é carregado se houver um ID em src/data/site.ts E o visitante tiver aceitado.
+// Consentimento, Google Analytics 4 e Google Tag Manager.
+// Cada um só é carregado se houver um ID em src/data/site.ts E o visitante tiver aceitado.
 import { site } from '../data/site';
 
 declare global {
@@ -32,8 +32,16 @@ export function saveConsent(choice: ConsentChoice): void {
   }
 }
 
+function addScript(src: string): void {
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = src;
+  document.head.append(script);
+}
+
+/** Carrega o GA4 e/ou o Google Tag Manager (só chamar depois do aceite). */
 export function loadGA4(): void {
-  if (loaded || !site.ga4Id) return;
+  if (loaded || !(site.ga4Id || site.gtmId)) return;
   loaded = true;
 
   window.dataLayer = window.dataLayer || [];
@@ -42,15 +50,18 @@ export function loadGA4(): void {
     window.dataLayer.push(arguments);
   };
   window.gtag('js', new Date());
-  window.gtag('config', site.ga4Id);
 
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`;
-  document.head.append(script);
+  if (site.gtmId) {
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    addScript(`https://www.googletagmanager.com/gtm.js?id=${site.gtmId}`);
+  }
+  if (site.ga4Id) {
+    window.gtag('config', site.ga4Id);
+    addScript(`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`);
+  }
 }
 
-/** Envia um evento de conversão. Não faz nada se o GA4 não estiver carregado. */
+/** Envia um evento de conversão. Não faz nada se o analytics não estiver carregado. */
 export function trackEvent(name: string, params: Record<string, string> = {}): void {
   if (loaded) window.gtag('event', name, params);
 }

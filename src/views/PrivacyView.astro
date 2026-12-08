@@ -36,8 +36,8 @@ const titleClass = 'font-display text-xl font-bold text-ice';
         <h2 class={titleClass}>{page.statsTitle}</h2>
         {/* Acompanha src/data/site.ts: cada ferramenta só é descrita quando está ligada. */}
         {site.cloudflareAnalyticsToken && <p class="mt-3">{page.cloudflare}</p>}
-        {/* Acompanha o rodapé: o controle "Preferências de cookies" só existe com ga4Id preenchido. */}
-        {site.ga4Id ? (
+        {/* Acompanha o rodapé: o controle "Preferências de cookies" só existe com ga4Id ou gtmId preenchido. */}
+        {site.ga4Id || site.gtmId ? (
           <p class="mt-3">{page.google}</p>
         ) : (
           !site.cloudflareAnalyticsToken && <p class="mt-3">{page.noStats}</p>

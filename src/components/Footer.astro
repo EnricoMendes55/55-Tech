@@ -93,7 +93,7 @@ const languagePath = /^\/404\/?$/.test(path) ? '/' : path;
           </li>
         ))}
       </ul>
-      {site.ga4Id && (
+      {(site.ga4Id || site.gtmId) && (
         <button type="button" data-open-consent class="py-1 transition hover:text-ice">
           {ui.cookiePreferences}
         </button>

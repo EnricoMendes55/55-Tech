@@ -15,6 +15,11 @@ interface Site {
   /** ID de medição do GA4 (G-XXXXXXXXXX). Vazio = sem analytics e sem banner de cookies. */
   ga4Id: string;
   /**
+   * ID do contêiner do Google Tag Manager (GTM-XXXXXXX). Vazio = sem GTM. Assim como o GA4, só
+   * carrega depois do aceite no banner de cookies (que aparece se ga4Id ou gtmId estiver preenchido).
+   */
+  gtmId: string;
+  /**
    * Token do Cloudflare Web Analytics (painel da Cloudflare → Web Analytics → site → "Manage
    * site", instalação por JS snippet). Vazio = o script não é carregado. Não usa cookies, então
    * não depende do banner; a política de privacidade muda sozinha conforme este campo.
@@ -32,6 +37,7 @@ export const site: Site = {
   instagram: '55.tech',
   availability: 'Atendimento de segunda a sexta-feira, para empresas no Brasil e no exterior.',
   ga4Id: '',
+  gtmId: 'GTM-MJJFFCH9',
   cloudflareAnalyticsToken: '',
 };
 

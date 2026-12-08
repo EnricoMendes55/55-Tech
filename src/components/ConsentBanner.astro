@@ -48,7 +48,7 @@ const { consent } = t.ui;
 
   const banner = document.querySelector<HTMLElement>('#consent-banner');
 
-  if (site.ga4Id && banner) {
+  if ((site.ga4Id || site.gtmId) && banner) {
     const previousChoice = readConsent();
     if (previousChoice === 'aceito') loadGA4();
     if (previousChoice === null) banner.hidden = false;

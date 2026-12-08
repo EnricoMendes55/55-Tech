@@ -27,6 +27,7 @@ const keepKeys = new Set([
   'email',
   'instagram',
   'ga4Id',
+  'gtmId',
   'cloudflareAnalyticsToken',
 ]);
 /** Nomes próprios, por caminho. */

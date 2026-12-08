@@ -1,0 +1,79 @@
+# Analytics e privacidade
+
+## O que está ligado
+
+| Ferramenta               | Identificador (`src/data/site.ts`) | Quando carrega                       |
+| ------------------------ | ---------------------------------- | ------------------------------------ |
+| Google Analytics 4       | `ga4Id` (`G-L0TLVZCEK0`)           | Só depois do aceite e só no domínio  |
+| Cloudflare Web Analytics | `cloudflareAnalyticsToken`         | oficial (`55techsolutions.com`, www) |
+
+- Sem aceite, nada é baixado nem enviado. Em `localhost` e previews, nada carrega mesmo com aceite.
+- O Google Tag Manager foi removido: o GA4 é carregado direto pelo código (uma só implementação).
+  O contêiner antigo pode ficar sem uso; **não** configurar o GA4 nele e no código ao mesmo tempo.
+- Cloudflare: o script entra pelo código. A injeção automática do painel (Real user monitoring)
+  continua desligada, senão o script fica duplicado e carrega sem consentimento.
+- Publicidade, remarketing e Google Signals ficam negados no código.
+- Os scripts são baixados depois que a página termina de carregar.
+
+## Consentimento
+
+- Banner com "Aceitar" e "Recusar" de mesmo peso visual; "Preferências de cookies" no rodapé reabre.
+- Escolha em `localStorage`, chave `consentimento-analytics` (`aceito`/`recusado`). Não renomear.
+- Recusar depois de aceitar apaga os cookies `_ga` e recarrega a página sem as ferramentas.
+
+## Eventos
+
+Cliques: `data-event="nome"` no elemento. Todo evento leva `page_path`, `site_language` e
+`display_currency`; os cliques levam `cta_position` (`header`, `mobile_menu`, `hero`, `content`,
+`footer`).
+
+| Evento                   | Quando                                          | Parâmetros próprios                          |
+| ------------------------ | ----------------------------------------------- | -------------------------------------------- |
+| `quote_request_click`    | Botão que leva ao formulário de orçamento       | `service_id` ou `plan_id`, quando há         |
+| `contact_form_submit`    | Formulário válido, ao abrir o WhatsApp          | `service_id` ou `plan_id`, `commercial_mode` |
+| `whatsapp_click`         | Link direto para o WhatsApp                     | —                                            |
+| `plan_interest`          | Botão de um plano                               | `plan_id`                                    |
+| `service_interest`       | Card de serviço                                 | `service_id`                                 |
+| `article_click`          | Card de artigo                                  | `article_id`                                 |
+| `article_cta_click`      | Próximos passos no fim de um artigo             | `article_id`                                 |
+| `instagram_click`        | Link para o Instagram                           | —                                            |
+| `linkedin_click`         | Link para o LinkedIn                            | —                                            |
+| `email_click`            | Link de e-mail (só se houver e-mail cadastrado) | —                                            |
+| `real_estate_nav_click`  | "Para imobiliárias" no cabeçalho e rodapé       | —                                            |
+| `real_estate_home_click` | Botão da seção de imobiliárias na home          | —                                            |
+
+Um clique no WhatsApp ou um envio do formulário é uma **intenção de contato**, não uma venda: o
+site não sabe se a mensagem foi enviada. Não há ligação com o CRM.
+
+## Dados pessoais
+
+Nunca enviar nome, telefone, e-mail, empresa, mensagem ou outro texto digitado. Os parâmetros saem
+só de valores definidos no próprio site. Ao abrir a página, o código tira da barra de endereços tudo
+que não seja `utm_*` ou `?servico=`, para um dado estranho na URL não ir junto.
+
+## Ajustes manuais no painel do GA4
+
+1. Fluxo de dados → Medição otimizada: desligar **Cliques de saída** (o link do WhatsApp leva a
+   mensagem na URL) e **Interações com formulários**.
+2. Manter o Google Signals desligado.
+3. Marcar como eventos principais `contact_form_submit` e `whatsapp_click` (`plan_interest` é
+   opcional).
+
+## Validar em produção (depois de publicar)
+
+1. Aba anônima, sem aceitar: no DevTools → Rede, nada de `googletagmanager`, `google-analytics` ou
+   `cloudflareinsights`.
+2. Aceitar: aparecem o `gtag/js` e o beacon da Cloudflare, uma vez cada.
+3. GA4 → Relatórios → Tempo real: clicar em um serviço, um plano e no WhatsApp e conferir os eventos
+   (podem levar alguns minutos).
+4. Conferir em `dl=` que a URL enviada não tem texto de mensagem.
+5. Recusar em "Preferências de cookies": os cookies `_ga` somem e não há novas requisições.
+6. Cloudflare → Web Analytics: visitas aparecendo (só de quem aceitou).
+
+## Limites
+
+- Os números contam só quem aceitou, e bloqueadores de anúncio reduzem ainda mais.
+- Quem já tinha aceitado o banner antigo (que citava só o Google Analytics) também passa a contar no
+  Cloudflare, que não usa cookies.
+- A política de privacidade descreve o funcionamento, mas **não passou por revisão jurídica**
+  (bases legais, prazos de retenção, transferência internacional).

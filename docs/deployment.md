@@ -95,11 +95,9 @@ também disparam um build, que publica o mesmo site.
 - Always Use HTTPS: HTTP → HTTPS com 301.
 - Speed → Real user monitoring: **Disable**. No plano gratuito, a Cloudflare liga sozinha o RUM
   em domínios novos com proxy e injeta nas páginas o script do Web Analytics
-  (`static.cloudflareinsights.com`), sem passar pelo código. Isso aconteceu na ativação do domínio
-  e foi desligado. Manter desligado: o analytics, quando aprovado, entra só pelo
-  `cloudflareAnalyticsToken` (Web Analytics → instalação por JS snippet), junto com a política.
-  Para conferir: o HTML servido a um navegador não pode conter `cloudflareinsights` com o token
-  vazio.
+  (`static.cloudflareinsights.com`), sem passar pelo código nem pelo consentimento. Isso aconteceu na ativação do domínio
+  e foi desligado. Manter desligado: o script entra só pelo `cloudflareAnalyticsToken`, depois do
+  aceite (ver `analytics.md`). Para conferir: o HTML servido não pode conter `cloudflareinsights`.
 - HSTS: ligado só depois de validar o HTTPS, sem `includeSubDomains` e sem preload, para não
   limitar subdomínios futuros (por exemplo, o do CRM). Para desligar o HTTPS algum dia, primeiro
   reduzir o `max-age` a 0 e esperar o prazo anterior.
@@ -145,3 +143,14 @@ verificada por um registro TXT que deve ficar no DNS).
 Os bloqueios gerais de robôs de IA da Cloudflare ficam desligados (padrão para domínios novos:
 "Allow"), e o robots.txt gerenciado não é usado: o robots.txt publicado é o do build. As
 proteções contra tráfego malicioso da Cloudflare continuam ativas.
+
+## Depois de publicar páginas novas
+
+1. Datas reais: preencher `publishedAt` dos artigos novos (ver `insights.md`).
+2. Search Console: reenviar o sitemap e pedir indexação das páginas principais novas.
+3. Bing Webmaster Tools: importar do Search Console ou enviar o mesmo sitemap.
+4. Validar o analytics (ver `analytics.md`) e testar uma URL de serviço no teste de dados
+   estruturados (https://validator.schema.org/).
+5. Acompanhar por mês, no Search Console: páginas indexadas, consultas, cliques e Core Web Vitals.
+   A indexação leva dias ou semanas e não há garantia de posição.
+6. Depois de criar ou renomear páginas, rodar o workflow do endereço antigo (acima).

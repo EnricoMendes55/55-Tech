@@ -42,17 +42,18 @@ contrato.
   `/contato/`.
 - `email`: vazio = não aparece no site.
 - `availability`: dias de atendimento e área de atuação, exibidos com os canais de contato.
-- `coverage` (exportação separada no mesmo arquivo): área de atuação. `label` aparece no rodapé
-  ("Atendimento no Brasil e no exterior.") e `area` vai para o `areaServed` dos dados
-  estruturados da organização.
-- `ga4Id`: vazio = sem analytics e sem banner de cookies. Preenchido, o banner aparece e o
-  Google Analytics só carrega depois que o visitante aceita.
-- `gtmId`: ID do contêiner do Google Tag Manager (`GTM-...`). Mesmo comportamento do `ga4Id`:
-  liga o banner e o GTM só carrega depois do aceite. As tags (GA4 etc.) são configuradas no
-  painel do GTM; o recusar continua bloqueando tudo.
-- `cloudflareAnalyticsToken`: vazio = sem Cloudflare Web Analytics. Preenchido (token do painel
-  da Cloudflare, instalação por JS snippet), o script entra em todas as páginas, sem cookies e sem
-  banner, e a política de privacidade passa a descrevê-lo. Ligar só com aprovação.
+- `coverage` (exportação separada no mesmo arquivo): `label` aparece no rodapé ("Atendimento 100%
+  online no Brasil e no exterior.").
+- `institution`: descrição oficial da empresa, usada nos dados estruturados.
+- `linkedin`: endereço da página da empresa (só o final da URL).
+- `ga4Id` e `cloudflareAnalyticsToken`: vazios, a ferramenta fica desligada; sem nenhum dos dois não
+  há banner. Ligar ou trocar só com aprovação, junto com a política de privacidade (`analytics.md`).
+
+**Títulos e descrições (SEO)** — páginas fixas em `src/data/pages.ts` (planos em `plans.ts`,
+imobiliárias em `realEstate.ts`); serviços e artigos nos campos `seoTitle` e `seoDescription` do
+Markdown. Sempre únicos e nos três idiomas.
+
+**Artigos (Insights 55)** — ver `insights.md`.
 
 **Formulário de orçamento** — rótulos, opções de prazo, orientações, nota, mensagens de erro e o
 formato da mensagem do WhatsApp em `src/data/contactForm.ts`. O limite do campo de necessidade
@@ -100,7 +101,8 @@ prazos internos e regras de contrato ficam na proposta e no contrato.
 
 **Perguntas frequentes (Contato)** — `src/data/faq.ts`: cada item tem `question` e `answer`. A
 seção `#perguntas-frequentes` de `/contato/` usa `<details>`/`<summary>` nativos: abre e fecha
-sem JavaScript e pelo teclado. Não há dados estruturados de FAQ.
+sem JavaScript e pelo teclado. Não há dados estruturados de FAQ. As perguntas de cada serviço ficam
+no campo `faq` do Markdown.
 
 **Equipe (Quem somos e home)** — `src/data/team.ts`. Só informações fornecidas e autorizadas
 pela empresa. A foto fica em `src/assets/team/<nome>.jpg` (quadrada, rosto centralizado, cerca de
@@ -226,7 +228,8 @@ Markdown (`lead`, `label` e `path`, caminho interno começando por `/`), exibido
 Exemplo em `sites-profissionais.md`.
 
 **Medir um clique** — adicione `data-event="event_name"` (snake_case, inglês) ao link ou botão.
-O evento só é enviado se o GA4 estiver ativo e o visitante tiver aceitado.
+O evento só é enviado se o GA4 estiver ativo e o visitante tiver aceitado. Acrescente o nome à
+tabela de `analytics.md`.
 
 **Trocar as logos** — há duas, em `src/assets/brand/`, cópias sem edição dos arquivos oficiais
 (PNG com fundo transparente). Substitua mantendo os nomes.

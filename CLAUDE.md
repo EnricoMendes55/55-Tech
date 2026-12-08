@@ -3,7 +3,8 @@
 Site institucional da 55 Tech: Astro + TypeScript + Tailwind CSS, gerado como site estático
 e publicado na Cloudflare (Workers com arquivos estáticos) em https://55techsolutions.com/
 (todo push na `main` publica).
-Documentação detalhada em `docs/`: architecture.md, maintenance.md, deployment.md.
+Documentação detalhada em `docs/`: architecture.md, maintenance.md, deployment.md,
+analytics.md, insights.md.
 
 ## Idioma
 
@@ -63,9 +64,10 @@ Documentação detalhada em `docs/`: architecture.md, maintenance.md, deployment
 
 ## Analytics e privacidade
 
-- Nada de rastreamento sem consentimento: GA4 só carrega com `ga4Id` preenchido + aceite.
-- Cloudflare Web Analytics (sem cookies) só com `cloudflareAnalyticsToken` preenchido, com
-  aprovação; a política de privacidade acompanha os dois campos.
+- Nada de rastreamento sem consentimento: GA4 (`ga4Id`) e Cloudflare Web Analytics
+  (`cloudflareAnalyticsToken`) só carregam depois do aceite e no domínio oficial.
+- Sem dados pessoais ou texto digitado nos eventos. Mudanças nas ferramentas só com aprovação,
+  junto com a política de privacidade (`docs/analytics.md`).
 - Eventos de clique pelo atributo `data-event="event_name"` (snake_case, em inglês).
 
 ## Conteúdo

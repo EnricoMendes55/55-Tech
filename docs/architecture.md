@@ -52,6 +52,7 @@ src/
     faq.ts              Perguntas frequentes (/contato/#perguntas-frequentes)
     realEstate.ts       Oferta para imobiliárias: textos de /imobiliarias/, da seção da home
                         (#imobiliarias), da demonstração conceitual e a mensagem do WhatsApp
+    pages.ts            Títulos, descrições e textos das páginas (SEO nos três idiomas)
     pricing.ts          Todos os valores: projeto avulso, mensalidade por serviço e planos
     plans.ts            Planos mensais (home e /planos/) e avisos exibidos junto dos preços
   layouts/
@@ -83,7 +84,7 @@ src/
     Faq                             Perguntas frequentes com <details>/<summary> (#perguntas-frequentes);
                                     aceita outras perguntas por props (usado em /imobiliarias/)
   scripts/              Rodam no navegador
-    analytics.ts        Consentimento e GA4
+    analytics.ts        Consentimento, GA4, Cloudflare Web Analytics e eventos
     quoteMessage.ts     buildQuoteMessage(): texto do pedido de orçamento para o WhatsApp
     needCounter.ts      Contador de caracteres do campo de necessidade (build e navegador)
     motion/             Camada de movimento (Fase 5.3): config.ts (chaves e valores), index.ts
@@ -93,6 +94,8 @@ src/
     contact.ts          Pedido de orçamento (quoteRequest, getQuoteHref) e contato direto
                         (getDirectContact, getContactAbout, getContactWithMessage) por WhatsApp/Instagram
     pages.ts            getPageName(): nome da página citado na mensagem do WhatsApp
+    articles.ts         Artigos do Insights 55 (listagem, endereços, tempo de leitura)
+    structuredData.ts   Nós Schema.org (empresa, site, página, ofertas)
     services.ts         getServices(), getAuditOffer(), getCombinedServices() e servicePath()
   pages/                Cada arquivo vira uma rota
     index.astro         Página inicial: só monta as seções
@@ -102,6 +105,7 @@ src/
     contato.astro       /contato/
     imobiliarias.astro  /imobiliarias/: oferta especializada para imobiliárias (landing page)
     planos.astro        /planos/: tecnologia por assinatura (planos, comparação e perguntas)
+    insights/           /insights/ e /insights/<artigo>/ (ver insights.md)
     privacidade.astro   Política de privacidade
     404.astro           Página não encontrada (noindex)
     robots.txt.ts       Gera o robots.txt apontando para o sitemap
@@ -112,7 +116,7 @@ src/
 
 `src/content/` e `src/data/` → componentes → páginas (`src/pages/`) → HTML estático em `dist/`.
 
-- **Texto longo com corpo** (páginas de serviço; no futuro, artigos e cases) fica em
+- **Texto longo com corpo** (páginas de serviço e artigos; no futuro, cases) fica em
   `src/content/`, em Markdown, validado pelos schemas de `src/content.config.ts`. Um campo
   faltando ou errado faz o build falhar com a mensagem do problema.
 - **Dados curtos** (menu, contatos, etapas, diferenciais) ficam em `src/data/*.ts`.
@@ -198,7 +202,8 @@ src/
   As opções estão em dois grupos, planos (`?servico=plano-essential`, `plano-growth`,
   `plano-prime`) e serviços. No formulário completo há um campo opcional "Como pretende
   contratar?" (avulso, mensal ou não sei), que some quando um plano é escolhido.
-- `ConsentBanner.astro` + `scripts/analytics.ts`: banner de consentimento e carregamento do GA4.
+- `ConsentBanner.astro` + `scripts/analytics.ts`: consentimento, GA4, Cloudflare e eventos
+  (ver `analytics.md`).
 - `layout/BrandIntroScript.astro`: script em linha no `<head>` que decide se mostra a abertura
   da marca (`layout/BrandIntro.astro`, só a marcação) e a encerra por interação; ver "Movimento".
 - `layout/MotionScript.astro` + `scripts/motion/`: entradas na rolagem; ver "Movimento".
@@ -220,17 +225,17 @@ src/
   `astro.config.mjs`, sem `base`). Canonical, Open Graph, sitemap, robots.txt e JSON-LD derivam
   de `site`; todo link interno passa por `url()`. O endereço antigo (`github.io/55-Tech`) só
   encaminha para o novo (ver `deployment.md`).
-- **Estatísticas sem cookies.** O Cloudflare Web Analytics só é carregado com
-  `cloudflareAnalyticsToken` preenchido em `site.ts`; a política de privacidade muda junto. A
-  injeção automática da Cloudflare (Speed → Real user monitoring) fica desligada no painel.
-- **Consentimento.** O GA4 e o Google Tag Manager só carregam com `ga4Id`/`gtmId` preenchido em `site.ts` **e** aceite do visitante.
-  A escolha fica no `localStorage` na chave `consentimento-analytics` (valores `aceito`/`recusado`).
-  Essa chave é dado persistido no navegador dos visitantes e não deve ser renomeada.
-- **Eventos.** Cliques são medidos por `data-event="event_name"` (delegação em `ConsentBanner.astro`).
-  Eventos atuais: `quote_request_click` (botões que levam ao formulário de orçamento),
-  `whatsapp_click`, `instagram_click`, `email_click`, `contact_form_submit`,
-  `real_estate_nav_click` ("Para imobiliárias" no cabeçalho e no rodapé) e
-  `real_estate_home_click` (botão da seção da home).
+- **Analytics com consentimento.** GA4 (direto, sem Google Tag Manager) e Cloudflare Web Analytics
+  só carregam com o identificador preenchido em `site.ts`, aceite do visitante e no domínio oficial.
+  Eventos por `data-event="event_name"`, sem dados pessoais. Detalhes em `analytics.md`.
+- **SEO e dados estruturados.** Cada página passa `title` e `description` próprios ao `BaseLayout`
+  (nos três idiomas), que monta canonical, `hreflang`, Open Graph e **um único** JSON-LD `@graph`:
+  `OnlineBusiness` (`/#organization`, o mesmo em todos os idiomas), `WebSite`, a `WebPage` (ou
+  `AboutPage`, `ContactPage`, `CollectionPage`) e o que a página acrescentar: `Service` com preços
+  iniciais (`minPrice`), `OfferCatalog`, `BlogPosting`, `ItemList` e `BreadcrumbList`. Os nós ficam
+  em `src/utils/structuredData.ts`. Não usar `Product`, `Review` ou `AggregateRating`, nem
+  cidade, endereço ou dados societários não confirmados. Dados estruturados não garantem destaque
+  no Google.
 - **Contato.** A ação principal é "Solicitar orçamento", que leva ao formulário: `#contato` na
   home e `/contato/#formulario` nas demais páginas, com `?servico=` nas páginas de serviço e no
   bloco da Auditoria. "Falar no WhatsApp" é a alternativa direta, com a página de origem na
@@ -249,7 +254,7 @@ src/
   `demoDisclaimer` (`realEstate.ts`), não tem links, botões nem formulários funcionais e é uma
   imagem só para leitores de tela (`role="img"` com descrição). Os botões de WhatsApp da página
   usam a mensagem `realEstateWhatsAppMessage`; o formulário é o de sempre e cita
-  "página: Imobiliárias". A página declara JSON-LD `Service` (público: imobiliárias) e usa a
+  "página: Imobiliárias". A página declara um `Service` no JSON-LD (público: imobiliárias) e usa a
   imagem de compartilhamento própria (`ogImage` do `BaseLayout`; as demais páginas seguem com
   `og.png`).
 - **Link contextual em serviços.** O campo opcional `relatedLink` (`lead`, `label`, `path`) de
@@ -257,8 +262,6 @@ src/
   Hoje só Sites Profissionais o usa, apontando para `/imobiliarias/`.
 - **404** tem `noindex` e não declara canonical.
 - **Páginas internas** têm trilha de navegação (`Breadcrumbs`, com JSON-LD BreadcrumbList).
-  As de serviço também declaram JSON-LD `Service` pelo `structuredData` do `BaseLayout`.
-  O `Organization` de todas as páginas declara `areaServed` (país em `coverage`, de `site.ts`).
 - **Cards de serviço** são inteiramente clicáveis: o link fica no título e um pseudo-elemento
   cobre o card, mantendo um único link por card para leitores de tela.
 - **URLs e âncoras públicas em português** (`/privacidade/`, `#servicos`, `#contato`...),
@@ -381,8 +384,8 @@ Ajustes e manutenção em `maintenance.md` ("Movimento").
 
 Planejada para as próximas fases, sujeita a aprovação a cada etapa:
 
-- `src/content/` + `src/content.config.ts` (Content Collections) para blog, cases e páginas de serviço.
-- Páginas: `/cases/` e `/blog/`, quando houver conteúdo real (clientes, artigos).
+- `src/content/` + `src/content.config.ts` (Content Collections) para cases.
+- Página `/cases/`, quando houver conteúdo real de clientes.
 
 ## Idiomas e moedas (Fase 6)
 

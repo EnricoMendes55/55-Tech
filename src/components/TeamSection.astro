@@ -1,5 +1,5 @@
 ---
-// Seção Equipe de /quem-somos/: um card por pessoa, com as iniciais no lugar da foto.
+// Seção Equipe de /quem-somos/: um card por pessoa, com a foto ou as iniciais.
 // Os dados ficam em src/data/team.ts.
 import Section from './layout/Section.astro';
 import Card from './ui/Card.astro';
@@ -18,7 +18,7 @@ const { team, teamSection } = useContent(Astro.url).t;
   >
     {team.map((member) => (
       <Card as="li" class="flex flex-col p-7 sm:p-8">
-        <TeamAvatar initials={member.initials} size="lg" />
+        <TeamAvatar initials={member.initials} photo={member.photo} size="lg" />
         <h3 class="mt-6 font-display text-xl font-bold">{member.name}</h3>
         <p class="mt-1.5 font-mono text-xs tracking-widest text-lavender uppercase">
           {member.role}

@@ -5,6 +5,8 @@ interface TeamMember {
   name: string;
   /** Iniciais exibidas no lugar da foto, enquanto não houver fotografia real. */
   initials: string;
+  /** Foto real: nome do arquivo em src/assets/team/, sem a extensão. */
+  photo?: string;
   role: string;
   description: string;
   /** false: os dados ficam guardados, mas a pessoa não aparece no site. */
@@ -34,6 +36,7 @@ export const members: TeamMember[] = [
   {
     name: 'Enrico Mendes',
     initials: 'EM',
+    photo: 'enrico',
     role: 'CEO · Produto e Tecnologia',
     description:
       'Responsável pela direção de produto e tecnologia, desenvolvimento, qualidade e entrega das soluções.',

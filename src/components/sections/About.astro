@@ -24,7 +24,7 @@ const { about } = t.pages.homeSections;
       <ul class="mt-5 space-y-4">
         {team.map((member) => (
           <li class="flex items-center gap-4">
-            <TeamAvatar initials={member.initials} />
+            <TeamAvatar initials={member.initials} photo={member.photo} />
             <span>
               <span class="block font-bold text-ice">{member.name}</span>
               <span class="mt-0.5 block font-mono text-xs tracking-widest text-lavender uppercase">

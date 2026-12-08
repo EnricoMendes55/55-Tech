@@ -1,26 +1,41 @@
 ---
-// Avatar com as iniciais (enquanto não houver fotografia real), com anel em gradiente.
+// Foto da pessoa (src/assets/team/) ou, enquanto não houver, as iniciais, com anel em gradiente.
+// Decorativo: o nome aparece sempre ao lado ou logo abaixo.
+import { Image } from 'astro:assets';
+
 interface Props {
   initials: string;
+  photo?: string;
   size?: 'md' | 'lg';
 }
 
-const { initials, size = 'md' } = Astro.props;
+const { initials, photo, size = 'md' } = Astro.props;
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/team/*.jpg', {
+  eager: true,
+});
+const image = photo ? photos[`../assets/team/${photo}.jpg`]?.default : undefined;
+// Um nome sem arquivo interrompe o build, em vez de sumir com a foto sem aviso.
+if (photo && !image) throw new Error(`Foto não encontrada: src/assets/team/${photo}.jpg`);
 ---
 
 <span
   class:list={[
     'bg-brand-gradient flex shrink-0 items-center justify-center rounded-full p-0.5',
-    size === 'lg' ? 'size-18' : 'size-12',
+    size === 'lg' ? 'size-32' : 'size-14',
   ]}
   aria-hidden="true"
 >
   <span
     class:list={[
-      'flex size-full items-center justify-center rounded-full bg-deep-black font-display font-bold text-ice',
-      size === 'lg' ? 'text-xl' : 'text-sm',
+      'flex size-full items-center justify-center overflow-hidden rounded-full bg-deep-black font-display font-bold text-ice',
+      size === 'lg' ? 'text-2xl' : 'text-sm',
     ]}
   >
-    {initials}
+    {image ? (
+      <Image src={image} alt="" width={size === 'lg' ? 256 : 112} class="size-full object-cover" />
+    ) : (
+      initials
+    )}
   </span>
 </span>

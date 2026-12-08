@@ -87,7 +87,9 @@ seção `#perguntas-frequentes` de `/contato/` usa `<details>`/`<summary>` nativ
 sem JavaScript e pelo teclado. Não há dados estruturados de FAQ.
 
 **Equipe (Quem somos e home)** — `src/data/team.ts`. Só informações fornecidas e autorizadas
-pela empresa. Enquanto não houver fotos, o card mostra as iniciais (campo `initials`). A mesma
+pela empresa. A foto fica em `src/assets/team/<nome>.jpg` (quadrada, rosto centralizado, cerca de
+780 px, sem dados de localização) e é ligada pelo campo `photo`; sem ela, o card mostra as
+iniciais (`initials`). A mesma
 lista alimenta a seção `#equipe` de `/quem-somos/` (nome, cargo e descrição) e a prévia da seção
 Sobre da home (só nome e cargo, com o link "Conheça a equipe →", em `teamPreview`). Os nomes da
 equipe citados nas etapas de `/contato/` ficam em `src/data/process.ts`: ao mudar um nome ou

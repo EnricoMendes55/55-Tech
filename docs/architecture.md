@@ -223,7 +223,7 @@ src/
 - **Estatísticas sem cookies.** O Cloudflare Web Analytics só é carregado com
   `cloudflareAnalyticsToken` preenchido em `site.ts`; a política de privacidade muda junto. A
   injeção automática da Cloudflare (Speed → Real user monitoring) fica desligada no painel.
-- **Consentimento.** O GA4 só carrega com `ga4Id` preenchido em `site.ts` **e** aceite do visitante.
+- **Consentimento.** O GA4 e o Google Tag Manager só carregam com `ga4Id`/`gtmId` preenchido em `site.ts` **e** aceite do visitante.
   A escolha fica no `localStorage` na chave `consentimento-analytics` (valores `aceito`/`recusado`).
   Essa chave é dado persistido no navegador dos visitantes e não deve ser renomeada.
 - **Eventos.** Cliques são medidos por `data-event="event_name"` (delegação em `ConsentBanner.astro`).

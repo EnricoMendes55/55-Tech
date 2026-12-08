@@ -47,6 +47,9 @@ contrato.
   estruturados da organização.
 - `ga4Id`: vazio = sem analytics e sem banner de cookies. Preenchido, o banner aparece e o
   Google Analytics só carrega depois que o visitante aceita.
+- `gtmId`: ID do contêiner do Google Tag Manager (`GTM-...`). Mesmo comportamento do `ga4Id`:
+  liga o banner e o GTM só carrega depois do aceite. As tags (GA4 etc.) são configuradas no
+  painel do GTM; o recusar continua bloqueando tudo.
 - `cloudflareAnalyticsToken`: vazio = sem Cloudflare Web Analytics. Preenchido (token do painel
   da Cloudflare, instalação por JS snippet), o script entra em todas as páginas, sem cookies e sem
   banner, e a política de privacidade passa a descrevê-lo. Ligar só com aprovação.

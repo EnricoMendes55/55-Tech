@@ -6,6 +6,7 @@ seoDescription: 'Compare site por assinatura e projeto avulso: investimento, imp
 summary: 'As duas formas funcionam. A diferença está em quem cuida do site depois e em como o investimento se distribui.'
 category: 'Contratação'
 icon: 'repeat'
+publishedAt: 2026-12-08
 prices: ['sites-profissionais']
 showPlans: true
 next:

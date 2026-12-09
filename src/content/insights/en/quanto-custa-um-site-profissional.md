@@ -6,6 +6,7 @@ seoDescription: 'What drives website pricing: pages, design, features, hosting, 
 summary: 'The price depends on what the website has to do. See what weighs on a quote and how to compare proposals fairly.'
 category: 'Investment'
 icon: 'globe'
+publishedAt: 2026-12-08
 prices: ['landing-pages', 'sites-profissionais']
 next:
   - { label: 'See professional websites', path: '/servicos/sites-profissionais/' }

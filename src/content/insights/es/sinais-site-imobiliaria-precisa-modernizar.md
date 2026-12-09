@@ -6,6 +6,7 @@ seoDescription: 'Móvil, velocidad, diseño, datos de las propiedades, contacto,
 summary: 'Una guía práctica para evaluar el sitio actual, con pruebas que usted mismo puede hacer en pocos minutos.'
 category: 'Inmobiliarias'
 icon: 'house'
+publishedAt: 2026-12-08
 next:
   - { label: 'Soluciones para inmobiliarias', path: '/imobiliarias/' }
   - { label: 'Auditoría Digital 55', path: '/servicos/auditoria-digital-55/' }

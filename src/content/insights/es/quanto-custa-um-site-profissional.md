@@ -6,6 +6,7 @@ seoDescription: 'Qué define el precio de un sitio web: páginas, diseño, funci
 summary: 'El precio depende de lo que el sitio tiene que hacer. Vea qué pesa en un presupuesto y cómo comparar propuestas sin engañarse.'
 category: 'Inversión'
 icon: 'globe'
+publishedAt: 2026-12-08
 prices: ['landing-pages', 'sites-profissionais']
 next:
   - { label: 'Ver sitios web profesionales', path: '/servicos/sites-profissionais/' }

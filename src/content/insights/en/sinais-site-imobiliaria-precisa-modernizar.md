@@ -6,6 +6,7 @@ seoDescription: 'Mobile, speed, design, listing details, contact, search and mai
 summary: 'A practical walkthrough to assess your current website, with tests you can run yourself in a few minutes.'
 category: 'Real estate'
 icon: 'house'
+publishedAt: 2026-12-08
 next:
   - { label: 'Real estate solutions', path: '/imobiliarias/' }
   - { label: 'Digital Audit 55', path: '/servicos/auditoria-digital-55/' }

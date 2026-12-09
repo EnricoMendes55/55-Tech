@@ -6,6 +6,7 @@ seoDescription: 'Entenda o que define o preço de um site: páginas, design, fun
 summary: 'O preço depende do que o site precisa fazer. Veja o que pesa no orçamento e como comparar propostas sem se enganar.'
 category: 'Investimento'
 icon: 'globe'
+publishedAt: 2026-12-08
 prices: ['landing-pages', 'sites-profissionais']
 next:
   - { label: 'Ver sites profissionais', path: '/servicos/sites-profissionais/' }

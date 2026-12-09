@@ -6,6 +6,7 @@ seoDescription: 'Compare a website subscription with a one-off project: investme
 summary: 'Both work. The difference is who looks after the website afterwards and how the investment is spread.'
 category: 'Hiring'
 icon: 'repeat'
+publishedAt: 2026-12-08
 prices: ['sites-profissionais']
 showPlans: true
 next:

@@ -6,6 +6,7 @@ seoDescription: 'Celular, velocidade, design, informações dos imóveis, contat
 summary: 'Um roteiro prático para avaliar o site atual, com testes que você mesmo pode fazer em poucos minutos.'
 category: 'Imobiliárias'
 icon: 'house'
+publishedAt: 2026-12-08
 next:
   - { label: 'Soluções para imobiliárias', path: '/imobiliarias/' }
   - { label: 'Auditoria Digital 55', path: '/servicos/auditoria-digital-55/' }

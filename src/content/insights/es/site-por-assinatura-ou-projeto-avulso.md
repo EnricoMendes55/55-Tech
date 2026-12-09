@@ -6,6 +6,7 @@ seoDescription: 'Compare web por suscripción y proyecto puntual: inversión, im
 summary: 'Las dos formas funcionan. La diferencia está en quién cuida el sitio después y en cómo se reparte la inversión.'
 category: 'Contratación'
 icon: 'repeat'
+publishedAt: 2026-12-08
 prices: ['sites-profissionais']
 showPlans: true
 next:

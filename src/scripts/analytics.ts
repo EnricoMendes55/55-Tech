@@ -14,20 +14,45 @@ declare global {
 // Não renomear: mudar faria a escolha já feita ser esquecida (ver CLAUDE.md, "Dados persistidos").
 export type ConsentChoice = 'aceito' | 'recusado';
 const STORAGE_KEY = 'consentimento-analytics';
+// Versão do aviso a que o aceite se refere. Um "aceito" sem esta versão (dado pelo aviso antigo, que
+// não citava a Cloudflare) não vale. Subir o número obriga todos a aceitar de novo.
+const VERSION_KEY = 'consentimento-analytics-versao';
+const CONSENT_VERSION = '2';
 const productionHosts = ['55techsolutions.com', 'www.55techsolutions.com'];
 // Campanha (utm_*) e identificadores de clique do Google, usados pelo GA4 para saber a origem.
 const campaignParam = /^(utm_[a-z_]+|gclid|gbraid|wbraid|dclid)$/;
-// E-mail ou telefone formatado num valor de campanha. Número puro passa: IDs de anúncio são assim.
+// E-mail ou telefone formatado num valor de campanha.
 const personalValue = /@|(\+|\()\s?\d[\d\s().-]{7,}|\d{2}[\s.-]\d{4,5}[\s.-]\d{4}/;
+// Celular brasileiro sem formatação (DDD + 9 + 8 dígitos, com ou sem 55), sozinho ou dentro do
+// texto. Fixos sem formatação ficam de fora: confundem-se com IDs numéricos de anúncio.
+const bareMobile =
+  /(^|\D)(55)?(1[1-9]|2[12478]|3[1-578]|4[1-9]|5[1345]|6[1-9]|7[13457-9]|8[1-9]|9[1-9])9\d{8}(?!\d)/;
 const measurementHosts =
   /(^|\.)(google-analytics\.com|analytics\.google\.com|cloudflareinsights\.com|doubleclick\.net|google\.com(\.br)?)$/;
 let loaded = false;
 let sessionChoice: ConsentChoice | null = null;
 
+/** Aceite dado pelo aviso antigo não vale: apaga o que ficou e não liga nada com base nele. */
+export function migrateConsent(): void {
+  try {
+    if (
+      localStorage.getItem(STORAGE_KEY) === 'aceito' &&
+      localStorage.getItem(VERSION_KEY) !== CONSENT_VERSION
+    ) {
+      localStorage.removeItem(STORAGE_KEY);
+      deleteGA4Cookies();
+    }
+  } catch {
+    // Sem acesso ao armazenamento: não há aceite antigo a migrar.
+  }
+}
+
 export function readConsent(): ConsentChoice | null {
   try {
     const value = localStorage.getItem(STORAGE_KEY);
-    return value === 'aceito' || value === 'recusado' ? value : sessionChoice;
+    if (value === 'recusado') return value;
+    if (value === 'aceito' && localStorage.getItem(VERSION_KEY) === CONSENT_VERSION) return value;
+    return sessionChoice;
   } catch {
     return sessionChoice;
   }
@@ -36,10 +61,25 @@ export function readConsent(): ConsentChoice | null {
 export function saveConsent(choice: ConsentChoice): void {
   sessionChoice = choice;
   try {
+    // A versão vem antes: outras abas leem os dois valores ao notar a mudança da escolha.
+    localStorage.setItem(VERSION_KEY, CONSENT_VERSION);
     localStorage.setItem(STORAGE_KEY, choice);
   } catch {
     // Sem acesso ao armazenamento (navegação privada): a escolha vale só para esta visita.
   }
+}
+
+/** Fica só o que serve para saber a origem da visita: campanha, `?servico=` do site. */
+function keepParams(params: URLSearchParams): URLSearchParams {
+  const kept = new URLSearchParams();
+  params.forEach((value, name) => {
+    const service = name === 'servico' && /^(?!.*\d{4})[a-z][a-z0-9-]{0,59}$/.test(value);
+    // Os identificadores do Google são alfanuméricos: só campanha (utm_*) passa pelo teste de celular.
+    const personal =
+      personalValue.test(value) || (name.startsWith('utm_') && bareMobile.test(value));
+    if (service || (campaignParam.test(name) && !personal)) kept.append(name, value);
+  });
+  return kept;
 }
 
 /**
@@ -49,18 +89,31 @@ export function saveConsent(choice: ConsentChoice): void {
  */
 export function cleanAddressBar(): void {
   const address = new URL(location.href);
-  const kept = new URLSearchParams();
-  address.searchParams.forEach((value, name) => {
-    const service = name === 'servico' && /^(?!.*\d{4})[a-z][a-z0-9-]{0,59}$/.test(value);
-    if (service || (campaignParam.test(name) && !personalValue.test(value))) {
-      kept.append(name, value);
-    }
-  });
+  const kept = keepParams(address.searchParams);
   const query = kept.size ? `?${kept}` : '';
   const hash = /^#[\w-]{1,80}$/.test(address.hash) ? address.hash : '';
   if (query !== address.search || hash !== address.hash) {
     history.replaceState(history.state, '', `${address.pathname}${query}${hash}`);
   }
+}
+
+/**
+ * Página de origem que as ferramentas enxergam. De outro site, só o endereço dele (o que o
+ * navegador já entrega por padrão, e que um site de origem pode ampliar). Do próprio site, o
+ * caminho com a mesma limpeza da barra de endereços.
+ */
+function sanitizeReferrer(): void {
+  let safe = '';
+  try {
+    const ref = new URL(document.referrer);
+    const base = ref.origin === 'null' ? `${ref.protocol}//${ref.host}` : ref.origin;
+    safe = ref.origin === location.origin ? `${base}${ref.pathname}` : `${base}/`;
+    const kept = ref.origin === location.origin ? keepParams(ref.searchParams) : null;
+    if (kept?.size) safe += `?${kept}`;
+  } catch {
+    // Sem página de origem (acesso direto): continua vazio.
+  }
+  Object.defineProperty(document, 'referrer', { get: () => safe, configurable: true });
 }
 
 const refused = () => readConsent() !== 'aceito';
@@ -136,6 +189,7 @@ function loadGA4(): void {
 export function loadAnalytics(): void {
   if (loaded || !hasAnalytics || !productionHosts.includes(location.hostname)) return;
   loaded = true;
+  sanitizeReferrer();
   guardSending();
   // Escolha mudada em outra aba, ou página restaurada pelo "voltar".
   window.addEventListener('storage', (event) => {

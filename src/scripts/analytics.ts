@@ -15,7 +15,12 @@ declare global {
 export type ConsentChoice = 'aceito' | 'recusado';
 const STORAGE_KEY = 'consentimento-analytics';
 const productionHosts = ['55techsolutions.com', 'www.55techsolutions.com'];
-const campaignParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+// Campanha (utm_*) e identificadores de clique do Google, usados pelo GA4 para saber a origem.
+const campaignParam = /^(utm_[a-z_]+|gclid|gbraid|wbraid|dclid)$/;
+// E-mail ou telefone formatado num valor de campanha. Número puro passa: IDs de anúncio são assim.
+const personalValue = /@|(\+|\()\s?\d[\d\s().-]{7,}|\d{2}[\s.-]\d{4,5}[\s.-]\d{4}/;
+const measurementHosts =
+  /(^|\.)(google-analytics\.com|analytics\.google\.com|cloudflareinsights\.com|doubleclick\.net|google\.com(\.br)?)$/;
 let loaded = false;
 let sessionChoice: ConsentChoice | null = null;
 
@@ -38,21 +43,56 @@ export function saveConsent(choice: ConsentChoice): void {
 }
 
 /**
- * Tira da barra de endereços tudo que não seja campanha ou o `?servico=` do próprio site. As
+ * Deixa na barra de endereços só a campanha, o `?servico=` do próprio site e âncoras simples. As
  * ferramentas leem o endereço (e a página de origem) direto do navegador, então a limpeza vale já
- * na abertura de cada página: assim um parâmetro estranho não vai junto nem como origem.
+ * na abertura de cada página.
  */
 export function cleanAddressBar(): void {
   const address = new URL(location.href);
   const kept = new URLSearchParams();
   address.searchParams.forEach((value, name) => {
-    const own = name === 'servico' && /^[a-z0-9-]{1,60}$/.test(value);
-    if (own || campaignParams.includes(name)) kept.append(name, value);
+    const service = name === 'servico' && /^(?!.*\d{4})[a-z][a-z0-9-]{0,59}$/.test(value);
+    if (service || (campaignParam.test(name) && !personalValue.test(value))) {
+      kept.append(name, value);
+    }
   });
   const query = kept.size ? `?${kept}` : '';
-  if (query !== address.search) {
-    history.replaceState(history.state, '', `${address.pathname}${query}${address.hash}`);
+  const hash = /^#[\w-]{1,80}$/.test(address.hash) ? address.hash : '';
+  if (query !== address.search || hash !== address.hash) {
+    history.replaceState(history.state, '', `${address.pathname}${query}${hash}`);
   }
+}
+
+const refused = () => readConsent() !== 'aceito';
+
+/**
+ * Barreira instalada antes dos scripts de medição: sem aceite no momento do envio, nada sai. Cobre
+ * o que eles mandam ao sair da página, outras abas abertas e páginas restauradas pelo "voltar".
+ */
+function guardSending(): void {
+  const stop = (url: string | URL) =>
+    refused() && measurementHosts.test(new URL(url, location.href).hostname);
+
+  const sendBeacon = navigator.sendBeacon.bind(navigator);
+  navigator.sendBeacon = (url, data) => stop(url) || sendBeacon(url, data);
+
+  const originalFetch = window.fetch.bind(window);
+  window.fetch = (input, init) =>
+    stop(input instanceof Request ? input.url : input)
+      ? Promise.resolve(new Response(null, { status: 204 }))
+      : originalFetch(input, init);
+
+  const blockedRequests = new WeakSet<XMLHttpRequest>();
+  const { open, send } = XMLHttpRequest.prototype;
+  XMLHttpRequest.prototype.open = function (this: XMLHttpRequest, ...args: unknown[]) {
+    if (measurementHosts.test(new URL(args[1] as string, location.href).hostname)) {
+      blockedRequests.add(this);
+    }
+    return open.apply(this, args as Parameters<typeof open>);
+  } as typeof open;
+  XMLHttpRequest.prototype.send = function (this: XMLHttpRequest, body) {
+    if (!(refused() && blockedRequests.has(this))) send.call(this, body);
+  };
 }
 
 /**
@@ -96,6 +136,14 @@ function loadGA4(): void {
 export function loadAnalytics(): void {
   if (loaded || !hasAnalytics || !productionHosts.includes(location.hostname)) return;
   loaded = true;
+  guardSending();
+  // Escolha mudada em outra aba, ou página restaurada pelo "voltar".
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY || event.key === null) syncConsent();
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) syncConsent();
+  });
   if (site.ga4Id) loadGA4();
   if (site.cloudflareAnalyticsToken) {
     addScript('https://static.cloudflareinsights.com/beacon.min.js', {
@@ -105,8 +153,11 @@ export function loadAnalytics(): void {
   }
 }
 
-/** Recusa depois de um aceite: apaga os cookies do GA4 e recarrega sem as ferramentas. */
-export function revokeAnalytics(): void {
+function setGA4Disabled(disabled: boolean): void {
+  (window as unknown as Record<string, boolean>)[`ga-disable-${site.ga4Id}`] = disabled;
+}
+
+function deleteGA4Cookies(): void {
   for (const pair of document.cookie.split(';')) {
     const name = pair.split('=')[0].trim();
     if (name !== '_ga' && !name.startsWith('_ga_')) continue;
@@ -114,9 +165,25 @@ export function revokeAnalytics(): void {
       document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
     }
   }
-  if (!loaded) return;
-  (window as unknown as Record<string, boolean>)[`ga-disable-${site.ga4Id}`] = true;
-  location.reload();
+}
+
+/** Aplica a escolha atual sem recarregar, para não apagar o que a pessoa estiver digitando. */
+function syncConsent(): void {
+  setGA4Disabled(refused());
+  if (refused()) deleteGA4Cookies();
+}
+
+/** Recusa depois de um aceite: apaga os cookies do GA4 e recarrega sem as ferramentas. */
+export function revokeAnalytics(): void {
+  setGA4Disabled(true);
+  deleteGA4Cookies();
+  if (loaded) location.reload();
+}
+
+/** Aceite dado de novo numa página que já tinha carregado as ferramentas. */
+export function resumeAnalytics(): void {
+  setGA4Disabled(false);
+  loadAnalytics();
 }
 
 export type EventParams = Partial<
@@ -125,7 +192,7 @@ export type EventParams = Partial<
 
 /** Envia um evento ao GA4. Não faz nada se o analytics não estiver carregado. */
 export function trackEvent(name: string, params: EventParams = {}): void {
-  if (!loaded || !site.ga4Id) return;
+  if (!loaded || !site.ga4Id || refused()) return;
   window.gtag('event', name, {
     ...params,
     page_path: location.pathname,

@@ -49,6 +49,7 @@ const { consent } = t.ui;
     initClickTracking,
     loadAnalytics,
     readConsent,
+    resumeAnalytics,
     revokeAnalytics,
     saveConsent,
   } from '../scripts/analytics';
@@ -66,7 +67,7 @@ const { consent } = t.ui;
         const accepted = button.dataset.consent === 'aceito';
         saveConsent(accepted ? 'aceito' : 'recusado');
         banner.hidden = true;
-        if (accepted) loadAnalytics();
+        if (accepted) resumeAnalytics();
         else revokeAnalytics();
       });
     });

@@ -129,17 +129,17 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     title: 'Privacy policy',
     collectsTitle: 'What this website collects',
     collects:
-      'This website has no sign-up, uses no advertising cookies and does not store the messages you write. The technical data handled by hosting and usage statistics is described below.',
+      'This website has no sign-up, uses no advertising cookies and does not keep the messages you write in the form: what happens to them is described under "Contact form". The technical data handled by hosting and usage statistics is described below.',
     currencyTitle: 'Price currency',
     currency:
-      'When you choose the currency for prices, that choice is saved only in your browser. It is not sent to 55 Tech, except inside the quote message that you yourself send through WhatsApp. If you accept usage statistics, the displayed currency goes along with click events.',
+      'When you choose the currency for prices, that choice is saved in your browser and is not sent to the website’s server. If you accept usage statistics, the currency that was on screen is recorded along with click events. If you ask for a quote, it may also appear in the message you yourself send through WhatsApp.',
     formTitle: 'Contact form',
-    form: 'The form only writes a message and opens WhatsApp on your device. It is sent through WhatsApp, when you confirm, and follows that service’s privacy rules. Name, company, website address and the text you write are not sent to the analytics tools.',
+    form: 'What you type in the form stays in your browser: it is not sent to the website’s server or to the analytics tools. The form only writes a message and opens WhatsApp on your device. Only when you confirm the sending in WhatsApp does the message reach 55 Tech, which may handle the data you sent (such as name, company and the need you described) for service, quotes and business relationship. That sending is also subject to WhatsApp’s privacy rules.',
     statsTitle: 'Usage statistics',
     cloudflare:
-      'Cloudflare Web Analytics (Cloudflare): measures, in aggregate, pages visited and loading times. It uses no cookies. A Cloudflare script sends technical data such as the page accessed, the referring page and the browser and device type; Cloudflare also receives the IP address, as with any internet access.',
+      'Cloudflare Web Analytics (Cloudflare): measures, in aggregate, pages visited and loading times. It uses no cookies. A Cloudflare script sends technical data such as the page accessed, the referring page (if you come from another site, only its address) and the browser and device type; Cloudflare also receives the IP address, as with any internet access.',
     google:
-      'Google Analytics 4 (Google): records pages visited, referring page, browser and device data, approximate location and clicks on contact, plan, service and article buttons. It uses first-party cookies (such as _ga) to tell visits apart. Advertising, remarketing and Google Signals features are turned off.',
+      'Google Analytics 4 (Google): records pages visited, referring page (if you come from another site, only its address), browser and device data, approximate location and clicks on contact, plan, service and article buttons. It uses first-party cookies (such as _ga) to tell visits apart. Advertising, remarketing and Google Signals features are turned off. Of the address parameters, only campaign ones (utm_*) and Google ad identifiers are recorded; the others are removed before sending.',
     noStats:
       'The website currently uses no usage statistics tools: no browsing information is sent to analytics services. If that changes, this policy will be updated.',
     consent:
@@ -152,9 +152,9 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     hostingTitle: 'Hosting',
     hosting:
       'The website is hosted on Cloudflare, which provides hosting, content delivery and security infrastructure. During access, technical data such as IP address and request information may be processed to keep the website working, available and secure. The old address (enricomendes55.github.io/55-Tech) remains on GitHub Pages only to forward visitors here, and GitHub may also process this technical data on those visits.',
-    questionsTitle: 'Questions',
+    questionsTitle: 'Questions and privacy requests',
     talk: {
-      lead: 'Talk to us',
+      lead: 'For questions and requests about this policy or about your data, talk to us',
       email: 'by email at',
       byWhatsApp: 'on',
       or: 'or',

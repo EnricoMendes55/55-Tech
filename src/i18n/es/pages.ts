@@ -131,17 +131,17 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     title: 'Política de privacidad',
     collectsTitle: 'Qué recopila este sitio',
     collects:
-      'Este sitio no tiene registro, no usa cookies publicitarias y no almacena los mensajes que usted escribe. Los datos técnicos tratados en el alojamiento y en las estadísticas de uso se describen a continuación.',
+      'Este sitio no tiene registro, no usa cookies publicitarias y no guarda los mensajes que usted escribe en el formulario: lo que ocurre con ellos se describe en "Formulario de contacto". Los datos técnicos tratados en el alojamiento y en las estadísticas de uso se describen a continuación.',
     currencyTitle: 'Moneda de los precios',
     currency:
-      'Cuando usted elige la moneda de los precios, esa elección se guarda solo en su navegador. No se envía a 55 Tech, salvo dentro del mensaje de presupuesto que usted mismo envía por WhatsApp. Si acepta las estadísticas de uso, la moneda mostrada acompaña los eventos de clic.',
+      'Cuando usted elige la moneda de los precios, esa elección se guarda en su navegador y no se envía al servidor del sitio. Si acepta las estadísticas de uso, la moneda que estaba en pantalla se registra junto con los eventos de clic. Si pide un presupuesto, también puede constar en el mensaje que usted mismo envía por WhatsApp.',
     formTitle: 'Formulario de contacto',
-    form: 'El formulario solo arma un mensaje y abre WhatsApp en su dispositivo. El envío se hace por WhatsApp, cuando usted confirma, y sigue las reglas de privacidad de ese servicio. El nombre, la empresa, la dirección del sitio y el texto que escribe no se envían a las herramientas de estadística.',
+    form: 'Lo que usted escribe en el formulario permanece en su navegador: no se envía al servidor del sitio ni a las herramientas de estadística. El formulario solo arma un mensaje y abre WhatsApp en su dispositivo. Solo cuando usted confirma el envío en WhatsApp el mensaje llega a 55 Tech, que podrá tratar los datos enviados (como nombre, empresa y la necesidad descrita) para atención, presupuesto y relación comercial. Ese envío también sigue las reglas de privacidad de WhatsApp.',
     statsTitle: 'Estadísticas de uso',
     cloudflare:
-      'Cloudflare Web Analytics (Cloudflare): mide de forma agregada las páginas visitadas y los tiempos de carga. No usa cookies. Un script de Cloudflare envía datos técnicos, como la página visitada, la página de origen y el tipo de navegador y de dispositivo; Cloudflare también recibe la dirección IP, como en cualquier acceso por internet.',
+      'Cloudflare Web Analytics (Cloudflare): mide de forma agregada las páginas visitadas y los tiempos de carga. No usa cookies. Un script de Cloudflare envía datos técnicos, como la página visitada, la página de origen (si usted llega desde otro sitio, solo su dirección) y el tipo de navegador y de dispositivo; Cloudflare también recibe la dirección IP, como en cualquier acceso por internet.',
     google:
-      'Google Analytics 4 (Google): registra las páginas visitadas, la página de origen, datos del navegador y del dispositivo, la ubicación aproximada y los clics en botones de contacto, planes, servicios y artículos. Usa cookies propias (como _ga) para distinguir visitas. Las funciones de publicidad, remarketing y Google Signals están desactivadas.',
+      'Google Analytics 4 (Google): registra las páginas visitadas, la página de origen (si usted llega desde otro sitio, solo su dirección), datos del navegador y del dispositivo, la ubicación aproximada y los clics en botones de contacto, planes, servicios y artículos. Usa cookies propias (como _ga) para distinguir visitas. Las funciones de publicidad, remarketing y Google Signals están desactivadas. De los parámetros de la dirección, solo se registran los de campaña (utm_*) y los identificadores de anuncios de Google; los demás se eliminan antes del envío.',
     noStats:
       'Hoy el sitio no usa herramientas de estadística de uso: no se envía ninguna información de navegación a servicios de análisis. Si esto cambia, esta política se actualizará.',
     consent:
@@ -154,9 +154,9 @@ export const pages: NonNullable<ContentTranslation['pages']> = {
     hostingTitle: 'Alojamiento',
     hosting:
       'El sitio está alojado en Cloudflare, que ofrece infraestructura de alojamiento, distribución de contenido y seguridad. Durante el acceso, datos técnicos como la dirección IP e información de la solicitud pueden tratarse para garantizar el funcionamiento, la disponibilidad y la seguridad del sitio. La dirección antigua (enricomendes55.github.io/55-Tech) sigue en GitHub Pages solo para redirigir a los visitantes hasta aquí, y GitHub también puede tratar esos datos técnicos en esos accesos.',
-    questionsTitle: 'Dudas',
+    questionsTitle: 'Dudas y solicitudes de privacidad',
     talk: {
-      lead: 'Hable con nosotros',
+      lead: 'Para dudas y solicitudes sobre esta política o sobre sus datos, hable con nosotros',
       email: 'por el correo',
       byWhatsApp: 'por',
       or: 'o',

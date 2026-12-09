@@ -286,6 +286,7 @@ com opacidade, e para exatamente no lugar; nada em loop. Visão geral em `archit
 | Textos, comentários, docs, commits  | português          | "Adiciona página de cases"    |
 
 Chaves já gravadas no navegador dos visitantes (ex.: `consentimento-analytics`) não são renomeadas.
+O aceite dos cookies tem versão (`consentimento-analytics-versao`; ver `analytics.md`).
 
 ## Antes de commitar
 

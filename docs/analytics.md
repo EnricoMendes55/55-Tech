@@ -19,6 +19,12 @@
 
 - Banner com "Aceitar" e "Recusar" de mesmo peso visual; "Preferências de cookies" no rodapé reabre.
 - Escolha em `localStorage`, chave `consentimento-analytics` (`aceito`/`recusado`). Não renomear.
+- **Versão do aviso:** a chave `consentimento-analytics-versao` guarda o número do aviso aceito
+  (hoje `2`, o que cita Google Analytics e Cloudflare). Um `aceito` sem esse número, dado pelo aviso
+  antigo, **não vale**: nada é ligado, o aceite e os cookies `_ga` antigos são apagados e o banner
+  volta. Uma recusa antiga continua valendo. Idioma (URL) e moeda (`currency-choice`) não são
+  tocados. Para pedir um novo aceite a todos (por exemplo, ao incluir outra ferramenta), aumentar
+  `CONSENT_VERSION` em `src/scripts/analytics.ts`.
 - Recusar depois de aceitar apaga os cookies `_ga` e recarrega a página sem as ferramentas.
 - Uma barreira instalada antes dos scripts impede qualquer envio sem aceite **no momento do envio**:
   vale para o que eles mandam ao sair da página, para outras abas abertas (que não recarregam, para
@@ -57,16 +63,25 @@ só de valores definidos no próprio site.
 
 Ao abrir a página, o código limpa a barra de endereços:
 
-| Parte    | Fica                                          | Sai                                    |
-| -------- | --------------------------------------------- | -------------------------------------- |
-| Campanha | `utm_*`, `gclid`, `gbraid`, `wbraid`, `dclid` | valor com e-mail ou telefone formatado |
-| Serviço  | `?servico=` com nome de serviço ou plano      | qualquer outro formato                 |
-| Âncora   | `#nome-simples`                               | âncora com outros caracteres           |
-| Demais   | —                                             | todos (inclusive `fbclid`, `msclkid`)  |
+| Parte    | Fica                                          | Sai                                   |
+| -------- | --------------------------------------------- | ------------------------------------- |
+| Campanha | `utm_*`, `gclid`, `gbraid`, `wbraid`, `dclid` | valor com e-mail ou telefone          |
+| Serviço  | `?servico=` com nome de serviço ou plano      | qualquer outro formato                |
+| Âncora   | `#nome-simples`                               | âncora com outros caracteres          |
+| Demais   | —                                             | todos (inclusive `fbclid`, `msclkid`) |
 
-Um telefone escrito só com números dentro de um `utm_` não é reconhecido (IDs de anúncio também são
-números): não colocar dados de pessoas em links de campanha. Ao adotar anúncios fora do Google,
-incluir o identificador deles na lista (`src/scripts/analytics.ts`).
+Reconhecidos como pessoais, em qualquer `utm_*`: e-mail, telefone formatado, celular brasileiro sem
+formatação (DDD válido + 9 + 8 dígitos, com ou sem 55, também dentro de um texto) e número
+internacional com `+`. Números comuns (IDs de campanha de anúncio) continuam passando. **Limites:**
+telefone fixo ou estrangeiro sem formatação nem `+` não é detectado, e cerca de 1 em cada 14 IDs
+numéricos de 11 dígitos pode parecer um celular e ser removido. **Regra de ouro: não colocar dados
+de pessoas em links de campanha.** Ao adotar anúncios fora do Google, incluir o identificador deles
+na lista (`src/scripts/analytics.ts`).
+
+**Página de origem (referrer).** O que as ferramentas recebem como origem é ajustado antes do
+envio: de outro site, só o endereço dele (`https://exemplo.com/`, sem caminho, consulta ou âncora,
+que um site de origem poderia preencher com dados); do próprio site, o caminho com a mesma limpeza
+da tabela acima. Buscadores e redes sociais continuam aparecendo como origem.
 
 ## Ajustes manuais no painel do GA4
 
@@ -96,7 +111,20 @@ instalado (os nomes no painel podem variar um pouco):
 ## Limites
 
 - Os números contam só quem aceitou, e bloqueadores de anúncio reduzem ainda mais.
-- Quem já tinha aceitado o banner antigo (que citava só o Google Analytics) também passa a contar no
-  Cloudflare, que não usa cookies.
-- A política de privacidade descreve o funcionamento, mas **não passou por revisão jurídica**
-  (bases legais, prazos de retenção, transferência internacional).
+- Quem aceitou o aviso antigo (que citava só o Google Analytics) precisa aceitar de novo, e até lá
+  não é contado: no começo, os números podem cair.
+- A política de privacidade descreve o funcionamento, mas **não passou por revisão jurídica**.
+
+### Pontos para a revisão jurídica da política
+
+1. Bases legais do tratamento (consentimento para estatísticas; atendimento e orçamento pelo
+   WhatsApp), que a política **não** declara.
+2. Prazos de retenção dos dados no Google Analytics, na Cloudflare e nas conversas do WhatsApp (a
+   política não informa prazos).
+3. Transferência internacional de dados (a política só diz que pode haver processamento fora do
+   Brasil).
+4. Direitos do titular e prazo de resposta: hoje há apenas o canal de contato (WhatsApp e
+   Instagram); avaliar se é preciso um e-mail próprio e o nome de um responsável.
+5. Identificação completa do controlador (razão social, CNPJ): não publicados, por não terem sido
+   fornecidos.
+6. Texto do aviso de cookies e a política para visitantes de outros países.

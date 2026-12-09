@@ -20,6 +20,11 @@
 - Banner com "Aceitar" e "Recusar" de mesmo peso visual; "Preferências de cookies" no rodapé reabre.
 - Escolha em `localStorage`, chave `consentimento-analytics` (`aceito`/`recusado`). Não renomear.
 - Recusar depois de aceitar apaga os cookies `_ga` e recarrega a página sem as ferramentas.
+- Uma barreira instalada antes dos scripts impede qualquer envio sem aceite **no momento do envio**:
+  vale para o que eles mandam ao sair da página, para outras abas abertas (que não recarregam, para
+  não apagar o que a pessoa digitou) e para páginas restauradas pelo "voltar".
+- Nada que aconteça antes do aceite é guardado para envio posterior. Consequência: quem chega por
+  uma campanha e muda de página antes de aceitar aparece sem a campanha.
 
 ## Eventos
 
@@ -48,15 +53,33 @@ site não sabe se a mensagem foi enviada. Não há ligação com o CRM.
 ## Dados pessoais
 
 Nunca enviar nome, telefone, e-mail, empresa, mensagem ou outro texto digitado. Os parâmetros saem
-só de valores definidos no próprio site. Ao abrir a página, o código tira da barra de endereços tudo
-que não seja `utm_*` ou `?servico=`, para um dado estranho na URL não ir junto.
+só de valores definidos no próprio site.
+
+Ao abrir a página, o código limpa a barra de endereços:
+
+| Parte    | Fica                                          | Sai                                    |
+| -------- | --------------------------------------------- | -------------------------------------- |
+| Campanha | `utm_*`, `gclid`, `gbraid`, `wbraid`, `dclid` | valor com e-mail ou telefone formatado |
+| Serviço  | `?servico=` com nome de serviço ou plano      | qualquer outro formato                 |
+| Âncora   | `#nome-simples`                               | âncora com outros caracteres           |
+| Demais   | —                                             | todos (inclusive `fbclid`, `msclkid`)  |
+
+Um telefone escrito só com números dentro de um `utm_` não é reconhecido (IDs de anúncio também são
+números): não colocar dados de pessoas em links de campanha. Ao adotar anúncios fora do Google,
+incluir o identificador deles na lista (`src/scripts/analytics.ts`).
 
 ## Ajustes manuais no painel do GA4
 
-1. Fluxo de dados → Medição otimizada: desligar **Cliques de saída** (o link do WhatsApp leva a
-   mensagem na URL) e **Interações com formulários**.
-2. Manter o Google Signals desligado.
-3. Marcar como eventos principais `contact_form_submit` e `whatsapp_click` (`plan_interest` é
+As opções abaixo ficam na propriedade do GA4 e valem para o site, não importa como o GA4 é
+instalado (os nomes no painel podem variar um pouco):
+
+1. Fluxos de dados → fluxo web → Medição otimizada: desligar **Cliques de saída** (repete o
+   `whatsapp_click` e leva a URL do WhatsApp com a mensagem pronta) e **Interações com
+   formulários** (gera `form_start`).
+2. Coleta de dados: desligar a **coleta de dados fornecidos pelo usuário** (detecção automática de
+   e-mail, telefone e endereço).
+3. Manter o Google Signals desligado.
+4. Marcar como eventos principais `contact_form_submit` e `whatsapp_click` (`plan_interest` é
    opcional).
 
 ## Validar em produção (depois de publicar)

@@ -7,6 +7,7 @@ summary: 'A practical walkthrough to assess your current website, with tests you
 category: 'Real estate'
 icon: 'house'
 publishedAt: 2026-12-08
+updatedAt: 2026-12-09
 next:
   - { label: 'Real estate solutions', path: '/imobiliarias/' }
   - { label: 'Digital Audit 55', path: '/servicos/auditoria-digital-55/' }
@@ -41,7 +42,7 @@ Contact hidden in the footer, a long form or a message that does not say which p
 
 ## 6. The structure does not help search engines
 
-Every page with the same title, unreadable addresses or listings that only appear after an internal search. **Test:** search Google for `site:` followed by your domain and see what appears. [Google's SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) covers the basics. Better structure helps you be understood, without guaranteeing a position.
+Every page with the same title, unreadable addresses or listings that only appear after an internal search. **Test:** search Google for `site:` followed by your domain to get a rough idea of what appears; the operator does not necessarily show every indexed page. For a reliable check, use [Google Search Console](https://search.google.com/search-console), a free Google tool that shows the indexing status of your site’s pages and the problems found. [Google's SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) covers the basics. Better structure helps you be understood, without guaranteeing a position.
 
 ## 7. Maintaining and evolving it has become a problem
 

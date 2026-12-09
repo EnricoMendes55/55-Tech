@@ -7,6 +7,7 @@ summary: 'Um roteiro prático para avaliar o site atual, com testes que você me
 category: 'Imobiliárias'
 icon: 'house'
 publishedAt: 2026-12-08
+updatedAt: 2026-12-09
 next:
   - { label: 'Soluções para imobiliárias', path: '/imobiliarias/' }
   - { label: 'Auditoria Digital 55', path: '/servicos/auditoria-digital-55/' }
@@ -41,7 +42,7 @@ Contato escondido no rodapé, formulário longo ou mensagem que não diz qual im
 
 ## 6. A estrutura não ajuda os mecanismos de pesquisa
 
-Todas as páginas com o mesmo título, endereços ilegíveis ou imóveis que só aparecem depois de uma busca interna. **Teste:** pesquise no Google por `site:` seguido do seu domínio e veja o que aparece. O [guia de SEO do Google](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) explica o básico. Melhorar a estrutura ajuda a ser compreendido, sem garantir posição.
+Todas as páginas com o mesmo título, endereços ilegíveis ou imóveis que só aparecem depois de uma busca interna. **Teste:** pesquise no Google por `site:` seguido do seu domínio para ter uma ideia do que aparece; o operador não mostra necessariamente todas as páginas indexadas. Para uma verificação confiável, use o [Google Search Console](https://search.google.com/search-console), ferramenta gratuita do Google que mostra o status de indexação das páginas do seu site e os problemas encontrados. O [guia de SEO do Google](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) explica o básico. Melhorar a estrutura ajuda a ser compreendido, sem garantir posição.
 
 ## 7. Manter e evoluir virou um problema
 

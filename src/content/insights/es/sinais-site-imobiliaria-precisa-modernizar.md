@@ -7,6 +7,7 @@ summary: 'Una guía práctica para evaluar el sitio actual, con pruebas que uste
 category: 'Inmobiliarias'
 icon: 'house'
 publishedAt: 2026-12-08
+updatedAt: 2026-12-09
 next:
   - { label: 'Soluciones para inmobiliarias', path: '/imobiliarias/' }
   - { label: 'Auditoría Digital 55', path: '/servicos/auditoria-digital-55/' }
@@ -41,7 +42,7 @@ Contacto escondido en el pie de página, un formulario largo o un mensaje que no
 
 ## 6. La estructura no ayuda a los buscadores
 
-Todas las páginas con el mismo título, direcciones ilegibles o propiedades que solo aparecen tras una búsqueda interna. **Prueba:** busque en Google `site:` seguido de su dominio y vea qué aparece. La [guía de SEO de Google](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) explica lo básico. Mejorar la estructura ayuda a que se entienda, sin garantizar posiciones.
+Todas las páginas con el mismo título, direcciones ilegibles o propiedades que solo aparecen tras una búsqueda interna. **Prueba:** busque en Google `site:` seguido de su dominio para tener una idea de lo que aparece; el operador no muestra necesariamente todas las páginas indexadas. Para una verificación confiable, use [Google Search Console](https://search.google.com/search-console), una herramienta gratuita de Google que muestra el estado de indexación de las páginas de su sitio y los problemas encontrados. La [guía de SEO de Google](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) explica lo básico. Mejorar la estructura ayuda a que se entienda, sin garantizar posiciones.
 
 ## 7. Mantenerlo y mejorarlo se volvió un problema
 

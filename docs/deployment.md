@@ -71,11 +71,16 @@ novo commit (de preferência `git revert`), para que o próximo push não publiq
 
 ### Versões publicadas
 
-| Data       | Versão                              | Commit na `main` | Versão na Cloudflare |
-| ---------- | ----------------------------------- | ---------------- | -------------------- |
-| 06/12/2026 | Fase 5.1 (oferta para imobiliárias) | `770b69f`        | —                    |
-| 07/12/2026 | Fase 5.2 (evolução visual)          | `c250500`        | `f33eb065`           |
-| 07/12/2026 | Fase 5.3 (movimento)                | `eee4127`        | `80835b7c`           |
+| Data       | Versão                               | Commit na `main` | Versão na Cloudflare |
+| ---------- | ------------------------------------ | ---------------- | -------------------- |
+| 06/12/2026 | Fase 5.1 (oferta para imobiliárias)  | `770b69f`        | —                    |
+| 07/12/2026 | Fase 5.2 (evolução visual)           | `c250500`        | `f33eb065`           |
+| 07/12/2026 | Fase 5.3 (movimento)                 | `eee4127`        | `80835b7c`           |
+| 08/12/2026 | Fase 7 (SEO, Insights 55, analytics) | `564e6bb`        | —                    |
+
+Para voltar à versão anterior à Fase 7 (que usava o Google Tag Manager): rollback no painel para a
+versão publicada a partir do `a51fbe5` e, na `main`, `git revert --no-commit a51fbe5..564e6bb`
+seguido de um commit.
 
 Para voltar à versão anterior à Fase 5.3 (o site da 5.2): rollback no painel para a versão
 publicada a partir do `f342b19` e, na `main`, `git revert --no-commit f342b19..eee4127` seguido

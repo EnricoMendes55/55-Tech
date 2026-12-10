@@ -36,6 +36,7 @@ export const common: ContentTranslation = {
     footerSupport: 'Contact',
     instagramLabel: '{name} on Instagram (@{user})',
     linkedinLabel: '{name} on LinkedIn',
+    emailLabel: 'Email',
     rights: 'All rights reserved.',
     cookiePreferences: 'Cookie preferences',
     institutional: [

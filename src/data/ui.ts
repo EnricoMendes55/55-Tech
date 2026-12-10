@@ -17,6 +17,7 @@ export const ui = {
   /** {name} e {user} são trocados pelo nome da empresa e pelo usuário do Instagram. */
   instagramLabel: 'Instagram da {name} (@{user})',
   linkedinLabel: 'LinkedIn da {name}',
+  emailLabel: 'E-mail',
   rights: 'Todos os direitos reservados.',
   cookiePreferences: 'Preferências de cookies',
   institutional: [

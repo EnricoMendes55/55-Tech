@@ -32,7 +32,7 @@ export const site: Site = {
   description:
     'Estratégia, design e desenvolvimento para empresas que querem crescer com soluções digitais melhores.',
   whatsapp: '5548996232174',
-  email: '',
+  email: 'contato@55techsolutions.com',
   instagram: '55.tech',
   linkedin: '55-tech-solutions',
   availability: 'Atendimento de segunda a sexta-feira, para empresas no Brasil e no exterior.',

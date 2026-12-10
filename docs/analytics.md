@@ -123,8 +123,8 @@ instalado (os nomes no painel podem variar um pouco):
    política não informa prazos).
 3. Transferência internacional de dados (a política só diz que pode haver processamento fora do
    Brasil).
-4. Direitos do titular e prazo de resposta: hoje há apenas o canal de contato (WhatsApp e
-   Instagram); avaliar se é preciso um e-mail próprio e o nome de um responsável.
+4. Direitos do titular e prazo de resposta: há apenas os canais de contato (e-mail
+   contato@55techsolutions.com, WhatsApp e Instagram); avaliar se é preciso nomear um responsável.
 5. Identificação completa do controlador (razão social, CNPJ): não publicados, por não terem sido
    fornecidos.
 6. Texto do aviso de cookies e a política para visitantes de outros países.

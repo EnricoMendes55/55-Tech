@@ -29,6 +29,7 @@ export function organizationNode(site: URL, t: Content) {
     },
     image: absolute(site, '/og.png'),
     areaServed: 'Worldwide',
+    ...(t.site.email && { email: t.site.email }),
     knowsLanguage: localeCodes.map((code) => locales[code].lang),
     sameAs: [instagramUrl, linkedinUrl],
     ...(t.site.whatsapp && {
@@ -38,6 +39,7 @@ export function organizationNode(site: URL, t: Content) {
         contactType: 'sales',
         telephone: `+${t.site.whatsapp}`,
         url: getWhatsAppUrl(),
+        ...(t.site.email && { email: t.site.email }),
         availableLanguage: localeCodes.map((code) => locales[code].lang),
       },
     }),

@@ -1,6 +1,6 @@
 ---
 // Colunas de links do rodapé: Soluções (os seis serviços e a Auditoria), Institucional e
-// Atendimento (WhatsApp oficial com o número formatado, Instagram e dias de atendimento).
+// Atendimento (WhatsApp oficial com o número formatado, e-mail, redes e dias de atendimento).
 // Só canais e dados reais (src/data/site.ts): nada de e-mail, endereço ou telefone inventados.
 import Icon from '../ui/Icon.astro';
 import { useContent } from '../../i18n/content';
@@ -74,6 +74,23 @@ const linkClass =
             <span class="block text-sm text-muted">WhatsApp</span>
             <span class="font-display text-lg font-bold text-ice group-hover:text-cyan">
               {formatWhatsApp(locale)}
+            </span>
+          </span>
+        </a>
+      </li>
+    )}
+    {site.email && (
+      <li>
+        <a
+          href={`mailto:${site.email}`}
+          data-event="email_click"
+          class="group flex items-start gap-3"
+        >
+          <Icon name="mail" class="mt-0.5 size-5 text-cyan" />
+          <span class="min-w-0">
+            <span class="block text-sm text-muted">{ui.emailLabel}</span>
+            <span class="block text-sm font-bold wrap-anywhere text-ice group-hover:text-cyan">
+              <Fragment set:html={site.email.replace('@', '@<wbr>')} />
             </span>
           </span>
         </a>

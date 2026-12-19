@@ -1,5 +1,7 @@
 # 55 Tech — site institucional
 
+> Website of 55 Tech, my software company. Static Astro site in Portuguese, English and Spanish, built with TypeScript and Tailwind CSS and deployed to Cloudflare Workers through GitHub Actions. Designed and built by me, with AI-assisted development under my direction and review.
+
 Site da 55 Tech, feito com [Astro](https://astro.build), TypeScript e Tailwind CSS.
 Publicado em https://55techsolutions.com/ pela Cloudflare (Workers com arquivos estáticos).
 
